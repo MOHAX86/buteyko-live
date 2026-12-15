@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buteyko.live — дыхание важно</title>
+<meta name="claude:search" content="Лендинг приложения Buteyko.live для здорового дыхания по методу Бутейко. Рисованные пейзажи в скруглённых рамках, крупный шрифт с засечками, лента карточек, стопка карточек дня, семь тем недели на звёздном небе, девять упражнений и вопросы. Можно замерить контрольную паузу прямо на странице.">
+<meta name="description" content="Buteyko.live — приложение для здорового дыхания по методу Бутейко: контрольная пауза, девять упражнений с голосом, дневник и модули на каждый день недели.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@300;400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихо, тепло, воздушно — как вдох на рассвете.
+   IDEA: день с дыханием — каждая секция своё время суток, от утра до звёздной ночи.
+   PICTURE: рисованные гуашью пейзажи в скруглённых рамках (ChatGPT), фото упражнений и экраны приложения.
+   COLOUR and TYPE: новый логотип 09.12 «Овальная галактика» — чернильный #14213D, коралл #FF6A3D, воздух #EAF4F4, мята #7FD1B9, белый; плюс индиго и закат пейзажей; Prata + Manrope + Caveat.
+   LAYOUT: рамки на кремовом поле, огромные слова, лента вбок, стопка карточек, тёмные карточки на лесу. */
+:root{--cream:#EAF4F4;--ind:#14213D;--vio:#3F409E;--red:#FF6A3D;--cor:#FF6A3D;--mint:#7FD1B9;--air:#EAF4F4;--night:#14213D;--pine:#0D302B;--star:#FF6A3D;--ink:#14213D;--r:28px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:Prata,Georgia,serif;font-weight:400}
+.hand{font-family:Caveat,cursive}
+.wide{font-weight:300;letter-spacing:.12em;text-transform:lowercase}
+.frame{position:relative;margin:12px;border-radius:var(--r);overflow:hidden;isolation:isolate}
+.bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+
+/* nav */
+.nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 48px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;border-radius:999px;transition:background .35s,box-shadow .35s;color:#fff}
+.nav.on{background:rgba(247,243,234,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(35,33,79,.12);color:var(--ind)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo img{width:34px;height:auto}
+.logo i{font-style:normal;color:var(--star)}
+.nav.on .logo i{color:var(--cor)}
+.links{display:flex;gap:28px;font-size:15px}
+.links a{text-decoration:none;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+.b-light{background:#fff;color:var(--ind)}
+.b-ind{background:var(--ind);color:#fff}
+.b-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.nav .btn{min-height:42px;padding:0 18px}
+.nav.on .btn.b-light{background:var(--ind);color:#fff}
+.arr{width:16px;height:16px}
+
+/* hero */
+.hero{height:calc(100svh - 24px);min-height:620px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff}
+.hero .bg{transform:scale(1.08);transition:transform .1s linear}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,33,79,.35),rgba(35,33,79,0) 45%,rgba(20,18,50,.45))}
+.line{font-size:clamp(24px,4.2vw,60px);line-height:1.1;margin:0}
+.rot{display:inline-block;min-width:4.5em;text-align:left}
+.rot span{display:inline-block;transition:opacity .45s,transform .45s}
+.rot span.out{opacity:0;transform:translateY(-.4em)}
+.big{font-size:clamp(84px,17vw,250px);line-height:.92;margin:.02em 0 0;letter-spacing:-.02em;text-shadow:0 6px 40px rgba(20,18,50,.25)}
+.hero-low{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:32px clamp(20px,3vw,44px);text-align:left}
+.hero-low p{max-width:470px;margin:0 0 16px;font-size:17px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:13px;opacity:.85;margin-top:10px}
+.badge{position:relative;width:132px;height:132px;flex:none;text-decoration:none}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge b{position:absolute;inset:34px;border-radius:50%;background:var(--cor);display:grid;place-items:center;color:var(--night);transition:transform .3s}
+.badge:hover b{transform:scale(1.08) rotate(-12deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* need */
+.need{position:relative;height:420vh;margin:12px}
+.need .stick{position:sticky;top:0;height:100svh;border-radius:var(--r);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center}
+.need .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,243,234,.9),rgba(247,243,234,.15) 40%,rgba(35,33,79,.1))}
+.need h2{color:var(--ind);margin:0 0 4vh;padding-left:max(5vw,18px)}
+.need h2 .big{font-size:clamp(70px,11vw,170px)}
+.track{display:flex;gap:28px;padding:0 max(5vw,18px);will-change:transform}
+.card{flex:none;width:min(640px,82vw);min-height:360px;border-radius:26px;padding:34px 34px 0;color:#fff;display:grid;grid-template-columns:1.15fr .85fr;gap:12px;box-shadow:0 24px 60px rgba(35,33,79,.22);overflow:hidden}
+.card small{display:block;font-size:13px;letter-spacing:.18em;font-weight:700;opacity:.85}
+.card h3{font-size:clamp(34px,3.4vw,50px);line-height:1;margin:6px 0 18px;text-transform:uppercase;overflow-wrap:anywhere}
+.card ul{margin:0 0 28px;padding-left:18px;font-size:15px;line-height:1.5}
+.card li{margin:4px 0}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);margin-bottom:12px}
+.chip.now{background:var(--star);color:var(--night);border-color:var(--star)}
+.card .ph{align-self:end;height:100%;max-height:330px;display:flex;align-items:flex-end}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;filter:grayscale(1) contrast(1.08)}
+.c1{background:#3F409E}.c2{background:#A04A6E}.c3{background:#4C64B8}.c4{background:#8650B2}
+
+/* purpose */
+.purpose{background:var(--night);color:#fff;padding:16vh 0 12vh;border-radius:var(--r);margin:12px;position:relative;overflow:hidden}
+.purpose::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 30% at 50% 30%,rgba(147,91,190,.45),transparent 70%);pointer-events:none}
+.ptitle{text-align:center;position:relative}
+.ptitle .badge{position:absolute;right:max(6vw,18px);bottom:-30px}
+.lead{max-width:560px;margin:22px auto 0;text-align:center;opacity:.85;font-size:17px}
+.stack{max-width:1100px;margin:12vh auto 0;padding:0 max(4vw,14px);position:relative}
+.sc{position:sticky;border-radius:26px;padding:clamp(26px,4vw,48px);min-height:420px;margin-bottom:8vh;overflow:hidden;box-shadow:0 -12px 40px rgba(0,0,0,.25);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.sc:nth-child(1){top:100px;background:#5455C0}
+.sc:nth-child(2){top:124px;background:#F3DEDF;color:var(--ink)}
+.sc:nth-child(3){top:148px;background:#8650B2}
+.sc:nth-child(4){top:172px;background:#2F6B5E}
+.sc .num{position:absolute;right:20px;bottom:-.25em;font-size:clamp(160px,22vw,300px);line-height:1;opacity:.13;pointer-events:none}
+.sc small{font-size:13px;letter-spacing:.18em;font-weight:700;opacity:.8}
+.sc h3{font-size:clamp(30px,4.4vw,60px);line-height:1.02;margin:8px 0 14px;overflow-wrap:break-word}
+.sc p{font-size:17px;max-width:440px;margin:0 0 14px}
+.sc .shot{justify-self:center;width:min(250px,100%);border-radius:30px;border:6px solid rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(0,0,0,.3);transform:rotate(3deg)}
+.sc:nth-child(2) .shot{border-color:#fff;transform:rotate(-3deg)}
+.mock{justify-self:center;width:min(270px,100%);background:#fff;color:var(--ink);border-radius:30px;padding:20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:rotate(3deg);font-size:14px}
+.sc:nth-child(2) .mock{transform:rotate(-3deg)}
+.mock .mt{font-weight:800;font-size:15px;color:var(--ind);margin-bottom:12px}
+.mock .dish{height:110px;border-radius:16px;background:linear-gradient(135deg,#f5d7a8,#e9a86b);display:grid;place-items:center;font-family:Caveat,cursive;font-size:24px;color:#6b3d14;margin-bottom:10px}
+.mock .row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eee}
+.mock .row b{font-weight:700}
+.mock .bju{display:flex;gap:6px;margin:10px 0}
+.mock .bju span{flex:1;text-align:center;padding:8px 0;border-radius:12px;background:#f1effa;font-weight:700}
+.mock .tip{background:#fff6d6;border-radius:12px;padding:9px 10px;font-size:13px;margin-top:8px}
+.mock .bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin:8px 0}
+.mock .bars i{flex:1;border-radius:8px 8px 3px 3px;background:#c9c3f0;position:relative;font-style:normal}
+.mock .bars i:last-child{background:var(--cor)}
+.mock .bars i::after{content:attr(data-v);position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:700}
+.mock small{display:block;font-size:11px;color:#8a86a0;margin-top:8px;letter-spacing:0;font-weight:500;opacity:1}
+.timer{justify-self:center;width:min(300px,100%);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:22px;text-align:center}
+.timer svg{width:160px;height:160px;display:block;margin:0 auto}
+.timer .sec{font-family:Prata,serif;font-size:46px}
+.timer p{font-size:14px;margin:12px 0 0;opacity:.9}
+.timer .btn{margin-top:12px}
+
+/* galaxy */
+.gal{color:#fff;padding:14vh 0 10vh;min-height:100svh}
+.gal .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,33,79,.25),rgba(35,33,79,.55))}
+.gal h2{text-align:center;margin:0}
+.gal h2 .big{font-size:clamp(60px,10vw,150px)}
+.orbit{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:6vh auto 4vh;max-width:1180px}
+.day{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(35,33,79,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer;transition:background .25s,transform .25s}
+.day:hover{transform:translateY(-2px)}
+.day b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--c);color:var(--night);box-shadow:0 0 18px var(--c)}
+.day[aria-pressed=true]{background:#fff;color:var(--night)}
+.panel{max-width:980px;margin:0 auto;background:rgba(247,243,234,.95);color:var(--ink);border-radius:26px;padding:clamp(22px,3vw,38px)}
+.panel h3{font-size:clamp(30px,3.4vw,44px);margin:0}
+.panel .sub{margin:4px 0 18px;opacity:.75}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mod{padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #e9e2d3}
+.mod span{display:block;font-size:12px;font-weight:700;margin-top:6px;color:#7a7590}
+.mod.now{border-color:var(--ind);box-shadow:inset 0 0 0 1px var(--ind)}
+.mod.now span{color:var(--ind)}
+a.mod{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s}a.mod:hover,a.mod:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.mod.jan span{color:#b4486b}
+.fine{font-size:13px;opacity:.75;margin-top:14px}
+
+/* exercises on forest */
+.ex{color:#fff;padding:14vh 0 12vh}
+.ex .bg::after{content:"";position:absolute;inset:0;background:rgba(13,48,43,.35)}
+.ex-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:6vh}
+.ex-head h2{margin:0;font-size:clamp(46px,6vw,88px);line-height:1}
+.ex-head p{margin:0;font-size:17px;max-width:460px}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.xc{position:relative;display:block;text-decoration:none;border-radius:24px;overflow:hidden;background:rgba(13,48,43,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);transition:transform .3s}
+.xc:hover{transform:translateY(-4px)}
+.xc img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.xc .t{padding:16px 18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.xc .code{font-family:Prata,serif;font-size:40px;line-height:1;color:var(--star)}
+.xc h3{font:700 17px/1.3 Manrope,sans-serif;margin:0;flex:1}
+.go{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.feat div{border-radius:22px;padding:22px;background:rgba(247,243,234,.92);color:var(--ink)}
+.feat b{display:block;font-family:Prata,serif;font-weight:400;font-size:24px;margin-bottom:6px;color:var(--pine)}
+
+/* screens */
+.screens{padding:14vh 0 8vh;text-align:center}
+.screens h2{margin:0;color:var(--ind)}
+.screens h2 .big{font-size:clamp(56px,9vw,130px)}
+.phones{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(5vw,18px) 30px;justify-content:safe center}
+.phones figure{flex:none;margin:0;scroll-snap-align:center;width:230px}
+.phones img{border-radius:30px;border:7px solid #1d1b3a;box-shadow:0 24px 50px rgba(35,33,79,.25)}
+.phones figure:nth-child(odd){transform:translateY(24px)}
+.phones figcaption{font-family:Caveat,cursive;font-size:26px;color:var(--vio);margin-top:10px}
+
+/* quote */
+.quote{padding:8vh 0 14vh;text-align:center}
+.quote img{width:84px;margin:0 auto 26px}
+.quote blockquote{margin:0 auto;max-width:1000px;font-size:clamp(30px,3.6vw,52px);line-height:1.18;color:var(--night)}
+.quote cite{display:block;margin-top:24px;font-style:normal;font-size:15px;color:#6b6788}
+
+/* about */
+.about{color:#fff;min-height:92svh;display:flex;align-items:flex-end;padding:16vh 0 9vh}
+.about .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,33,79,0) 30%,rgba(35,33,79,.65))}
+.who{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.who img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:top;border:5px solid var(--vio)}
+.who .hand{font-size:30px;line-height:1.05;transform:rotate(-4deg)}
+.who svg{width:60px;height:40px}
+.about h2{font-size:clamp(54px,8vw,120px);line-height:1;margin:0 0 18px}
+.about p{max-width:640px;font-size:18px;margin:0 0 12px;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+
+/* start + faq */
+.start{background:var(--pine);color:#fff;padding:14vh 0}
+.start-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:start}
+.start h2{font-size:clamp(60px,8vw,120px);line-height:1;margin:0 0 20px}
+.steps{list-style:none;padding:0;margin:0 0 28px}
+.steps li{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.18)}
+.steps b{font-family:Prata,serif;font-weight:400;font-size:34px;line-height:1;color:var(--star);width:36px}
+.steps strong{display:block;font-size:18px}
+.faq{background:var(--cream);color:var(--ink);border-radius:26px;padding:10px clamp(18px,3vw,32px)}
+.faq details{border-bottom:1px solid #e3dccb}
+.faq details:last-child{border:0}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 28px Prata,serif;color:var(--ind);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 20px;font-size:16px;color:#3d3a57}
+
+/* footer */
+.foot{color:#fff;padding:12vh 0 26px;text-align:center}
+.foot .bg::after{content:"";position:absolute;inset:0;background:rgba(35,33,79,.28)}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:26px;font-size:15px}
+.flinks a{text-decoration:none}
+.mega{font-size:clamp(64px,15vw,240px);line-height:.95;margin:8vh 0 6vh;letter-spacing:-.02em}
+.mega i{font-style:normal;color:var(--star)}
+.disc{font-size:13px;opacity:.9;max-width:720px;margin:0 auto}
+.copy{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 24px 22px;font-size:13px;color:#6b6788}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+/* logo 09.12 «Овальная галактика» */
+.nav,.nav.on{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(20,33,61,.14);color:var(--ink)}
+.logo img{width:auto;height:34px}
+.nav .btn.b-light,.nav.on .btn.b-light{background:var(--ink);color:#fff}
+.b-light{color:var(--ink)}
+.dot{color:var(--cor)}
+.badge b{background:var(--cor);color:var(--ink)}
+.c1{background:#14213D}.c2{background:#FF6A3D;color:var(--ink)}.c3{background:#7FD1B9;color:var(--ink)}.c4{background:#3F409E}
+.c2 .chip,.c3 .chip{background:rgba(20,33,61,.1);border-color:rgba(20,33,61,.3)}
+.c1 .chip.now{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.card .ph img{filter:none;background:#dcefff}
+.sc:nth-child(1){background:#3F409E}.sc:nth-child(2){background:#EAF4F4}.sc:nth-child(3){background:#FF6A3D;color:var(--ink)}.sc:nth-child(4){background:#7FD1B9;color:var(--ink)}
+.sc:nth-child(3) .mock,.sc:nth-child(4) .mock{color:var(--ink)}
+.timer{border-color:rgba(255,255,255,.35)}
+.mod.now{border-color:var(--cor);box-shadow:inset 0 0 0 1px var(--cor)}.mod.now span{color:#c2410c}
+.mod.jan span{color:var(--ind)}
+.mock .mt{color:var(--ink)}
+.mock .bars i{background:var(--mint)}.mock .bars i:last-child{background:var(--cor)}
+.mock .bju span{background:var(--air)}
+.feat b{color:var(--ink)}
+.xc .code{color:var(--cor)}
+.xc img{background:#dcefff}
+.screens h2,.need h2{color:var(--ink)}
+.phones figcaption{color:var(--cor)}
+.quote img{width:min(420px,80vw);height:auto}
+.quote blockquote{color:var(--ink)}
+.start{background:var(--ink)}
+.steps b{color:var(--mint)}
+.faq summary::after{color:var(--cor)}
+.mega{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em}.mega i{color:var(--cor)}
+.copy{border-top:4px solid;border-image:linear-gradient(90deg,#14213D,#3F409E,#7FD1B9,#FF6A3D) 1;margin:0 12px;padding-top:14px;color:#4d5a73}
+.pm-card i{background:var(--ink)!important}
+.ph-mock{position:relative;aspect-ratio:520/1125;border-radius:30px;border:7px solid #14204a;background:#f4f8ff;box-shadow:0 24px 50px rgba(35,33,79,.25);padding:20px 14px 54px;text-align:left;display:flex;flex-direction:column;gap:6px;overflow:hidden;font-size:12px;color:var(--ink)}
+.ph-mock small{color:#6a7896;font-size:11px}
+.ph-mock strong{font-size:18px;color:var(--ind);line-height:1.15}
+.ph-mock>span{color:#6a7896}
+.pm-card{background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(10,84,180,.1)}
+.pm-card em{font-style:normal;font-size:10px;letter-spacing:.08em;color:#6a7896;text-transform:uppercase}
+.pm-card img{border-radius:12px;height:150px;object-fit:cover;object-position:top;background:#dcefff;border:0;box-shadow:none}
+.pm-card i{font-style:normal;text-align:center;background:var(--ind);color:#fff;border-radius:99px;padding:8px;font-weight:700}
+.ph-mock .pm-big{border-radius:14px;height:180px;object-fit:cover;object-position:top;background:#dcefff;border:0;box-shadow:none}
+.ph-mock ul{margin:4px 0 0;padding-left:16px;line-height:1.4}
+.pm-tab{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 4px;background:#fff;border-top:1px solid #e3ebf7;font-size:9px;color:#6a7896}
+.pm-tab span:first-child{color:var(--ind);font-weight:700}
+/* effects 09.12 — по оригиналу mentaledge */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+.nav{transform:translate(-50%,calc(-100% - 40px));transition:transform .6s cubic-bezier(.22,1,.36,1),background .35s,color .35s,box-shadow .35s}
+.nav.on{transform:translate(-50%,0)}
+.nav .logo .lw{display:none}
+.nav[data-theme=ink]{background:rgba(20,33,61,.94);color:#fff;box-shadow:0 12px 32px rgba(5,10,30,.35)}
+.nav[data-theme=ink] .logo .lk{display:none}.nav[data-theme=ink] .logo .lw{display:block}
+.nav[data-theme=ink] .btn.b-light{background:#fff;color:var(--ink)}
+.nav[data-theme=ink] .burger{background:#fff;color:var(--ink)}
+.rot{display:inline-grid;justify-items:start;vertical-align:bottom;min-width:0}
+.rot .ph{grid-area:1/1;white-space:nowrap;transition:none!important}
+.rot .ph i{font-style:normal;display:inline-block;--p:clamp(0,calc((var(--dust,0) - var(--d,0))*2.2),1);opacity:calc(1 - var(--p));filter:blur(calc(var(--p)*9px));transform:translate3d(calc(var(--dx)*var(--p)),calc(var(--dy)*var(--p)),0) rotate(calc(var(--r)*var(--p)))}
+.card{transform:translate3d(0,calc((1 - var(--drop,1))*60vh),0) rotate(calc((1 - var(--drop,1))*9deg));opacity:clamp(0,calc(var(--drop,1)*2.5),1);transform-origin:50% 100%}
+.card .ph img{transform:translateY(calc(var(--sink,0)*22%));transition:none}
+.need .bg{right:-14%;will-change:transform}
+.need h2 .line{display:inline-block;transform:translateX(calc(var(--split,0)*-3vw))}
+.need h2 .big{display:inline-block;transform:translateX(calc(var(--split,0)*6vw))}
+.sc{transform-origin:50% 0;transform:scale(calc(.94 + var(--enter,1)*.06 - var(--fly,0)*.07));filter:brightness(calc(1 - var(--fly,0)*.3))}
+.ptitle .line{display:inline-block;transform:translateX(calc(var(--jp,0)*-14vw));opacity:calc(1 - var(--jp,0)*.6)}
+.ptitle .big{transform:translateX(calc(var(--jp,0)*14vw));opacity:calc(1 - var(--jp,0)*.6)}
+.cbadge{position:fixed;top:0;left:0;z-index:60;width:136px;height:136px;margin:-68px 0 0 -68px;pointer-events:none}
+.cbadge .in{position:absolute;inset:0;border-radius:50%;background:var(--cb-bg,#fff);color:var(--cb-ink,var(--ink));transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 12px 40px rgba(20,18,50,.28)}
+.cbadge.on .in{transform:scale(1)}
+.cbadge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.cbadge b{position:absolute;inset:40px;border-radius:50%;background:var(--cor);color:var(--ink);display:grid;place-items:center}
+[data-cursor]{cursor:none}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;place-items:center;cursor:pointer;flex:none}
+.drawer{position:fixed;inset:0;z-index:80;background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:22px 24px 32px;transform:translateY(-100%);transition:transform .55s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .top{display:flex;justify-content:space-between;align-items:center}
+.drawer .top img{height:30px}
+.drawer .x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:22px;cursor:pointer}
+.drawer nav{display:flex;flex-direction:column;gap:6px;margin:auto 0}
+.drawer nav a{font-family:Prata,serif;font-size:clamp(40px,11vw,64px);line-height:1.15;color:#fff;text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .5s cubic-bezier(.22,1,.36,1)}
+.drawer.open nav a{opacity:1;transform:none}
+.drawer.open nav a:nth-child(2){transition-delay:.05s}.drawer.open nav a:nth-child(3){transition-delay:.1s}.drawer.open nav a:nth-child(4){transition-delay:.15s}.drawer.open nav a:nth-child(5){transition-delay:.2s}
+.drawer nav a span{font:600 14px Manrope,sans-serif;color:var(--cor);vertical-align:super;margin-right:10px}
+.drawer .ctas{display:grid;gap:10px}
+@media(max-width:980px){.burger{display:grid}}
+@media(max-width:800px){.card,.sc,.ptitle .line,.ptitle .big,.need h2 .line,.need h2 .big{transform:none!important;opacity:1!important;filter:none!important}.need .bg{right:0}}
+@media(max-width:520px){.ptitle .big{font-size:clamp(52px,17vw,84px)}}
+@media(hover:none),(pointer:coarse){.cbadge{display:none}[data-cursor]{cursor:pointer}}
+@media(prefers-reduced-motion:reduce){.card,.sc,.ptitle .line,.ptitle .big{transform:none!important;opacity:1!important;filter:none!important}.cbadge{display:none}[data-cursor]{cursor:pointer}}
+@media(max-width:980px){.links{display:none}.ex-head,.start-g{grid-template-columns:1fr}.grid9{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ .need{height:auto}.need .stick{position:relative;height:auto;padding:16vh 0 8vh}
+ .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:20px}
+ .card{scroll-snap-align:center;grid-template-columns:1fr;padding:26px 24px 0;min-height:0}
+ .card .ph{max-height:210px}
+ .sc{grid-template-columns:1fr;min-height:0}
+ .sc:nth-child(n){top:80px}
+ .ptitle .badge{position:relative;right:auto;bottom:auto;margin:26px auto 0;display:block}
+}
+@media(max-width:600px){
+ .frame,.need,.purpose{margin:8px}
+ .nav{top:14px;width:calc(100% - 28px);padding-left:16px}
+ .hero{min-height:640px;justify-content:flex-start;padding-top:22vh}
+ .hero-low{flex-direction:column;align-items:stretch;padding:22px 18px}
+ .hero-low .badge{display:none}
+ .ctas .btn{flex:1 1 100%;justify-content:center}
+ .grid9{grid-template-columns:1fr}.feat{grid-template-columns:1fr}
+ .xc{display:grid;grid-template-columns:112px minmax(0,1fr)}.xc img{height:100%;aspect-ratio:auto}.xc .t{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:14px 16px}.xc .code{font-size:30px}.xc .go{display:none}
+ .sc{padding:24px 20px}
+ .orbit{gap:8px}.day{font-size:14px}
+ .phones figure{width:200px}.ph-mock{font-size:11px;padding:16px 11px 46px}.ph-mock strong{font-size:15px}.pm-tab{font-size:7.5px}.pm-card img{height:120px}.ph-mock .pm-big{height:140px}
+ .who img{width:92px;height:92px}
+ .copy{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero .bg{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Buteyko.live, наверх"><img class="lk" src="img/logo_oval.svg" alt="buteyko.live"><img class="lw" src="img/logo_oval_w.svg" alt=""></a>
+  <nav class="links" aria-label="Разделы">
+    <a href="#nuzhno">Модули</a><a href="#den">День</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a>
+  </nav>
+  <a class="btn b-light" href="https://apps.apple.com/app/id6839001762"><span>Скачать</span><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+<button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h14M2 12h14"/></svg></button>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" inert>
+  <div class="top"><img src="img/logo_oval_w.svg" alt="buteyko.live"><button class="x" id="drawerX" type="button" aria-label="Закрыть меню">×</button></div>
+  <nav><a href="#nuzhno"><span>01</span>Модули</a><a href="#den"><span>02</span>День</a><a href="#nedelya"><span>03</span>Неделя</a><a href="#uprazhneniya"><span>04</span>Упражнения</a><a href="#voprosy"><span>05</span>Вопросы</a></nav>
+  <div class="ctas"><a class="btn b-light" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn b-ghost" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+</div>
+<div class="cbadge" id="cbadge" aria-hidden="true"><div class="in"><svg viewBox="0 0 136 136"><defs><path id="cbp" d="M68 68m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-family="Manrope" font-size="12" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cbp" id="cbt"> </textPath></text></svg><b><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b></div></div>
+
+<main id="top">
+<!-- 1. HERO -->
+<section class="frame hero" aria-label="Главная">
+  <div class="bg" id="heroBg" style="background-image:url(img/l_hero.webp)"></div>
+  <p class="line wide">как вы <span class="rot" id="rot"><span>дышите</span></span></p>
+  <h1 class="big serif">важно</h1>
+  <div class="hero-low">
+    <div>
+      <p>Buteyko.live — приложение для здорового дыхания по методу Бутейко: замер контрольной паузы, девять упражнений с голосом, дневник и модули на каждый день недели.</p>
+      <div class="ctas">
+        <a class="btn b-light" href="https://butejko.com/?app=1">Начать в браузере</a>
+        <a class="btn b-ghost" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a>
+      </div>
+      <div class="note">Регистрация бесплатная. Android — скоро.</div>
+    </div>
+    <a class="badge" href="https://apps.apple.com/app/id6839001762" aria-label="Скачать приложение в App Store">
+      <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cp" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-family="Manrope" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="#fff"><textPath href="#cp">СКАЧАТЬ ПРИЛОЖЕНИЕ · APP STORE · </textPath></text></svg>
+      <b><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>
+    </a>
+  </div>
+</section>
+
+<!-- 2. WHAT YOU NEED: horizontal -->
+<section class="need" id="nuzhno" data-nav-theme="light" aria-label="Что вам нужно">
+  <div class="stick">
+    <div class="bg" style="background-image:url(img/l_coast.webp)"></div>
+    <h2><span class="line wide">можно</span><br><span class="big serif">выбрать →</span></h2>
+    <div class="track" id="track">
+      <article class="card c1" data-cursor="ОТКРЫТЬ УПРАЖНЕНИЯ · " data-href="https://butejko.com/?app=1"><div><small>ПОМОЩЬ ДЛЯ</small><h3 class="serif">дыхания</h3><span class="chip now">В приложении сейчас</span>
+        <ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div>
+        <div class="ph"><img src="img/avf_1A.webp" alt="Упражнение 1А сидя" loading="lazy"></div></article>
+      <article class="card c2" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3 class="serif">питания</h3><span class="chip">С 15 января 2027</span>
+        <ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div>
+        <div class="ph"><img src="img/avf_2A.webp" alt="Спокойное дыхание сидя" loading="lazy"></div></article>
+      <article class="card c3" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3 class="serif">дома</h3><span class="chip">С 15 января 2027</span>
+        <ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div>
+        <div class="ph"><img src="img/avf_3A.webp" alt="Упражнение на осанку" loading="lazy"></div></article>
+      <article class="card c4" data-cursor="В ПЛАНАХ · ПОДРОБНЕЕ · " data-href="#voprosy"><div><small>ПОМОЩЬ ДЛЯ</small><h3 class="serif" style="font-size:clamp(24px,2.3vw,34px);overflow-wrap:normal">специалистов</h3><span class="chip">В планах</span>
+        <ul><li>Академия Бутейко для специалистов</li><li>Партнёрский кабинет для школ</li><li>Куратор видит результаты только с вашего согласия</li></ul></div>
+        <div class="ph"><img src="img/alik.webp" alt="Алик Муллахметов" loading="lazy"></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. DAY: stacking -->
+<section class="purpose" id="den" data-nav-theme="ink" aria-label="Один день с приложением">
+  <div class="ptitle rv">
+    <p class="line wide">дышите</p>
+    <h2 class="big serif">спокойно</h2>
+    <p class="lead">Один день с приложением: от утреннего замера до вечернего итога. Экраны примерные.</p>
+    <a class="badge" href="https://butejko.com/?app=1" aria-label="Открыть приложение в браузере">
+      <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cp2" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-family="Manrope" font-size="12.5" font-weight="700" letter-spacing="3.4" fill="#fff"><textPath href="#cp2">ОТКРЫТЬ В БРАУЗЕРЕ · БЕСПЛАТНО · </textPath></text></svg>
+      <b><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>
+    </a>
+  </div>
+  <div class="stack">
+    <article class="sc"><span class="num serif">01</span>
+      <div><small>УТРО · В ПРИЛОЖЕНИИ СЕЙЧАС</small><h3 class="serif">Измерьте контрольную паузу</h3><p>Спокойный выдох, «Старт» — и стоп при первом желании вдохнуть. Результат попадает в дневник, и вы видите свою динамику.</p><p><b>Попробуйте прямо здесь →</b></p></div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#F6C945" stroke-width="6" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-family="Prata" font-size="26" id="sec">0</text></svg>
+        <button class="btn b-light" id="go" type="button">Старт</button>
+        <p id="hint" aria-live="polite">Демонстрация. В приложении результат сохраняется в дневнике.</p>
+      </div></article>
+    <article class="sc"><span class="num serif">02</span>
+      <div><small>ДЕНЬ · С 15 ЯНВАРЯ 2027</small><h3 class="serif">Снимите еду на фото</h3><p>Разбор по фото: состав, порция, калории и БЖУ. Подсказка напомнит измерить паузу до еды и через 15 минут после.</p></div>
+      <div class="mock" aria-label="Пример экрана: разбор блюда по фото"><div class="mt">Проверь своё питание</div><div class="dish">фото обеда</div><div class="row"><span>Гречка с курицей и овощами</span></div><div class="row"><span>Порция</span><b>~350 г</b></div><div class="row"><span>Калории</span><b>~520 ккал</b></div><div class="bju"><span>Б 32</span><span>Ж 14</span><span>У 60</span></div><div class="tip">Измерьте паузу до еды и через 15 минут после.</div><small>Пример экрана. Оценка по фото ориентировочная.</small></div></article>
+    <article class="sc"><span class="num serif">03</span>
+      <div><small>ВЕЧЕР · С 15 ЯНВАРЯ 2027</small><h3 class="serif">Проверьте бирку одежды</h3><p>Фото бирки: волокна, значки ухода и страна происхождения. Без оценок «хорошо» или «плохо».</p></div>
+      <div class="mock" aria-label="Пример экрана: бирка одежды"><div class="mt">Проверь свою одежду</div><div class="row"><span>Состав</span><b>хлопок 80 %, полиэстер 20 %</b></div><div class="row"><span>Уход</span><b>стирка 30°, без отбеливателя</b></div><div class="row"><span>Страна</span><b>Португалия</b></div><div class="tip">Показываем, что написано на бирке, и объясняем значки ухода.</div><small>Пример экрана. Данные условные.</small></div></article>
+    <article class="sc"><span class="num serif">04</span>
+      <div><small>КАЖДЫЙ ДЕНЬ · В ПРИЛОЖЕНИИ СЕЙЧАС</small><h3 class="serif">Следите за динамикой</h3><p>Дневник, график и напоминания помогают не терять ритм и видеть, что меняется.</p></div>
+      <div class="mock" aria-label="Пример экрана: дневник пауз"><div class="mt">Дневник пауз</div><div class="bars"><i data-v="18" style="height:62%"></i><i data-v="20" style="height:69%"></i><i data-v="19" style="height:66%"></i><i data-v="22" style="height:76%"></i><i data-v="21" style="height:72%"></i><i data-v="24" style="height:83%"></i></div><small>Последние замеры, секунды. Пример экрана, данные условные.</small></div></article>
+  </div>
+</section>
+
+<!-- 4. WEEK: galaxy -->
+<section class="frame gal" id="nedelya" data-nav-theme="ink" aria-label="Семь тем недели">
+  <div class="bg" style="background-image:url(img/l_night.webp)"></div>
+  <div class="wrap">
+    <h2 class="rv"><span class="line wide">млечный путь</span><br><span class="big serif">вашей недели</span></h2>
+    <p class="lead rv">Семь тем на семь дней и 1000 направлений. Нажмите на день — откроются модули темы.</p>
+    <div class="orbit" id="orbit" role="group" aria-label="Дни недели"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 5. EXERCISES: forest -->
+<section class="frame ex" id="uprazhneniya" data-nav-theme="ink" aria-label="Упражнения">
+  <div class="bg" style="background-image:url(img/l_forest.webp)"></div>
+  <div class="wrap">
+    <div class="ex-head rv"><h2 class="serif">Девять упражнений в трёх комплексах</h2><p>Нажмите на упражнение: после бесплатной регистрации оно откроется сразу, с голосовым сопровождением.</p></div>
+    <div class="grid9" id="grid9"></div>
+    <div class="feat">
+      <div><b>Дневник</b>Ход контрольной паузы и выгрузка в PDF.</div>
+      <div><b>Напоминания</b>В то время, которое выберете вы сами.</div>
+      <div><b>Куратор</b>По желанию. Результаты передаются только с вашего согласия.</div>
+      <div><b>Четыре языка</b>Русский, украинский, немецкий и английский.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SCREENS -->
+<section class="screens" aria-label="Экраны приложения">
+  <h2 class="rv"><span class="line wide">так это</span><br><span class="big serif">выглядит</span></h2>
+  <p class="lead" style="color:#4a5478">Примеры экранов приложения</p>
+  <div class="phones">
+    <figure><div class="ph-mock" aria-label="Пример экрана «Сегодня»"><small>Сегодня</small><strong>Время для себя</strong><span>Спокойная практика. В своём ритме.</span><div class="pm-card"><em>Следующее упражнение</em><b>1A · Сидя</b><img src="img/avf_1A.webp" alt="" loading="lazy"><i>Начать 1А →</i></div><div class="pm-tab"><span>Сегодня</span><span>Программы</span><span>Журнал</span><span>Профиль</span></div></div><figcaption>сегодня</figcaption></figure>
+    <figure><img src="img/app_ru_02.webp" alt="Экран «Программы»" loading="lazy"><figcaption>программы</figcaption></figure>
+    <figure><div class="ph-mock" aria-label="Пример экрана «Об упражнении»"><small>‹ Назад</small><strong>Об упражнении</strong><span>1A · Сидя</span><img class="pm-big" src="img/avf_2B.webp" alt="" loading="lazy"><ul><li>Сядьте удобно, выпрямите спину</li><li>Закройте рот, дышите через нос</li></ul><div class="pm-tab"><span>Сегодня</span><span>Программы</span><span>Журнал</span><span>Профиль</span></div></div><figcaption>упражнение</figcaption></figure>
+    <figure><img src="img/app_ru_04.webp" alt="Экран «Длительность»" loading="lazy"><figcaption>таймер</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7. QUOTE -->
+<section class="quote wrap" aria-label="Наш знак">
+  <img src="img/logo_oval.svg" alt="Логотип Buteyko.live" loading="lazy">
+  <blockquote class="serif rv">«Звезда в центре галактики — человек, его жизнь и здоровье.»</blockquote>
+  <cite>Знак Buteyko.live «Овальная галактика»</cite>
+</section>
+
+<!-- 8. ABOUT -->
+<section class="frame about" aria-label="О проекте">
+  <div class="bg" style="background-image:url(img/l_hills.webp)"></div>
+  <div class="wrap">
+    <div class="who rv"><img src="img/alik2.webp" alt="Алик Муллахметов" loading="lazy">
+      <svg viewBox="0 0 60 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M56 6C40 4 22 10 10 30M10 30l2-11M10 30l10-4"/></svg>
+      <span class="hand">Алик<br>Муллахметов</span></div>
+    <h2 class="serif rv">О проекте</h2>
+    <p class="rv">Buteyko.live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни. Методическая основа — Алик Муллахметов, методист-ревизор ВЛГД с практикой более 30 лет.</p>
+    <p class="rv">Модули выбираете вы сами, без одного большого курса. Новые появляются в приложении без переустановки.</p>
+  </div>
+</section>
+
+<!-- 9. START + FAQ -->
+<section class="frame start" id="voprosy" data-nav-theme="ink" aria-label="Как начать и вопросы">
+  <div class="wrap start-g">
+    <div class="rv">
+      <h2 class="serif">Начнём</h2>
+      <ol class="steps">
+        <li><b>1</b><div><strong>Скачайте приложение</strong>App Store сейчас, Google Play скоро. Или откройте в браузере.</div></li>
+        <li><b>2</b><div><strong>Выберите модуль</strong>Начните с «Метод Бутейко» и упражнения 1А.</div></li>
+        <li><b>3</b><div><strong>Занимайтесь в своём темпе</strong>Приложение напомнит и покажет динамику.</div></li>
+      </ol>
+      <div class="ctas"><a class="btn b-light" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><a class="btn b-ghost" href="https://butejko.com/?app=1">Начать в браузере</a></div>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Что входит в приложение?</summary><p>Модули по методу Бутейко и смежным темам: упражнения, контрольная пауза, дневник, напоминания, а также проверки питания и одежды по фото. Набор модулей растёт, новые появляются без переустановки.</p></details>
+      <details><summary>На каких устройствах работает?</summary><p>iPhone: приложение уже в App Store. Версия для Android проходит проверку Google Play и скоро появится. В браузере работает на компьютере и телефоне.</p></details>
+      <details><summary>Можно выбрать только интересные модули?</summary><p>Да. Приложение не навязывает один большой курс: вы собираете набор под свои задачи.</p></details>
+      <details><summary>Подойдёт ли новичкам?</summary><p>Да. Начните с модуля «Метод Бутейко» и упражнения 1А: приложение подскажет следующий шаг и напомнит о занятии.</p></details>
+      <details><summary>Это заменяет врача?</summary><p>Нет. Приложение не ставит диагнозов и не назначает лечение. Оценки по фото ориентировочные, ИИ может ошибаться. При вопросах о здоровье обращайтесь к врачу.</p></details>
+      <details><summary>Сколько это стоит?</summary><p>Регистрация бесплатная. Состав и условия доступа уточняются по мере разработки — мы сообщим об этом в приложении и на сайте.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 10. FOOTER -->
+<footer class="frame foot">
+  <div class="bg" style="background-image:url(img/l_coast.webp);background-position:bottom"></div>
+  <nav class="flinks" aria-label="Ссылки"><a href="#nuzhno">Модули</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
+  <div class="mega">buteyko<i>.</i>live</div>
+  <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные, искусственный интеллект может ошибаться.</p>
+</footer>
+<div class="copy"><span>© 2026 Buteyko.live</span><span>Дыши · Учись · Живи</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// nav
+const nav=$('#nav');
+const themed=[...document.querySelectorAll('[data-nav-theme]')];
+const onNav=()=>{nav.classList.toggle('on',scrollY>innerHeight*.55);const probe=nav.getBoundingClientRect().bottom-10;
+  const cur=themed.find(x=>{const r=x.getBoundingClientRect();return r.top<=probe&&r.bottom>probe});const th=cur?cur.dataset.navTheme:'light';if(nav.dataset.theme!==th)nav.dataset.theme=th};
+
+// smooth scroll (Lenis, как в оригинале)
+if(window.Lenis&&!reduce){window.lenis=new Lenis({autoRaf:true,lerp:.11,wheelMultiplier:.9,anchors:true})}
+const clamp=v=>Math.min(Math.max(v,0),1),ease=v=>v*v*(3-2*v),easeIn=v=>v*v*(2-v),back=v=>{const o=1.25,x=v-1;return 1+(o+1)*x*x*x+o*x*x};
+
+// words dissolve into dust
+const words=['дышите','спите','едите','двигаетесь','живёте'];const rot=$('#rot');
+rot.innerHTML=words.map((w,k)=>'<span class="ph"'+(k?' aria-hidden="true"':'')+' style="--dust:'+(k?1:0)+'">'+[...w].map(c=>'<i style="--dx:'+(Math.random()*120+30).toFixed(0)+'px;--dy:'+(-Math.random()*140-40).toFixed(0)+'px;--r:'+(Math.random()*70-35).toFixed(0)+'deg;--d:'+(Math.random()*.45).toFixed(3)+'">'+c+'</i>').join('')+'</span>').join('');
+const phs=[...rot.querySelectorAll('.ph')];
+if(!reduce){let cur=0;const swap=()=>{const nx=(cur+1)%phs.length,a=phs[cur],b=phs[nx],t0=performance.now();
+  const step=now=>{const t=Math.min((now-t0)/1000,1);a.style.setProperty('--dust',ease(Math.min(t/.7,1)).toFixed(4));b.style.setProperty('--dust',(1-ease(clamp((t-.3)/.7))).toFixed(4));
+    if(t<1)requestAnimationFrame(step);else{a.setAttribute('aria-hidden','true');b.removeAttribute('aria-hidden');cur=nx;setTimeout(swap,1500)}};requestAnimationFrame(step)};
+  setTimeout(swap,1600)}
+
+// hero zoom + horizontal track
+const hb=$('#heroBg'),need=$('#nuzhno'),track=$('#track'),needBg=need.querySelector('.bg'),needH=need.querySelector('h2'),cards=[...track.querySelectorAll('.card')];
+const scs=[...document.querySelectorAll('.sc')],ptitle=$('.ptitle');
+const onScroll=()=>{
+  onNav();
+  if(reduce)return;
+  const p=Math.min(scrollY/innerHeight,1);hb.style.transform='scale('+(1.08-p*.08)+')';
+  const vh=innerHeight;
+  if(innerWidth>800){
+    const r=need.getBoundingClientRect(),split=ease(clamp(-r.top/(vh*.5))),pp=clamp((-r.top-vh*.25)/(need.offsetHeight-vh*1.25));
+    const W=need.querySelector('.stick').clientWidth,travel=Math.max(track.scrollWidth-W+40,0),pan=pp*travel;
+    track.style.transform='translateX('+(-pan)+'px)';
+    needBg.style.transform='translateX('+(-pp*(needBg.offsetWidth-W))+'px)';
+    needH.style.setProperty('--split',split.toFixed(4));
+    const pad=parseFloat(getComputedStyle(track).paddingLeft);
+    cards.forEach(c=>{const left=c.offsetLeft-pan,e=clamp((W-left)/Math.min(W*.55,c.offsetWidth+pad));
+      c.style.setProperty('--drop',back(e).toFixed(4));c.style.setProperty('--sink',ease(clamp((W*.55-left)/W)).toFixed(4))});
+    const st=parseFloat(getComputedStyle(scs[0]).top)||100,tops=scs.map(x=>x.getBoundingClientRect().top-st);
+    scs.forEach((x,i)=>{x.style.setProperty('--enter',ease(clamp(1-tops[i]/(vh*.75))).toFixed(4));
+      x.style.setProperty('--fly',i<scs.length-1?easeIn(clamp(1-tops[i+1]/(vh*.6))).toFixed(4):'0')});
+    const jt=ptitle.getBoundingClientRect().top;ptitle.style.setProperty('--jp',(1-ease(clamp((vh*.95-jt)/(vh*.5)))).toFixed(4));
+  }
+};
+let tick=false;const req=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false})};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);onScroll();
+document.fonts&&document.fonts.ready.then(onScroll);
+
+// cursor badge (как в оригинале: круглый значок едет за курсором)
+const cb=$('#cbadge'),cbt=$('#cbt'),fine=matchMedia('(hover:hover) and (pointer:fine)');let px=0,py=0,bx=0,by=0,over=null,raf=null;
+const render=()=>{bx+=(px-bx)*.22;by+=(py-by)*.22;cb.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';raf=over?requestAnimationFrame(render):null};
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+const bindCursor=el=>{el.addEventListener('pointerenter',e=>{if(!fine.matches||reduce)return;const t=el.dataset.cursor;cbt.textContent=t+t+t.slice(0,Math.max(0,34-t.length*2));
+    const bg=getComputedStyle(el).backgroundColor;cb.style.setProperty('--cb-bg','#fff');px=e.clientX;py=e.clientY;if(!over){bx=px;by=py}over=el;cb.classList.add('on');if(!raf)render()});
+  el.addEventListener('pointerleave',()=>{if(over===el){over=null;cb.classList.remove('on')}});
+  if(el.dataset.href)el.addEventListener('click',()=>{const h=el.dataset.href;if(h.startsWith('#')){window.lenis?lenis.scrollTo(h):document.querySelector(h).scrollIntoView()}else location.href=h})};
+document.querySelectorAll('.card[data-cursor]').forEach(bindCursor);
+
+// mobile menu
+const bur=$('#burger'),dr=$('#drawer'),drx=$('#drawerX');
+const setMenu=o=>{dr.classList.toggle('open',o);dr.inert=!o;bur.setAttribute('aria-expanded',String(o));if(window.lenis)o?lenis.stop():lenis.start();if(o)drx.focus();else bur.focus()};
+bur.addEventListener('click',()=>setMenu(true));drx.addEventListener('click',()=>setMenu(false));
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))setMenu(false)});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// timer
+let t=null,s=0;const go=$('#go'),sec=$('#sec'),arc=$('#arc'),hint=$('#hint');
+const stop=()=>{clearInterval(t);t=null};
+go.addEventListener('click',()=>{
+  if(t){stop();go.textContent='Ещё раз';hint.textContent='Ваша пауза: '+s+' с. В приложении она попадёт в дневник.';return}
+  s=0;sec.textContent='0';go.textContent='Стоп';hint.textContent='Идёт отсчёт. Остановите при первом желании вдохнуть.';
+  t=setInterval(()=>{s++;sec.textContent=s;arc.setAttribute('stroke-dashoffset',String(276.5*(1-Math.min(s,60)/60)));if(s>=120)go.click()},1000);
+});
+
+// week
+const P='plan',N='now',J='jan';
+const days=[
+ {d:'Пн',n:'Дыхание',s:'Лёгкое, спокойное, носовое',c:'#FF6A3D',m:[['Освой метод Бутейко',N],['Бутейко 24/7'],['Бутейко в повседневной жизни'],['Дисциплина под контролем'],['Дневник здоровья и дыхания'],['Найди свои раздышивающие факторы'],['Всё для красивой речи'],['Академия Бутейко'],['Партнёрский кабинет для школ и специалистов']]},
+ {d:'Вт',n:'Расслабление',s:'Снятие напряжения, восстановление',c:'#7FD1B9',m:[['Всё для внутреннего спокойствия'],['Всё для хорошего зрения'],['Улучши свою гибкость'],['Улучши свою осанку']]},
+ {d:'Ср',n:'Движение',s:'Естественная активность и энергия',c:'#FFB59E',m:[['Дыхание и спорт'],['Улучши свою выносливость'],['Активное долголетие'],['Удиви себя']]},
+ {d:'Чт',n:'Питание',s:'Поддержка лёгкого дыхания и здоровья',c:'#B5E8D8',m:[['Проверь своё питание',J],['Мой дневник питания'],['Проверь свою аптечку'],['Мои лекарства'],['Разберись в медицинских документах'],['Проверь свою одежду',J],['Проверь свою косметику'],['Проверь своё жильё'],['Здоровый микроклимат дома']]},
+ {d:'Пт',n:'Сон',s:'Глубокий отдых и восстановление',c:'#C9B8F0',m:[['Всё для хорошего сна'],['Послушай своё ночное дыхание']]},
+ {d:'Сб',n:'Эмоции',s:'Спокойствие, радость, устойчивость',c:'#FFD6A5',m:[['Управляй своими эмоциями'],['Подготовься к трудному разговору'],['Поговори со мной'],['Группы психологической поддержки'],['Семья и забота о близких']]},
+ {d:'Вс',n:'Осознанность',s:'Забота о себе, осознанные привычки',c:'#EAF4F4',m:[['Мой жизненный навигатор'],['Найди своё увлечение'],['Финансы, профессия и своё дело'],['Улучши свою концентрацию'],['Напиши свою книгу голосом'],['Воплоти свою идею'],['Найди единомышленников'],['Найди своего специалиста'],['Группы по здоровью']]}];
+const lab={now:'В приложении сейчас',jan:'В разработке · с 15 января 2027',plan:'В планах'};
+const orbit=$('#orbit'),panel=$('#panel');
+orbit.innerHTML=days.map((x,i)=>'<button class="day" type="button" data-i="'+i+'" style="--c:'+x.c+'" aria-pressed="false"><b>'+x.d+'</b>'+x.n+'</button>').join('');
+const show=i=>{const x=days[i];
+  orbit.querySelectorAll('.day').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  panel.innerHTML='<h3 class="serif">'+x.d+' · '+x.n+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+
+   x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
+orbit.addEventListener('click',e=>{const b=e.target.closest('.day');if(b)show(+b.dataset.i)});
+show(0);
+
+// exercises
+const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
+$('#grid9').innerHTML=ex.map(e=>'<a class="xc rv" data-cursor="НАЧАТЬ УПРАЖНЕНИЕ · " href="https://butejko.com/?app=1"><img src="img/av_'+e[0]+'.webp" alt="Упражнение '+e[0]+': '+e[1]+'" loading="lazy"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></div></a>').join('');
+document.querySelectorAll('#grid9 .rv').forEach(el=>{io.observe(el);bindCursor(el)});
+});
+</script>
+<!-- design switcher 10.12 (один сайт — три дизайна) -->
+<style>
+#dzw{position:fixed;right:16px;bottom:16px;z-index:100;font:600 14px/1.2 Manrope,system-ui,sans-serif;color:#fff}
+#dzw *{box-sizing:border-box}
+#dzb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(20,33,61,.82);color:#fff;font:inherit;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(20,33,61,.35)}
+#dzb i{display:flex;gap:3px}#dzb i b{width:9px;height:9px;border-radius:50%;background:#7FD1B9}#dzb i b:nth-child(2){background:#FF6A3D}#dzb i b:nth-child(3){background:#EAF4F4}
+#dzp{position:absolute;right:0;bottom:54px;width:270px;padding:10px;border-radius:20px;background:rgba(20,33,61,.94);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.98);transform-origin:100% 100%;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+#dzw.open #dzp{opacity:1;transform:none;visibility:visible}
+#dzp p{margin:4px 8px 8px;font-size:12px;font-weight:500;color:rgba(234,244,244,.7)}
+#dzp a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;color:#fff;text-decoration:none}
+#dzp a:hover,#dzp a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+#dzp a img{width:64px;height:40px;object-fit:cover;border-radius:8px;flex:none;border:1px solid rgba(255,255,255,.15)}
+#dzp a span{display:block;font-size:12px;font-weight:500;color:rgba(234,244,244,.65);margin-top:2px}
+#dzp a[aria-current=true]{background:rgba(255,106,61,.16);box-shadow:inset 0 0 0 1px rgba(255,106,61,.6)}
+#dzp a.all{justify-content:center;font-size:13px;color:#7FD1B9;margin-top:4px}
+@media(max-width:600px){#dzw{right:12px;bottom:12px}#dzb span{display:none}#dzb{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){#dzp{transition:none}}
+/* в дизайне 1 справа внизу круглый значок «скачать» — переключатель по центру */
+#dzw{right:auto;left:50%;transform:translateX(-50%)}#dzp{right:auto;left:50%;margin-left:-135px;transform-origin:50% 100%}
+</style>
+<div id="dzw" data-cur="1">
+  <button id="dzb" type="button" aria-expanded="false" aria-controls="dzp" aria-label="Сменить дизайн страницы"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Дизайн</span></button>
+  <div id="dzp" role="menu" aria-label="Дизайн страницы">
+    <p>Выберите, как вам удобнее. Выбор запомнится.</p>
+    <a role="menuitem" href="../v1/index.html" data-v="1"><img src="../img/prev1.webp" alt=""><div>Природа<span>небо, полёт, облака</span></div></a>
+    <a role="menuitem" href="../v2/index.html" data-v="2"><img src="../img/prev2.webp" alt=""><div>Дневник<span>рисованный, тёплый</span></div></a>
+    <a role="menuitem" href="../v3/index.html" data-v="3"><img src="../img/prev3.webp" alt=""><div>Космос<span>синий, голограммы</span></div></a>
+    <a role="menuitem" class="all" href="../index.html#vybor">Все дизайны рядом</a>
+  </div>
+</div>
+<script>
+{const w=document.getElementById('dzw'),b=document.getElementById('dzb'),cur=w.dataset.cur;
+ const save=v=>{try{localStorage.setItem('buteyko-live-design',v)}catch(e){}};
+ save(cur);
+ w.querySelectorAll('a[data-v]').forEach(a=>{if(a.dataset.v===cur)a.setAttribute('aria-current','true');a.addEventListener('click',()=>save(a.dataset.v))});
+ const set=o=>{w.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!w.classList.contains('open'))});
+ document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
+</script>
+<script src="../music.js" data-design="1"></script>
+</body>
+</html>

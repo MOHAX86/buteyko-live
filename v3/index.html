@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buteyko.live — дыхание нового времени</title>
+<meta name="description" content="Buteyko.live — приложение для спокойного дыхания по методу Бутейко: контрольная пауза, девять упражнений с голосом, дневник и модули обо всём, что нас окружает.">
+<!--
+  CONCEPT: «Ядро». Тёмное пространство, стекло, сеть частиц и светящееся ядро-галактика из знака Buteyko.live.
+  Образец: видео Pinterest (tech-агентство) — разбор в 2026-12-09_разбор_образца_видео.md.
+  Собраны идеи лендингов 1 (mentaledge) и 2 (дневник): пыль-слова, плавная прокрутка, меню, значок за курсором,
+  слова-разделы с карточками, стопка, книжка дня, орбита тем, дышащее ядро, таймер паузы, неделя, упражнения, звук.
+  BRAND 09.12 «Овальная галактика»: чернильный #14213D, коралл #FF6A3D, мята #7FD1B9, воздух #EAF4F4, белый; Manrope.
+  ART: ChatGPT (папка chatgpt/).
+-->
+<link rel="icon" href="img/logo_oval.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#1E3563;--ink:#14213D;--ink2:#1A2D57;--cor:#FF6A3D;--mint:#7FD1B9;--air:#EAF4F4;--txt:#C9D6DE;--dim:#8494A8;--line:rgba(234,244,244,.14);--r:28px;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#4A6DB5 0%,var(--bg) 58%) fixed,var(--bg);color:var(--txt);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{color:#fff;font-weight:800;letter-spacing:-.035em;margin:0}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto;position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:10px}
+main,footer{position:relative;z-index:1}
+
+/* background network + cursor light */
+#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+.spot{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(127,209,185,.13),transparent 65%);pointer-events:none;z-index:0;transition:opacity .4s}
+
+/* intro: logo reveal (как финал ролика) */
+#intro{display:none}
+.js #intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+#intro.done{opacity:0;visibility:hidden}
+#intro img{width:min(420px,70vw);filter:drop-shadow(0 0 30px rgba(127,209,185,.45));animation:logoin 1.3s cubic-bezier(.22,1,.36,1) both}
+#intro .ln{position:absolute;left:50%;top:50%;width:min(620px,90vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--mint),transparent);animation:sweep 1.2s ease .2s both}
+@keyframes logoin{from{opacity:0;transform:scale(.86);filter:blur(12px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{opacity:0;transform:translateX(-50%) scaleX(0)}50%{opacity:1}to{opacity:0;transform:translateX(-50%) scaleX(1)}}
+
+/* glass */
+.gl{position:relative;background:linear-gradient(140deg,rgba(234,244,244,.10),rgba(234,244,244,.025));border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.45)}
+.gl::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(127,209,185,.9),rgba(255,106,61,.35) 25%,transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.gl:hover::before{opacity:1}
+
+/* buttons, chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.b-cor{background:var(--cor);color:var(--ink);box-shadow:0 10px 40px rgba(255,106,61,.35)}
+.b-cor:hover{box-shadow:0 14px 50px rgba(255,106,61,.55)}
+.b-gl{background:rgba(234,244,244,.08);color:#fff;border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.b-gl:hover{background:rgba(234,244,244,.14)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--txt);background:rgba(234,244,244,.05)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.chip.now{color:var(--mint);border-color:rgba(127,209,185,.45)}.chip.now::before{background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.chip.jan{color:#FFB59E;border-color:rgba(255,106,61,.4)}.chip.jan::before{background:var(--cor);box-shadow:0 0 10px var(--cor)}
+.eyebrow{font:600 13px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
+.grad{background:linear-gradient(180deg,#fff 20%,#BFE8DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:clamp(90px,14vh,150px) 0}
+.sh{max-width:760px;margin:0 0 42px}
+.sh.c{margin:0 auto 46px;text-align:center}
+.sh h2{font-size:clamp(40px,6vw,84px);line-height:.98;margin:12px 0 14px}
+.sh p{margin:0;color:var(--txt);max-width:620px}
+.sh.c p{margin:0 auto}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;z-index:60;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 20px;border-radius:999px;transform:translate(-50%,calc(-100% - 30px));transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.nav.on{transform:translate(-50%,0)}
+.nav .logo img{height:30px;width:auto}
+.links{display:flex;gap:26px;font-size:14px}
+.links a{text-decoration:none;color:var(--txt)}.links a:hover{color:#fff}
+.nav .right{display:flex;gap:8px;align-items:center}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(234,244,244,.06);color:#fff;display:grid;place-items:center;cursor:pointer}
+.ib[aria-pressed=true]{color:var(--mint);border-color:rgba(127,209,185,.5);box-shadow:0 0 18px rgba(127,209,185,.3)}
+.burger{display:none}
+.drawer{position:fixed;inset:0;z-index:120;background:rgba(7,13,28,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;flex-direction:column;padding:22px 24px 30px;transform:translateY(-100%);visibility:hidden;transition:transform .55s cubic-bezier(.22,1,.36,1),visibility .55s}
+.drawer.open{transform:none;visibility:visible}
+.drawer .top{display:flex;justify-content:space-between;align-items:center}.drawer .top img{height:28px}
+.drawer nav{margin:auto 0;display:grid;gap:4px}
+.drawer nav a{font:800 clamp(38px,10vw,60px)/1.12 Manrope,sans-serif;letter-spacing:-.04em;color:#fff;text-decoration:none}
+.drawer nav a span{font:600 13px Manrope;color:var(--cor);vertical-align:super;margin-right:10px;letter-spacing:.1em}
+.drawer .ctas{display:grid;gap:10px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:110px 20px 140px}
+.hero .bg{position:absolute;inset:0;background:url(img/bg_hall.webp) center 60%/cover no-repeat;filter:brightness(1.9) saturate(1.15) hue-rotate(-6deg);opacity:.9;transform:scale(1.06);will-change:transform}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,transparent,rgba(30,53,99,.45) 70%,var(--bg)),linear-gradient(180deg,rgba(30,53,99,.2),transparent 30%,transparent 70%,var(--bg))}
+.core{position:absolute;left:50%;top:44%;width:min(640px,92vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;-webkit-mask:radial-gradient(circle,#000 42%,transparent 70%);mask:radial-gradient(circle,#000 42%,transparent 70%);mix-blend-mode:screen;opacity:.75}
+.core img{width:100%;height:100%;object-fit:cover;animation:breath 8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.9) rotate(0)}25%{transform:scale(1.02) rotate(4deg)}62%{transform:scale(.9) rotate(8deg)}}
+.hero .in{position:relative;z-index:2;max-width:1100px}
+.hero .line{font:300 clamp(26px,3.6vw,48px)/1.1 Manrope;letter-spacing:.08em;color:var(--air);margin:0}
+.rot{display:inline-grid;justify-items:start;vertical-align:bottom}
+.rot .ph{grid-area:1/1;white-space:nowrap;color:var(--mint);font-weight:600}
+.rot .ph i{font-style:normal;display:inline-block;--p:clamp(0,calc((var(--dust,0) - var(--d,0))*2.2),1);opacity:calc(1 - var(--p));filter:blur(calc(var(--p)*9px));transform:translate3d(calc(var(--dx)*var(--p)),calc(var(--dy)*var(--p)),0) rotate(calc(var(--r)*var(--p)))}
+.big{font-size:clamp(92px,17vw,260px);line-height:.88;letter-spacing:-.06em;margin:.06em 0 .12em}
+.big b{color:var(--cor);text-shadow:0 0 40px rgba(255,106,61,.7)}
+.hero p.lead{max-width:560px;margin:0 auto 26px;color:var(--txt);font-size:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.note{margin-top:14px;font-size:13px;color:var(--dim)}
+.float{position:absolute;z-index:1;width:230px;padding:16px;text-align:left;border-radius:20px;transform:translate3d(calc(var(--px,0)*var(--k)*1px),calc(var(--py,0)*var(--k)*1px),0) rotateX(calc(var(--py,0)*-.04deg)) rotateY(calc(var(--px,0)*.04deg));transition:transform .2s linear;animation:bob 7s ease-in-out infinite}
+.float small{display:block;font:600 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.float strong{display:block;color:#fff;font-size:15px}
+.f1{left:4%;top:22%;--k:22}.f2{right:4%;top:18%;--k:-18;animation-delay:-2s}.f3{left:7%;bottom:16%;--k:14;animation-delay:-4s}.f4{right:6%;bottom:18%;--k:-24;animation-delay:-1s}
+@keyframes bob{50%{margin-top:-10px}}
+.mini-ring{display:flex;align-items:center;gap:12px}
+.mini-ring svg{width:52px;height:52px;flex:none}
+.bars{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:8px}
+.bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,var(--mint),rgba(127,209,185,.25))}
+.bars i:last-child{background:linear-gradient(180deg,var(--cor),rgba(255,106,61,.3))}
+.play{display:flex;align-items:center;gap:10px;margin-top:8px}
+.play span{width:34px;height:34px;border-radius:50%;background:var(--cor);display:grid;place-items:center;color:var(--ink)}
+.wave{flex:1;height:22px;background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 6px);-webkit-mask:linear-gradient(90deg,#000,#000);mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 22' preserveAspectRatio='none'><path d='M0 11 Q5 2 10 11 T20 11 T30 11 T40 11 T50 11 T60 11 T70 11 T80 11 T90 11 T100 11 V22 H0Z M0 11 Q5 20 10 11' fill='black'/></svg>") ;opacity:.8}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;font:600 11px Manrope;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(var(--mint),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* words fly (как WEBSITES / APPS в ролике) */
+.fly{position:relative;height:520vh}
+.fly .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.fly .ttl{position:absolute;top:13vh;left:0;right:0;text-align:center;z-index:3}
+.fly .ttl h2{font-size:clamp(30px,4vw,54px)}
+.fw{position:absolute;left:50%;top:50%;font:800 clamp(70px,15vw,230px)/1 Manrope;letter-spacing:-.05em;white-space:nowrap;transform:translate(-50%,-50%) scale(var(--s,.3));opacity:var(--o,0);filter:blur(var(--b,0px));will-change:transform,opacity,filter;background:linear-gradient(180deg,#fff,rgba(191,232,219,.55));-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none}
+.fcard{position:absolute;right:max(4vw,16px);bottom:9vh;width:min(470px,calc(100% - 32px));padding:24px 26px;display:grid;grid-template-columns:1fr 110px;gap:16px;opacity:var(--o,0);transform:translateY(calc((1 - var(--drop,0))*70px)) rotate(calc((1 - var(--drop,0))*4deg));pointer-events:none}
+.fcard.act{pointer-events:auto}
+.fcard small{font:600 12px Manrope;letter-spacing:.2em;color:var(--mint)}
+.fcard h3{font-size:30px;margin:4px 0 10px}
+.fcard ul{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.fcard img{width:110px;height:150px;object-fit:cover;object-position:top;border-radius:16px;border:1px solid var(--line);align-self:end;background:#DDEFF5}
+.fdots{position:absolute;left:max(4vw,16px);bottom:10vh;display:grid;gap:10px;z-index:3}
+.fdots span{display:flex;align-items:center;gap:10px;font:600 12px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);transition:color .3s}
+.fdots span::before{content:"";width:22px;height:2px;background:currentColor;transition:width .3s}
+.fdots span.on{color:#fff}.fdots span.on::before{width:44px;background:var(--cor)}
+
+/* holo day (книжка дня) */
+.day{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
+.tabs{display:grid;gap:8px}
+.tabs button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid transparent;background:none;color:var(--txt);font:600 16px Manrope;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.tabs button b{font:800 13px Manrope;color:var(--dim);letter-spacing:.1em}
+.tabs button[aria-selected=true]{background:rgba(234,244,244,.07);border-color:var(--line);color:#fff}
+.tabs button[aria-selected=true] b{color:var(--cor)}
+.holo{position:relative}
+.hframe{position:relative;aspect-ratio:4/3;border-radius:30px;overflow:hidden}
+.hframe img,.shard{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 70% 72% at 50% 50%,#000 55%,transparent 100%);mask:radial-gradient(ellipse 70% 72% at 50% 50%,#000 55%,transparent 100%)}
+.shard{background-size:cover;background-position:center;will-change:transform,opacity;z-index:3}
+.hframe .flash{position:absolute;inset:0;z-index:4;background:radial-gradient(circle at 50% 50%,rgba(234,244,244,.5),transparent 60%);opacity:0;pointer-events:none}
+.hcap{position:absolute;left:24px;right:24px;bottom:22px;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.hcap h3{font-size:clamp(24px,2.8vw,36px);line-height:1.05;max-width:460px}
+.hcap p{margin:6px 0 0;max-width:520px;font-size:15px}
+.hcap .cap{text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.rings{position:absolute;left:50%;bottom:-36px;width:76%;aspect-ratio:4/1;transform:translateX(-50%);pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(127,209,185,.5);box-shadow:0 0 24px rgba(127,209,185,.35),inset 0 0 24px rgba(127,209,185,.2);animation:ring 4s linear infinite}
+.rings i:nth-child(2){animation-delay:-1.33s}.rings i:nth-child(3){animation-delay:-2.66s}
+@keyframes ring{0%{transform:scale(.45);opacity:0}30%{opacity:1}100%{transform:scale(1.05);opacity:0}}
+.hnext{margin-top:56px;display:flex;justify-content:flex-end}
+
+/* orbit (всё вокруг нас) */
+.orbit{position:relative;height:min(640px,78vw);min-height:460px}
+.orbit svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit .ell{fill:none;stroke:rgba(234,244,244,.12);stroke-width:1}
+.orbit .lk{fill:none;stroke:rgba(127,209,185,.45);stroke-width:1.2;stroke-dasharray:3 9;animation:flow 1.4s linear infinite}
+.orbit .lk.on{stroke:var(--cor);stroke-width:2}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.ocore{position:absolute;left:50%;top:50%;width:min(300px,42vw);aspect-ratio:1;transform:translate(-50%,-50%);-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%);mask:radial-gradient(circle,#000 40%,transparent 70%);mix-blend-mode:screen}
+.ocore img{width:100%;height:100%;object-fit:cover;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#fff;cursor:pointer;font:700 clamp(13px,1.5vw,18px) Manrope;letter-spacing:.14em;text-transform:uppercase}
+.node i{width:20px;height:20px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 6px rgba(127,209,185,.15),0 0 24px var(--mint);transition:transform .3s,background .3s}
+.node[aria-expanded=true] i{background:var(--cor);box-shadow:0 0 0 8px rgba(255,106,61,.18),0 0 30px var(--cor);transform:scale(1.25)}
+.opanel{max-width:620px;margin:10px auto 0;padding:26px 28px}
+.opanel h3{font-size:30px;margin:0 0 8px}
+.opanel p{margin:0 0 14px}
+
+/* breathe */
+.bgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.bcore{position:relative;aspect-ratio:1;width:min(520px,86vw);margin:0 auto;display:grid;place-items:center}
+.bcore .orb{position:absolute;inset:-6%;-webkit-mask:radial-gradient(circle,#000 52%,transparent 71%);mask:radial-gradient(circle,#000 52%,transparent 71%);mix-blend-mode:screen;transform:scale(var(--bs,.86));transition:transform 2s cubic-bezier(.45,0,.55,1)}
+.bcore .orb img{width:100%;height:100%;object-fit:cover}
+.bcore .rr{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(127,209,185,.25)}
+.bcore .rr:nth-child(2){inset:12%;border-style:dashed;animation:spin 50s linear infinite reverse}
+.bword{position:relative;z-index:2;text-align:center;font:800 clamp(28px,3.6vw,46px)/1.05 Manrope;letter-spacing:-.03em;color:#fff;text-shadow:0 0 30px rgba(7,13,28,.9)}
+.bword small{display:block;font:500 15px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin-top:8px}
+.timer{padding:30px}
+.timer h3{font-size:30px;margin:8px 0 10px}
+.tring{position:relative;width:210px;height:210px;margin:18px auto}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring .num{position:absolute;inset:0;display:grid;place-items:center;font:800 64px Manrope;color:#fff;letter-spacing:-.04em}
+.tring .num small{display:block;font:600 12px Manrope;letter-spacing:.2em;color:var(--dim);text-align:center;margin-top:-6px}
+.timer .hint{min-height:3.2em;font-size:15px;text-align:center;margin:0 0 16px}
+.timer .btn{width:100%}
+
+/* week */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.days button{position:relative;padding:18px 12px;border-radius:20px;border:1px solid var(--line);background:rgba(234,244,244,.04);color:var(--txt);font:600 14px Manrope;cursor:pointer;text-align:left;overflow:hidden;transition:transform .3s,background .3s,border-color .3s}
+.days button b{display:block;font:800 26px Manrope;color:#fff;letter-spacing:-.03em}
+.days button::after{content:"";position:absolute;right:-20px;top:-20px;width:70px;height:70px;border-radius:50%;background:var(--c);filter:blur(22px);opacity:.55}
+.days button:hover{transform:translateY(-4px)}
+.days button[aria-pressed=true]{background:rgba(234,244,244,.1);border-color:var(--c)}
+.wpanel{padding:26px 28px}
+.wpanel h3{font-size:30px}
+.wpanel .sub{margin:4px 0 16px;color:var(--dim)}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mod{padding:12px 14px;border-radius:14px;border:1px solid var(--line);font-size:14px;line-height:1.35;color:var(--txt);background:rgba(234,244,244,.03)}
+.mod span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.mod.now{border-color:rgba(127,209,185,.55);box-shadow:0 0 24px rgba(127,209,185,.12)}.mod.now span{color:var(--mint)}
+a.mod{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s}a.mod:hover,a.mod:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.mod.jan span{color:#FFB59E}
+.fine{font-size:12px;color:var(--dim);margin:14px 0 0}
+
+/* exercises */
+.exg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.xc{display:block;text-decoration:none;padding:12px;border-radius:24px;transition:transform .3s}
+.xc:hover{transform:translateY(-6px)}
+.xc img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:16px;background:#DDEFF5}
+.xc .t{display:flex;align-items:center;gap:14px;padding:14px 6px 4px}
+.xc .code{font:800 30px Manrope;letter-spacing:-.04em;color:var(--cor);text-shadow:0 0 20px rgba(255,106,61,.45)}
+.xc h3{font:600 16px/1.3 Manrope;letter-spacing:0;color:#fff}
+[data-cursor]{cursor:none}
+.cbadge{position:fixed;top:0;left:0;z-index:150;width:132px;height:132px;margin:-66px 0 0 -66px;pointer-events:none}
+.cbadge .in{position:absolute;inset:0;border-radius:50%;background:rgba(234,244,244,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(234,244,244,.3);color:#fff;transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 0 40px rgba(127,209,185,.25)}
+.cbadge.on .in{transform:scale(1)}
+.cbadge svg.t{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.cbadge b{position:absolute;inset:40px;border-radius:50%;background:var(--cor);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 24px rgba(255,106,61,.6)}
+
+/* phones + stack */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.phones{position:sticky;top:12vh;height:76vh;perspective:1400px;display:grid;place-items:center}
+.phone{position:absolute;width:min(260px,40vw);aspect-ratio:520/1125;border-radius:40px;border:8px solid #1b2440;background:#0b1224;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 60px rgba(127,209,185,.18),inset 0 0 0 1px rgba(255,255,255,.08);transform-style:preserve-3d}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ph1{transform:translateX(-26%) rotateY(calc(18deg - var(--pr,0)*18deg)) rotateZ(-6deg) translateZ(-40px)}
+.ph2{transform:translateX(26%) translateY(8%) rotateY(calc(-22deg + var(--pr,0)*22deg)) rotateZ(5deg)}
+.phones .glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(127,209,185,.25),transparent 65%);filter:blur(10px)}
+.stack{display:grid;gap:22px;padding-bottom:10vh}
+.sc{position:sticky;padding:34px 32px;background:linear-gradient(140deg,#1B2A4C,#0F1930 70%);backdrop-filter:none;-webkit-backdrop-filter:none;min-height:300px;transform-origin:50% 0;transform:scale(calc(.94 + var(--enter,1)*.06 - var(--fly,0)*.07));filter:brightness(calc(1 - var(--fly,0)*.45))}
+.sc:nth-child(1){top:14vh}.sc:nth-child(2){top:17vh}.sc:nth-child(3){top:20vh}.sc:nth-child(4){top:23vh}
+.sc .n{position:absolute;right:24px;top:10px;font:800 110px/1 Manrope;letter-spacing:-.06em;color:rgba(234,244,244,.06)}
+.sc h3{font-size:clamp(26px,2.6vw,36px);margin:10px 0 10px;line-height:1.05}
+.sc p{margin:0 0 14px}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;padding:30px}
+.about .pic{position:relative;border-radius:24px;overflow:hidden}
+.about .pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,13,28,.7))}
+.about .pic span{position:absolute;left:18px;bottom:16px;z-index:1;font:700 18px Manrope;color:#fff}
+.about h2{font-size:clamp(36px,4.5vw,60px);margin:10px 0 16px}
+.about p{margin:0 0 14px}
+
+/* start + faq */
+.fgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.steps{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:16px;padding:18px;border-radius:20px}
+.steps b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px Manrope;color:var(--ink);background:var(--mint);box-shadow:0 0 20px rgba(127,209,185,.5)}
+.steps strong{display:block;color:#fff;font-size:17px}
+.faq{padding:10px 26px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:last-child{border:0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;color:#fff;font:700 17px Manrope}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cor);font-size:24px;line-height:.9;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;font-size:15px}
+
+/* footer */
+footer{padding:120px 0 30px;text-align:center;overflow:hidden}
+.flogo{position:relative;width:min(760px,90vw);margin:0 auto}
+.flogo img{width:100%;filter:drop-shadow(0 0 40px rgba(127,209,185,.35))}
+.flogo .rings{bottom:-60px;width:90%}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:90px 0 20px;font-size:14px}
+.fl a{text-decoration:none;color:var(--txt)}
+.disc{max-width:760px;margin:0 auto 14px;font-size:12px;color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,1,.36,1),filter 1s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+
+@media(max-width:1000px){.links{display:none}.burger{display:grid}.float{display:none}.day{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs button{flex-direction:column;align-items:flex-start;gap:4px;padding:10px;font-size:13px}.bgrid,.pgrid,.about,.fgrid{grid-template-columns:1fr}.phones{position:relative;top:0;height:560px}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.mods{grid-template-columns:1fr 1fr}.exg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+ body{font-size:16px}
+ .nav .dl{display:none}
+ .hero{padding-bottom:110px}
+ .ctas .btn{flex:1 1 100%}
+ .fw{font-size:17vw}
+ .fcard{grid-template-columns:1fr;bottom:6vh;padding:20px}
+ .fcard img{display:none}
+ .fdots{display:none}
+ .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hframe{aspect-ratio:auto}
+ .hframe>img{position:relative;height:auto;aspect-ratio:4/3}
+ .hcap{position:static;padding:4px 18px 20px}
+ .orbit{min-height:420px}
+ .node{font-size:11px}
+ .days{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mods,.exg{grid-template-columns:1fr}
+ .sc{position:relative;top:auto!important;transform:none!important;filter:none!important}
+ .phones{height:470px}
+ .about{padding:18px}
+}
+@media(hover:none),(pointer:coarse){.cbadge,.spot{display:none}[data-cursor]{cursor:pointer}}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none;filter:none}
+ .js #intro{display:none}
+ .cbadge,.spot{display:none}[data-cursor]{cursor:pointer}
+}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><span class="ln"></span><img src="img/logo_oval_w.svg" alt=""></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<header class="nav gl" id="nav">
+  <a class="logo" href="#top" aria-label="Buteyko.live, наверх"><img src="img/logo_oval_w.svg" alt="buteyko.live"></a>
+  <nav class="links" aria-label="Разделы"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#voprosy">Вопросы</a></nav>
+  <div class="right">
+    <button class="ib" id="soundBtn" type="button" aria-pressed="false" aria-label="Звук дыхания"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1.5 1.5 1.5 4.5 0 6M20 6c3 3 3 9 0 12"/></svg></button>
+    <a class="btn b-cor dl" href="https://apps.apple.com/app/id6839001762" style="min-height:44px">Скачать</a>
+    <button class="ib burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6h14M2 12h14"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" inert>
+  <div class="top"><img src="img/logo_oval_w.svg" alt="buteyko.live"><button class="ib" id="drawerX" type="button" aria-label="Закрыть меню">✕</button></div>
+  <nav><a href="#moduli"><span>01</span>Модули</a><a href="#den"><span>02</span>День</a><a href="#vokrug"><span>03</span>Вокруг нас</a><a href="#dyshim"><span>04</span>Подышать</a><a href="#nedelya"><span>05</span>Неделя</a><a href="#voprosy"><span>06</span>Вопросы</a></nav>
+  <div class="ctas"><a class="btn b-cor" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn b-gl" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+</div>
+<div class="cbadge" id="cbadge" aria-hidden="true"><div class="in"><svg class="t" viewBox="0 0 132 132"><defs><path id="cbp" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Manrope" font-size="11.5" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cbp" id="cbt"> </textPath></text></svg><b><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b></div></div>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Главная">
+  <div class="bg" id="heroBg"></div>
+  <div class="core" aria-hidden="true"><img src="img/core.webp" alt=""></div>
+  <div class="float gl f1" aria-hidden="true"><small>Контрольная пауза</small><div class="mini-ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="rgba(234,244,244,.15)" stroke-width="4"/><circle cx="26" cy="26" r="22" fill="none" stroke="#7FD1B9" stroke-width="4" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="64" transform="rotate(-90 26 26)"/></svg><strong>32 секунды<br><span style="color:var(--mint);font-weight:600;font-size:13px">+4 за неделю</span></strong></div></div>
+  <div class="float gl f2" aria-hidden="true"><small>Дневник пауз</small><strong>7 дней</strong><div class="bars"><i style="height:42%"></i><i style="height:50%"></i><i style="height:48%"></i><i style="height:60%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:84%"></i></div></div>
+  <div class="float gl f3" aria-hidden="true"><small>Упражнение 1А</small><strong>В положении сидя</strong><div class="play"><span>▶</span><div class="wave"></div></div></div>
+  <div class="float gl f4" aria-hidden="true"><small>Напоминание</small><strong>07:30 · утренний замер</strong><div style="margin-top:8px"><span class="chip now">включено</span></div></div>
+  <div class="in">
+    <p class="line">как вы <span class="rot" id="rot"><span class="ph">дышите</span></span></p>
+    <h1 class="big grad">важно</h1>
+    <p class="lead">Buteyko.live — приложение для спокойного дыхания по методу Бутейко. И для всего, что нас окружает: еды, одежды, дома, сна.</p>
+    <div class="ctas"><a class="btn b-cor" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn b-gl" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+    <p class="note">Регистрация бесплатная. Android — скоро.</p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">листайте<i></i></div>
+</section>
+
+<!-- WORDS FLY -->
+<section class="fly" id="moduli" aria-label="Что умеет приложение">
+  <div class="stage" id="flyStage">
+    <div class="ttl"><span class="eyebrow">модули приложения</span><h2>можно выбрать →</h2></div>
+    <span class="fw" aria-hidden="true">ДЫХАНИЕ</span><span class="fw" aria-hidden="true">ПИТАНИЕ</span><span class="fw" aria-hidden="true">ДОМ</span><span class="fw" aria-hidden="true">ШКОЛЫ</span>
+    <article class="fcard gl" data-cursor="ОТКРЫТЬ УПРАЖНЕНИЯ · " data-href="https://butejko.com/?app=1"><div><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div><img src="img/av_1A.webp" alt="" loading="lazy"></article>
+    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div><img src="img/av_2A.webp" alt="" loading="lazy"></article>
+    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div><img src="img/av_3A.webp" alt="" loading="lazy"></article>
+    <article class="fcard gl" data-cursor="В ПЛАНАХ · ПОДРОБНЕЕ · " data-href="#voprosy"><div><small>ПОМОЩЬ ДЛЯ</small><h3>специалистов</h3><span class="chip">В планах</span><ul><li>Академия Бутейко для специалистов</li><li>Партнёрский кабинет для школ</li><li>Куратор видит результаты только с вашего согласия</li></ul></div><img src="img/alik2.webp" alt="" loading="lazy"></article>
+    <div class="fdots" aria-hidden="true"><span>дыхание</span><span>питание</span><span>дом</span><span>специалисты</span></div>
+  </div>
+</section>
+
+<!-- DAY -->
+<section class="sec" id="den" aria-label="Один день с приложением">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">один день</span><h2>от утра<br>до <span class="grad">ночи</span></h2><p>Пять кадров одного дня с приложением. Выберите кадр — голограмма сменится.</p></div>
+    <div class="day">
+      <div class="tabs rv" role="tablist" aria-label="Кадры дня" id="tabs"></div>
+      <div class="holo rv">
+        <div class="hframe gl" id="hframe"><img id="himg" src="img/holo_pause.webp" alt=""><span class="flash" id="flash"></span>
+          <div class="hcap"><div class="cap"><h3 id="htitle"></h3><p id="htext"></p></div><span class="chip" id="hchip"></span></div></div>
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hnext"><button class="btn b-gl" id="hnext" type="button">Следующий кадр →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORBIT -->
+<section class="sec" id="vokrug" aria-label="Всё, что вокруг нас" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh c rv"><span class="eyebrow">вокруг нас</span><h2>в центре — <span class="grad">вы</span></h2><p>Сон, дыхание, еда, одежда, движение. Всё это связано с тем, как вы дышите. Нажмите на точку на орбите.</p></div>
+    <div class="orbit rv" id="orbit">
+      <svg class="lines" id="olines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><ellipse class="ell" cx="500" cy="300" rx="420" ry="220"/><ellipse class="ell" cx="500" cy="300" rx="300" ry="150" style="opacity:.6"/></svg>
+      <div class="ocore" aria-hidden="true"><img src="img/core.webp" alt=""></div>
+    </div>
+    <div class="opanel gl" id="opanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- BREATHE -->
+<section class="sec" id="dyshim" aria-label="Подышите сейчас">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">попробуйте</span><h2>не глубже,<br><span class="grad">а тише</span></h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с ядром, а потом измерьте свою контрольную паузу.</p></div>
+    <div class="bgrid">
+      <div class="bcore rv" aria-hidden="true"><span class="rr"></span><span class="rr"></span><div class="orb" id="orb"><img src="img/core.webp" alt=""></div><div class="bword" id="bword">лёгкий вдох<small>носом</small></div></div>
+      <div class="timer gl rv">
+        <span class="eyebrow">прямо здесь</span>
+        <h3>Контрольная пауза</h3>
+        <p style="margin:0;font-size:15px">Сядьте ровно, расслабьтесь. Спокойно выдохните, нажмите «Старт» и не дышите. При первом желании вдохнуть нажмите «Стоп».</p>
+        <div class="tring"><svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="94" fill="none" stroke="rgba(234,244,244,.1)" stroke-width="8"/><circle id="arc" cx="105" cy="105" r="94" fill="none" stroke="url(#tg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6"/><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#7FD1B9"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient></defs></svg><div class="num"><div><span id="sec" aria-live="polite">0</span><small>секунд</small></div></div></div>
+        <p class="hint" id="hint">В приложении результат попадёт в дневник.</p>
+        <button class="btn b-cor" id="go" type="button">Старт</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEK -->
+<section class="sec" id="nedelya" aria-label="Семь тем недели">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">неделя</span><h2>семь тем<br><span class="grad">1000 направлений</span></h2><p>У каждого дня своя тема. Нажмите на день — откроются его модули и их статус.</p></div>
+    <div class="days rv" id="days"></div>
+    <div class="wpanel gl rv" id="wpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- EXERCISES -->
+<section class="sec" id="uprazhneniya" aria-label="Упражнения" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">уже в приложении</span><h2>девять упражнений<br><span class="grad">с голосом</span></h2><p>Голос ведёт по шагам, приложение считает время и записывает результат.</p></div>
+    <div class="exg" id="exg"></div>
+  </div>
+</section>
+
+<!-- PHONES + STACK -->
+<section class="sec" aria-label="Экраны приложения">
+  <div class="wrap pgrid">
+    <div class="phones" id="phones"><span class="glow"></span><div class="phone ph1"><img src="img/app_ru_02.webp" alt="Экран приложения Buteyko.live" loading="lazy"></div><div class="phone ph2"><img src="img/app_ru_04.webp" alt="Экран упражнения в приложении" loading="lazy"></div></div>
+    <div>
+      <div class="sh rv"><span class="eyebrow">приложение</span><h2>всё в одном<br><span class="grad">телефоне</span></h2></div>
+      <div class="stack" id="stack">
+        <article class="sc gl"><span class="n">01</span><span class="chip now">сейчас</span><h3>Утро: контрольная пауза</h3><p>Спокойный выдох, «Старт» — и стоп при первом желании вдохнуть. Результат сразу в дневнике.</p></article>
+        <article class="sc gl"><span class="n">02</span><span class="chip jan">с 15 января 2027</span><h3>День: фото еды</h3><p>Состав, порция, калории и БЖУ по фото. Пауза до еды и через 15 минут после.</p></article>
+        <article class="sc gl"><span class="n">03</span><span class="chip jan">с 15 января 2027</span><h3>Вечер: бирка одежды</h3><p>Волокна, значки ухода, страна. Без оценок «хорошо» или «плохо».</p></article>
+        <article class="sc gl"><span class="n">04</span><span class="chip now">сейчас</span><h3>Каждый день: динамика</h3><p>Дневник пауз, график за неделю, выгрузка в PDF и напоминания в удобное время.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" aria-label="О проекте" style="padding-top:20px">
+  <div class="wrap">
+    <div class="about gl rv">
+      <div class="pic"><img src="img/alik2.webp" alt="Алик Муллахметов" loading="lazy"><span>Алик Муллахметов</span></div>
+      <div>
+        <span class="eyebrow">о проекте</span>
+        <h2>метод с опытом<br><span class="grad">30 лет</span></h2>
+        <p>Buteyko.live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни.</p>
+        <p>Методическая основа — Алик Муллахметов, методист-ревизор ВЛГД с практикой более 30 лет.</p>
+        <p>Модули выбираете вы сами, без одного большого курса. Новые появляются в приложении без переустановки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START + FAQ -->
+<section class="sec" id="voprosy" aria-label="Как начать и вопросы">
+  <div class="wrap fgrid">
+    <div class="rv">
+      <div class="sh"><span class="eyebrow">начнём</span><h2>три шага</h2></div>
+      <ol class="steps">
+        <li class="gl"><b>1</b><div><strong>Скачайте приложение</strong>App Store сейчас, Google Play скоро. Или откройте в браузере.</div></li>
+        <li class="gl"><b>2</b><div><strong>Выберите модуль</strong>Начните с «Метод Бутейко» и упражнения 1А.</div></li>
+        <li class="gl"><b>3</b><div><strong>Занимайтесь в своём темпе</strong>Приложение напомнит и покажет динамику.</div></li>
+      </ol>
+      <div class="ctas" style="justify-content:flex-start"><a class="btn b-cor" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><a class="btn b-gl" href="https://butejko.com/?app=1">Начать в браузере</a></div>
+    </div>
+    <div class="faq gl rv">
+      <details open><summary>Что входит в приложение?</summary><p>Модули по методу Бутейко и смежным темам: упражнения, контрольная пауза, дневник, напоминания, а также проверки питания и одежды по фото. Набор модулей растёт, новые появляются без переустановки.</p></details>
+      <details><summary>На каких устройствах работает?</summary><p>iPhone: приложение уже в App Store. Версия для Android проходит проверку Google Play и скоро появится. В браузере работает на компьютере и телефоне.</p></details>
+      <details><summary>Можно выбрать только интересные модули?</summary><p>Да. Приложение не навязывает один большой курс: вы собираете набор под свои задачи.</p></details>
+      <details><summary>Подойдёт ли новичкам?</summary><p>Да. Начните с модуля «Метод Бутейко» и упражнения 1А: приложение подскажет следующий шаг и напомнит о занятии.</p></details>
+      <details><summary>Это заменяет врача?</summary><p>Нет. Приложение не ставит диагнозов и не назначает лечение. Оценки по фото ориентировочные, ИИ может ошибаться. При вопросах о здоровье обращайтесь к врачу.</p></details>
+      <details><summary>Сколько это стоит?</summary><p>Регистрация бесплатная. Состав и условия доступа уточняются по мере разработки — мы сообщим об этом в приложении и на сайте.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="flogo rv"><img src="img/logo_oval_w.svg" alt="buteyko.live"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <nav class="fl" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#voprosy">Вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
+  <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные, искусственный интеллект может ошибаться. Изображения — иллюстрации, экраны приложения могут отличаться.</p>
+  <p class="disc">© 2026 Buteyko.live · дыши · учись · живи</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=v=>Math.min(Math.max(v,0),1),ease=v=>v*v*(3-2*v),easeIn=v=>v*v*(2-v),back=v=>{const o=1.25,x=v-1;return 1+(o+1)*x*x*x+o*x*x};
+
+// intro
+const intro=$('#intro');setTimeout(()=>intro.classList.add('done'),reduce?0:1500);
+
+// smooth scroll
+if(window.Lenis&&!reduce){window.lenis=new Lenis({autoRaf:true,lerp:.1,wheelMultiplier:.9,anchors:true})}
+
+// particle network
+const cv=$('#net'),cx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999,DPR=Math.min(devicePixelRatio||1,2);
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.min(95,Math.round(W*H/15000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,c:Math.random()<.12}))};
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+let scrollV=0,lastY=scrollY;
+const draw=()=>{cx.clearRect(0,0,W,H);const sv=Math.min(Math.abs(scrollY-lastY),40);lastY=scrollY;scrollV+=(sv-scrollV)*.1;
+  for(const p of pts){p.x+=p.vx*(1+scrollV*.15);p.y+=p.vy*(1+scrollV*.15)-scrollV*.02;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0}
+  for(let i=0;i<pts.length;i++){const a=pts[i];
+    for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;if(d<17000){cx.strokeStyle='rgba(127,209,185,'+(.16*(1-d/17000))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    const dm=(a.x-mx)**2+(a.y-my)**2;if(dm<30000){cx.strokeStyle='rgba(234,244,244,'+(.35*(1-dm/30000))+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke()}
+    cx.fillStyle=a.c?'rgba(255,106,61,.9)':'rgba(191,232,219,.75)';cx.beginPath();cx.arc(a.x,a.y,a.c?1.8:1.3,0,6.283);cx.fill()}
+  if(!reduce)requestAnimationFrame(draw)};
+draw();
+
+// cursor light + glass edge glow + hero parallax
+const spot=$('#spot');let sx=0,sy=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;
+  const g=e.target.closest&&e.target.closest('.gl');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  const px=(e.clientX/innerWidth-.5)*2,py=(e.clientY/innerHeight-.5)*2;document.documentElement.style.setProperty('--px',px.toFixed(3));document.documentElement.style.setProperty('--py',py.toFixed(3))},{passive:true});
+const spotLoop=()=>{sx+=(tx-sx)*.12;sy+=(ty-sy)*.12;spot.style.transform='translate3d('+sx+'px,'+sy+'px,0)';requestAnimationFrame(spotLoop)};if(fine&&!reduce)spotLoop();
+
+// dust words
+const words=['дышите','спите','едите','двигаетесь','живёте'];const rot=$('#rot');
+rot.innerHTML=words.map((w,k)=>'<span class="ph"'+(k?' aria-hidden="true"':'')+' style="--dust:'+(k?1:0)+'">'+[...w].map(c=>'<i style="--dx:'+(Math.random()*120+30).toFixed(0)+'px;--dy:'+(-Math.random()*140-40).toFixed(0)+'px;--r:'+(Math.random()*70-35).toFixed(0)+'deg;--d:'+(Math.random()*.45).toFixed(3)+'">'+c+'</i>').join('')+'</span>').join('');
+const phs=$$('#rot .ph');
+if(!reduce){let cur=0;const swap=()=>{const nx=(cur+1)%phs.length,a=phs[cur],b=phs[nx],t0=performance.now();
+  const step=now=>{const t=Math.min((now-t0)/1000,1);a.style.setProperty('--dust',ease(Math.min(t/.7,1)).toFixed(4));b.style.setProperty('--dust',(1-ease(clamp((t-.3)/.7))).toFixed(4));
+    if(t<1)requestAnimationFrame(step);else{a.setAttribute('aria-hidden','true');b.removeAttribute('aria-hidden');cur=nx;setTimeout(swap,1500)}};requestAnimationFrame(step)};
+  setTimeout(swap,2600)}
+
+// nav
+const nav=$('#nav');
+
+// scroll-driven: hero, words fly, stack, phones
+const hb=$('#heroBg'),fly=$('#moduli'),fws=$$('.fw'),fcs=$$('.fcard'),fds=$$('.fdots span'),scs=$$('.sc'),phones=$('#phones');
+const onScroll=()=>{const vh=innerHeight;
+  nav.classList.toggle('on',scrollY>vh*.6);
+  if(reduce)return;
+  hb.style.transform='scale('+(1.06+Math.min(scrollY/vh,1)*.08)+') translateY('+(scrollY*.15)+'px)';
+  const r=fly.getBoundingClientRect(),p=clamp(-r.top/(fly.offsetHeight-vh)),n=fws.length;
+  fws.forEach((w,i)=>{const t=p*n-i+.15,z=t-.45;const s=Math.pow(4.2,z),o=clamp(1-Math.abs(z)*2.1);
+    w.style.setProperty('--s',s.toFixed(3));w.style.setProperty('--o',o.toFixed(3));w.style.setProperty('--b',(Math.abs(z)*16).toFixed(1)+'px');
+    const c=fcs[i],e=clamp((t-.12)/.3),out=clamp((t-.88)/.12);c.style.setProperty('--drop',back(e).toFixed(4));c.style.setProperty('--o',(clamp(e*2)-out).toFixed(3));c.classList.toggle('act',e>.5&&out<.5);
+    fds[i].classList.toggle('on',t>=0&&t<1)});
+  if(innerWidth>600){const st=parseFloat(getComputedStyle(scs[0]).top)||100,tops=scs.map(x=>x.getBoundingClientRect().top-st);
+    scs.forEach((x,i)=>{x.style.setProperty('--enter',ease(clamp(1-tops[i]/(vh*.75))).toFixed(4));x.style.setProperty('--fly',i<scs.length-1?easeIn(clamp(1-tops[i+1]/(vh*.6))).toFixed(4):'0')})}
+  const pr=phones.getBoundingClientRect();phones.style.setProperty('--pr',ease(clamp((vh-pr.top)/(vh*1.1))).toFixed(4));
+};
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{onScroll();tick=false})},{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+// cursor badge
+const cb=$('#cbadge'),cbt=$('#cbt');let px=0,py=0,bx=0,by=0,over=null,raf=null;
+const render=()=>{bx+=(px-bx)*.22;by+=(py-by)*.22;cb.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';raf=over?requestAnimationFrame(render):null};
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+const bindCursor=el=>{el.addEventListener('pointerenter',e=>{if(!fine||reduce)return;const t=el.dataset.cursor;cbt.textContent=t+t+t.slice(0,Math.max(0,34-t.length*2));px=e.clientX;py=e.clientY;if(!over){bx=px;by=py}over=el;cb.classList.add('on');if(!raf)render()});
+  el.addEventListener('pointerleave',()=>{if(over===el){over=null;cb.classList.remove('on')}});
+  if(el.dataset.href)el.addEventListener('click',()=>{const h=el.dataset.href;if(h.startsWith('#')){window.lenis?lenis.scrollTo(h):document.querySelector(h).scrollIntoView()}else location.href=h})};
+$$('.fcard[data-cursor]').forEach(bindCursor);
+
+// menu
+const bur=$('#burger'),dr=$('#drawer'),drx=$('#drawerX');
+const setMenu=o=>{dr.classList.toggle('open',o);dr.inert=!o;bur.setAttribute('aria-expanded',String(o));if(window.lenis)o?lenis.stop():lenis.start();(o?drx:bur).focus()};
+bur.addEventListener('click',()=>setMenu(true));drx.addEventListener('click',()=>setMenu(false));
+dr.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))setMenu(false)});
+
+// sound: тихий «ветер», который дышит (4 с вдох, 6 с выдох)
+let ac=null,gain=null;const sb=$('#soundBtn');
+sb.addEventListener('click',()=>{
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let last=0;
+    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}
+    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;
+    gain=ac.createGain();gain.gain.value=0;src.connect(lp).connect(gain).connect(ac.destination);src.start();
+    const cycle=()=>{const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(.2,t+4);gain.gain.linearRampToValueAtTime(.04,t+10)};
+    cycle();setInterval(()=>{if(sb.getAttribute('aria-pressed')==='true')cycle()},10000);sb.setAttribute('aria-pressed','true');return}
+  const on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',String(on));on?ac.resume():ac.suspend()});
+
+// holo day with glass shatter
+const ch=[
+ {n:'Утро',t:'Утро начинается с контрольной паузы',d:'Спокойный выдох — и не дышите, пока не захочется вдохнуть. Приложение засечёт время и запишет в дневник.',img:'holo_pause',st:'now',s:'В приложении сейчас'},
+ {n:'Обед',t:'Сфотографируйте тарелку',d:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',img:'holo_food',st:'jan',s:'С 15 января 2027'},
+ {n:'Вечер',t:'Загляните на бирку свитера',d:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',img:'holo_clothes',st:'jan',s:'С 15 января 2027'},
+ {n:'Прогулка',t:'Дышите носом на ходу',d:'Упражнения 1B и 1C: при ходьбе и лёгком беге. Голос подскажет, что делать.',img:'holo_walk',st:'now',s:'В приложении сейчас'},
+ {n:'Ночь',t:'Ночью дыхание тихое',d:'Рот закрыт, сон спокойнее. Модуль «Всё для хорошего сна» — в планах.',img:'holo_sleep',st:'plan',s:'В планах'}];
+ch.forEach(c=>{const im=new Image();im.src='img/'+c.img+'.webp'});
+const tabs=$('#tabs'),hf=$('#hframe'),himg=$('#himg'),ht=$('#htitle'),hx=$('#htext'),hc=$('#hchip'),flash=$('#flash');
+tabs.innerHTML=ch.map((c,i)=>'<button type="button" role="tab" aria-selected="false" aria-controls="hframe"><b>0'+(i+1)+'</b>'+c.n+'</button>').join('');
+let hi=-1;
+const shatter=src=>{const rows=3,cols=4,R=hf.getBoundingClientRect();
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x0=c/cols*100,x1=(c+1)/cols*100,y0=r/rows*100,y1=(r+1)/rows*100,jx=(Math.random()-.5)*8,jy=(Math.random()-.5)*8;
+    [[`${x0}% ${y0}%`,`${x1}% ${y0}%`,`${x0+jx+(x1-x0)/2}% ${y1+jy}%`],[`${x0}% ${y0}%`,`${x0+jx+(x1-x0)/2}% ${y1+jy}%`,`${x0}% ${y1}%`],[`${x1}% ${y0}%`,`${x1}% ${y1}%`,`${x0+jx+(x1-x0)/2}% ${y1+jy}%`]].forEach(poly=>{
+      const s=document.createElement('div');s.className='shard';s.style.backgroundImage='url('+src+')';s.style.clipPath='polygon('+poly.join(',')+')';
+      const cxp=(x0+x1)/2,cyp=(y0+y1)/2;s.style.transformOrigin=cxp+'% '+cyp+'%';hf.appendChild(s);
+      const dx=(cxp-50)*(3+Math.random()*4),dy=(cyp-50)*(3+Math.random()*4)+40;
+      s.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${(Math.random()-.5)*70}deg) scale(.7)`,opacity:0}],{duration:900+Math.random()*300,delay:Math.random()*120,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>s.remove()})}
+  flash.animate([{opacity:.9},{opacity:0}],{duration:600,easing:'ease-out'})};
+const showCh=(i,anim)=>{if(i===hi)return;const old=himg.src;hi=(i+ch.length)%ch.length;const c=ch[hi];
+  if(anim&&!reduce)shatter(old);
+  himg.src='img/'+c.img+'.webp';himg.alt='Голограмма: '+c.t;ht.textContent=c.t;hx.textContent=c.d;hc.className='chip '+c.st;hc.textContent=c.s;
+  if(anim&&!reduce)himg.animate([{opacity:0,transform:'scale(1.06)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'none'}],{duration:900,easing:'cubic-bezier(.22,1,.36,1)'});
+  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',String(j===hi));b.tabIndex=j===hi?0:-1})};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCh([...tabs.children].indexOf(b),true)});
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();showCh(hi+1,true);tabs.children[hi].focus()}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();showCh(hi-1,true);tabs.children[hi].focus()}});
+$('#hnext').addEventListener('click',()=>showCh(hi+1,true));
+showCh(0,false);
+
+// orbit
+const rooms=[
+ {k:'Сон',a:-150,d:'Рот закрыт, дыхание тихое, сон спокойнее. Модули «Всё для хорошего сна» и «Послушай своё ночное дыхание».',st:'plan',s:'В планах'},
+ {k:'Дыхание',a:-90,d:'Метод Бутейко, контрольная пауза с таймером, девять упражнений с голосом, дневник пауз и напоминания.',st:'now',s:'В приложении сейчас'},
+ {k:'Питание',a:-30,d:'Фото блюда: состав, порция, калории, БЖУ. Пауза до еды и через 15 минут после.',st:'jan',s:'С 15 января 2027'},
+ {k:'Одежда и дом',a:40,d:'Фото бирки: волокна, значки ухода, страна — без оценок. Косметика, жильё и микроклимат — в планах.',st:'jan',s:'С 15 января 2027'},
+ {k:'Движение',a:140,d:'Упражнения при ходьбе и лёгком беге уже в приложении. «Дыхание и спорт» и «Улучши свою выносливость» — в планах.',st:'now',s:'Частично сейчас'}];
+const orbit=$('#orbit'),ol=$('#olines'),op=$('#opanel');
+rooms.forEach((r,i)=>{const rad=r.a*Math.PI/180,x=500+420*Math.cos(rad),y=300+220*Math.sin(rad);
+  ol.insertAdjacentHTML('beforeend','<path class="lk" d="M500 300 Q'+(500+(x-500)*.5+(y-300)*.25)+' '+(300+(y-300)*.5-(x-500)*.12)+' '+x+' '+y+'"/>');
+  orbit.insertAdjacentHTML('beforeend','<button class="node" type="button" style="left:'+(x/10)+'%;top:'+(y/6)+'%" aria-expanded="false" aria-controls="opanel"><i></i>'+r.k+'</button>')});
+const nodes=$$('.node'),lks=$$('.lk');
+const room=i=>{const r=rooms[i];nodes.forEach((n,j)=>n.setAttribute('aria-expanded',String(j===i)));lks.forEach((l,j)=>l.classList.toggle('on',j===i));
+  op.innerHTML='<span class="eyebrow">0'+(i+1)+' · орбита</span><h3>'+r.k+'</h3><p>'+r.d+'</p><span class="chip '+r.st+'">'+r.s+'</span>'};
+nodes.forEach((n,i)=>n.addEventListener('click',()=>room(i)));room(1);
+
+// breathing core: лёгкий вдох 2 с · спокойный выдох 3 с · пауза 3 с
+const orb=$('#orb'),bw=$('#bword');const phases=[['лёгкий вдох','носом',2000,1],['спокойный выдох','расслабьтесь',3000,.86],['пауза','тихо',3000,.86]];let ph=0;
+const breathe=()=>{const p=phases[ph];bw.innerHTML=p[0]+'<small>'+p[1]+'</small>';orb.style.transitionDuration=p[2]+'ms';orb.style.setProperty('--bs',p[3]);ph=(ph+1)%3;setTimeout(breathe,p[2])};breathe();
+
+// control pause
+let t=null,s=0;const go=$('#go'),sec=$('#sec'),arc=$('#arc'),hint=$('#hint');
+go.addEventListener('click',()=>{
+  if(t){clearInterval(t);t=null;go.textContent='Ещё раз';hint.textContent='Ваша пауза: '+s+' с. В приложении она попадёт в дневник и покажет динамику.';return}
+  s=0;sec.textContent='0';arc.setAttribute('stroke-dashoffset','590.6');go.textContent='Стоп';hint.textContent='Идёт отсчёт. Остановите при первом желании вдохнуть.';
+  t=setInterval(()=>{s++;sec.textContent=s;arc.setAttribute('stroke-dashoffset',String(590.6*(1-Math.min(s,60)/60)));if(s>=180)go.click()},1000)});
+
+// week
+const P='plan',N='now',J='jan';
+const days=[
+ {d:'Пн',n:'Дыхание',s:'Лёгкое, спокойное, носовое',c:'#FF6A3D',m:[['Освой метод Бутейко',N],['Бутейко 24/7'],['Бутейко в повседневной жизни'],['Дисциплина под контролем'],['Дневник здоровья и дыхания'],['Найди свои раздышивающие факторы'],['Всё для красивой речи'],['Академия Бутейко'],['Партнёрский кабинет для школ и специалистов']]},
+ {d:'Вт',n:'Расслабление',s:'Снятие напряжения, восстановление',c:'#7FD1B9',m:[['Всё для внутреннего спокойствия'],['Всё для хорошего зрения'],['Улучши свою гибкость'],['Улучши свою осанку']]},
+ {d:'Ср',n:'Движение',s:'Естественная активность и энергия',c:'#FFB59E',m:[['Дыхание и спорт'],['Улучши свою выносливость'],['Активное долголетие'],['Удиви себя']]},
+ {d:'Чт',n:'Питание',s:'Поддержка лёгкого дыхания и здоровья',c:'#B5E8D8',m:[['Проверь своё питание',J],['Мой дневник питания'],['Проверь свою аптечку'],['Мои лекарства'],['Разберись в медицинских документах'],['Проверь свою одежду',J],['Проверь свою косметику'],['Проверь своё жильё'],['Здоровый микроклимат дома']]},
+ {d:'Пт',n:'Сон',s:'Глубокий отдых и восстановление',c:'#9DA8FF',m:[['Всё для хорошего сна'],['Послушай своё ночное дыхание']]},
+ {d:'Сб',n:'Эмоции',s:'Спокойствие, радость, устойчивость',c:'#FFD6A5',m:[['Управляй своими эмоциями'],['Подготовься к трудному разговору'],['Поговори со мной'],['Группы психологической поддержки'],['Семья и забота о близких']]},
+ {d:'Вс',n:'Осознанность',s:'Забота о себе, осознанные привычки',c:'#EAF4F4',m:[['Мой жизненный навигатор'],['Найди своё увлечение'],['Финансы, профессия и своё дело'],['Улучши свою концентрацию'],['Напиши свою книгу голосом'],['Воплоти свою идею'],['Найди единомышленников'],['Найди своего специалиста'],['Группы по здоровью']]}];
+const lab={now:'В приложении сейчас',jan:'С 15 января 2027',plan:'В планах'};
+const dz=$('#days'),wp=$('#wpanel');
+dz.innerHTML=days.map(x=>'<button type="button" style="--c:'+x.c+'" aria-pressed="false"><b>'+x.d+'</b>'+x.n+'</button>').join('');
+const day=i=>{const x=days[i];[...dz.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  wp.innerHTML='<h3>'+x.d+' · '+x.n+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
+dz.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day([...dz.children].indexOf(b))});day(0);
+
+// exercises
+const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
+$('#exg').innerHTML=ex.map(e=>'<a class="xc gl rv" data-cursor="НАЧАТЬ УПРАЖНЕНИЕ · " href="https://butejko.com/?app=1"><img src="img/av_'+e[0]+'.webp" alt="Упражнение '+e[0]+': '+e[1]+'" loading="lazy"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
+$$('#exg .rv').forEach(el=>{io.observe(el);bindCursor(el)});
+});
+</script>
+<!-- design switcher 10.12 (один сайт — три дизайна) -->
+<style>
+#dzw{position:fixed;right:16px;bottom:16px;z-index:100;font:600 14px/1.2 Manrope,system-ui,sans-serif;color:#fff}
+#dzw *{box-sizing:border-box}
+#dzb{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(20,33,61,.82);color:#fff;font:inherit;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(20,33,61,.35)}
+#dzb i{display:flex;gap:3px}#dzb i b{width:9px;height:9px;border-radius:50%;background:#7FD1B9}#dzb i b:nth-child(2){background:#FF6A3D}#dzb i b:nth-child(3){background:#EAF4F4}
+#dzp{position:absolute;right:0;bottom:54px;width:270px;padding:10px;border-radius:20px;background:rgba(20,33,61,.94);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.98);transform-origin:100% 100%;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+#dzw.open #dzp{opacity:1;transform:none;visibility:visible}
+#dzp p{margin:4px 8px 8px;font-size:12px;font-weight:500;color:rgba(234,244,244,.7)}
+#dzp a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;color:#fff;text-decoration:none}
+#dzp a:hover,#dzp a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+#dzp a img{width:64px;height:40px;object-fit:cover;border-radius:8px;flex:none;border:1px solid rgba(255,255,255,.15)}
+#dzp a span{display:block;font-size:12px;font-weight:500;color:rgba(234,244,244,.65);margin-top:2px}
+#dzp a[aria-current=true]{background:rgba(255,106,61,.16);box-shadow:inset 0 0 0 1px rgba(255,106,61,.6)}
+#dzp a.all{justify-content:center;font-size:13px;color:#7FD1B9;margin-top:4px}
+@media(max-width:600px){#dzw{right:12px;bottom:12px}#dzb span{display:none}#dzb{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){#dzp{transition:none}}
+</style>
+<div id="dzw" data-cur="3">
+  <button id="dzb" type="button" aria-expanded="false" aria-controls="dzp" aria-label="Сменить дизайн страницы"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Дизайн</span></button>
+  <div id="dzp" role="menu" aria-label="Дизайн страницы">
+    <p>Выберите, как вам удобнее. Выбор запомнится.</p>
+    <a role="menuitem" href="../v1/index.html" data-v="1"><img src="../img/prev1.webp" alt=""><div>Природа<span>небо, полёт, облака</span></div></a>
+    <a role="menuitem" href="../v2/index.html" data-v="2"><img src="../img/prev2.webp" alt=""><div>Дневник<span>рисованный, тёплый</span></div></a>
+    <a role="menuitem" href="../v3/index.html" data-v="3"><img src="../img/prev3.webp" alt=""><div>Космос<span>синий, голограммы</span></div></a>
+    <a role="menuitem" class="all" href="../index.html#vybor">Все дизайны рядом</a>
+  </div>
+</div>
+<script>
+{const w=document.getElementById('dzw'),b=document.getElementById('dzb'),cur=w.dataset.cur;
+ const save=v=>{try{localStorage.setItem('buteyko-live-design',v)}catch(e){}};
+ save(cur);
+ w.querySelectorAll('a[data-v]').forEach(a=>{if(a.dataset.v===cur)a.setAttribute('aria-current','true');a.addEventListener('click',()=>save(a.dataset.v))});
+ const set=o=>{w.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))};
+ b.addEventListener('click',e=>{e.stopPropagation();set(!w.classList.contains('open'))});
+ document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
+</script>
+<script src="../music.js" data-design="3"></script>
+</body>
+</html>
