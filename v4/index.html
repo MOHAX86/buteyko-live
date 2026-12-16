@@ -39,6 +39,18 @@ main,footer{position:relative;z-index:1}
 #intro{display:none}
 .js #intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
 #intro.done{opacity:0;visibility:hidden}
+#intro .lg{position:relative;width:min(560px,82vw)}
+#intro .lg svg{display:block;width:100%;height:auto;overflow:visible}
+#intro .lg .star{transform-box:fill-box;transform-origin:50% 50%;animation:starin .7s cubic-bezier(.2,1.4,.4,1) both}
+#intro .lg .arms{transform-box:view-box;transform-origin:var(--ox) var(--oy);animation:armsin 1s cubic-bezier(.22,1,.36,1) .35s both}
+#intro .lg .word{clip-path:inset(0 100% 0 0);animation:wordin .8s cubic-bezier(.65,0,.35,1) .85s both}
+#intro .lg .burst{position:absolute;left:var(--bx);top:var(--by);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FF6A3D 45%,transparent 70%);box-shadow:0 0 40px 14px rgba(255,106,61,.55);animation:burst 1.4s ease-out both;pointer-events:none}
+#intro .lg .wave{position:absolute;left:var(--bx);top:var(--by);width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;background:radial-gradient(circle,transparent 66%,rgba(127,209,185,.28) 69%,rgba(127,209,185,.05) 71%,transparent 72%);animation:wave 1.6s cubic-bezier(.2,.7,.3,1) .3s both;pointer-events:none}
+@keyframes starin{0%{transform:scale(0);opacity:0}60%{transform:scale(1.9);opacity:1}100%{transform:none;opacity:1}}
+@keyframes armsin{from{transform:scale(.04) rotate(-140deg);opacity:0;filter:blur(6px)}to{transform:none;opacity:1;filter:none}}
+@keyframes wordin{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes burst{0%{transform:scale(0);opacity:0}15%{transform:scale(1.4);opacity:1}100%{transform:scale(.6);opacity:0}}
+@keyframes wave{0%{transform:scale(.01);opacity:0}20%{opacity:1}100%{transform:scale(1);opacity:0}}
 #intro img{width:min(420px,70vw);filter:drop-shadow(0 0 30px rgba(127,209,185,.45));animation:logoin 1.3s cubic-bezier(.22,1,.36,1) both}
 #intro .ln{position:absolute;left:50%;top:50%;width:min(620px,90vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--mint),transparent);animation:sweep 1.2s ease .2s both}
 @keyframes logoin{from{opacity:0;transform:scale(.86);filter:blur(12px)}to{opacity:1;transform:none}}
@@ -270,7 +282,18 @@ details p{margin:10px 0 0;font-size:15px}
 /* footer */
 footer{padding:120px 0 30px;text-align:center;overflow:hidden}
 .flogo{position:relative;width:min(760px,90vw);margin:0 auto}
-.flogo img{width:100%;filter:drop-shadow(0 0 40px rgba(127,209,185,.35))}
+.flogo img,.flogo svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 40px rgba(127,209,185,.35))}
+.flogo .star,.znak .star{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(255,106,61,0))}12%{transform:scale(1.45);filter:drop-shadow(0 0 22px rgba(255,106,61,.95))}30%{transform:scale(1.05);filter:drop-shadow(0 0 8px rgba(255,106,61,.5))}}
+.znak{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center;padding:clamp(28px,5vw,60px)}
+.znak .mk{position:relative;max-width:300px;justify-self:center;width:100%}
+.znak .mk svg,.znak .mk img{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 30px rgba(127,209,185,.35))}
+.znak blockquote{margin:0;font:600 clamp(24px,3vw,38px)/1.2 Manrope,system-ui,sans-serif;color:var(--air)}
+.znak figcaption{margin-top:16px;color:var(--dim);font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.feats .gl{padding:20px 22px}.feats h3{font-size:17px;margin:0 0 6px;color:var(--air)}.feats p{margin:0;font-size:14px}
+@media(max-width:1000px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.znak{grid-template-columns:1fr;text-align:center}}
+@media(max-width:600px){.feats{grid-template-columns:1fr}}
 .flogo .rings{bottom:-60px;width:90%}
 .fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:90px 0 20px;font-size:14px}
 .fl a{text-decoration:none;color:var(--txt)}
@@ -312,13 +335,36 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><span class="ln"></span><img src="../v3/img/logo_oval_w.svg" alt=""></div>
+<div id="intro" aria-hidden="true"><span class="ln"></span><div class="lg" id="introLg"></div></div>
+<script>
+/* Логотип: звезда-точка вспыхивает первой, из неё раскручиваются дуги галактики, потом проявляется надпись. */
+(function(){
+ var LOGO='../img/logo_oval_w.svg',intro=document.getElementById('intro'),box=document.getElementById('introLg');
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=Date.now(),closed=false;
+ function close(){if(closed)return;closed=true;intro.classList.add('done')}
+ if(reduce){close();return}
+ setTimeout(close,3600);
+ window.__logoSvg=fetch(LOGO).then(function(r){return r.text()});
+ window.__logoSvg.then(function(t){
+  box.innerHTML=t.slice(t.indexOf('<svg'));var sv=box.querySelector('svg');sv.removeAttribute('width');sv.removeAttribute('height');sv.setAttribute('aria-hidden','true');
+  var g=sv.children,mark=g[0],word=g[1],arms=mark.children[0],star=mark.children[1],NS='http://www.w3.org/2000/svg';
+  var wa=document.createElementNS(NS,'g');wa.setAttribute('class','arms');mark.insertBefore(wa,arms);wa.appendChild(arms);
+  star.setAttribute('class','star');word.setAttribute('class','word');
+  var sr=star.getBoundingClientRect(),vr=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal;
+  var cx=sr.left+sr.width/2-vr.left,cy=sr.top+sr.height/2-vr.top;
+  wa.style.setProperty('--ox',(cx/vr.width*vb.width)+'px');wa.style.setProperty('--oy',(cy/vr.height*vb.height)+'px');
+  box.style.setProperty('--bx',cx+'px');box.style.setProperty('--by',cy+'px');
+  box.insertAdjacentHTML('beforeend','<i class="burst"></i><i class="wave"></i>');
+  setTimeout(close,2100);
+ }).catch(function(){box.innerHTML='<img src="'+LOGO+'" alt="" style="width:100%">';setTimeout(close,1500)});
+})();
+</script>
 <canvas id="net" aria-hidden="true"></canvas>
 <div class="spot" id="spot" aria-hidden="true"></div>
 
 <header class="nav gl" id="nav">
   <a class="logo" href="#top" aria-label="Buteyko.live, наверх"><img src="../v3/img/logo_oval_w.svg" alt="buteyko.live"></a>
-  <nav class="links" aria-label="Разделы"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#voprosy">Вопросы</a></nav>
+  <nav class="links" aria-label="Разделы"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a></nav>
   <div class="right">
     <button class="ib" id="soundBtn" type="button" aria-pressed="false" aria-label="Звук дыхания"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1.5 1.5 1.5 4.5 0 6M20 6c3 3 3 9 0 12"/></svg></button>
     <a class="btn b-cor dl" href="https://apps.apple.com/app/id6839001762" style="min-height:44px">Скачать</a>
@@ -327,7 +373,7 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
 </header>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню" inert>
   <div class="top"><img src="../v3/img/logo_oval_w.svg" alt="buteyko.live"><button class="ib" id="drawerX" type="button" aria-label="Закрыть меню">✕</button></div>
-  <nav><a href="#moduli"><span>01</span>Модули</a><a href="#den"><span>02</span>День</a><a href="#vokrug"><span>03</span>Вокруг нас</a><a href="#dyshim"><span>04</span>Подышать</a><a href="#nedelya"><span>05</span>Неделя</a><a href="#voprosy"><span>06</span>Вопросы</a></nav>
+  <nav><a href="#moduli"><span>01</span>Модули</a><a href="#den"><span>02</span>День</a><a href="#vokrug"><span>03</span>Вокруг нас</a><a href="#dyshim"><span>04</span>Подышать</a><a href="#nedelya"><span>05</span>Неделя</a><a href="#uprazhneniya"><span>06</span>Упражнения</a><a href="#voprosy"><span>07</span>Вопросы</a></nav>
   <div class="ctas"><a class="btn b-cor" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn b-gl" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
 </div>
 <div class="cbadge" id="cbadge" aria-hidden="true"><div class="in"><svg class="t" viewBox="0 0 132 132"><defs><path id="cbp" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Manrope" font-size="11.5" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cbp" id="cbt"> </textPath></text></svg><b><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b></div></div>
@@ -424,11 +470,17 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
   <div class="wrap">
     <div class="sh rv"><span class="eyebrow">уже в приложении</span><h2>девять упражнений<br><span class="grad">с голосом</span></h2><p>Голос ведёт по шагам, приложение считает время и записывает результат.</p></div>
     <div class="exg" id="exg"></div>
+    <div class="feats">
+      <div class="gl rv"><h3>Дневник</h3><p>Ход контрольной паузы и выгрузка в PDF.</p></div>
+      <div class="gl rv"><h3>Напоминания</h3><p>В то время, которое выберете вы сами.</p></div>
+      <div class="gl rv"><h3>Куратор</h3><p>По желанию. Результаты передаются только с вашего согласия.</p></div>
+      <div class="gl rv"><h3>Четыре языка</h3><p>Русский, украинский, немецкий и английский.</p></div>
+    </div>
   </div>
 </section>
 
 <!-- PHONES + STACK -->
-<section class="sec" aria-label="Экраны приложения">
+<section class="sec" id="ekrany" aria-label="Экраны приложения">
   <div class="wrap pgrid">
     <div class="phones" id="phones"><span class="glow"></span><div class="phone ph1"><img src="../v3/img/app_ru_02.webp" alt="Экран приложения Buteyko.live" loading="lazy"></div><div class="phone ph2"><img src="../v3/img/app_ru_04.webp" alt="Экран упражнения в приложении" loading="lazy"></div></div>
     <div>
@@ -443,8 +495,18 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
   </div>
 </section>
 
+<!-- SIGN -->
+<section class="sec" id="znak" aria-label="Наш знак" style="padding-top:20px">
+  <div class="wrap">
+    <figure class="znak gl rv">
+      <div class="mk"><img src="../img/logo_oval_w.svg" alt="Знак buteyko.live «Овальная галактика»"></div>
+      <div><span class="eyebrow">наш знак</span><blockquote>«Звезда в центре галактики — человек, его жизнь и здоровье.»</blockquote><figcaption>Знак Buteyko.live «Овальная галактика»</figcaption></div>
+    </figure>
+  </div>
+</section>
+
 <!-- ABOUT -->
-<section class="sec" aria-label="О проекте" style="padding-top:20px">
+<section class="sec" id="o-proekte" aria-label="О проекте" style="padding-top:20px">
   <div class="wrap">
     <div class="about gl rv">
       <div class="pic"><img src="../v3/img/alik2.webp" alt="Алик Муллахметов" loading="lazy"><span>Алик Муллахметов</span></div>
@@ -485,7 +547,7 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
 
 <footer>
   <div class="flogo rv"><img src="../v3/img/logo_oval_w.svg" alt="buteyko.live"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div></div>
-  <nav class="fl" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#voprosy">Вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
+  <nav class="fl" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
   <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные, искусственный интеллект может ошибаться. Изображения — иллюстрации, экраны приложения могут отличаться.</p>
   <p class="disc">© 2026 Buteyko.live · дыши · учись · живи</p>
 </footer>
@@ -499,7 +561,16 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp=v=>Math.min(Math.max(v,0),1),ease=v=>v*v*(3-2*v),easeIn=v=>v*v*(2-v),back=v=>{const o=1.25,x=v-1;return 1+(o+1)*x*x*x+o*x*x};
 
 // intro
-const intro=$('#intro');setTimeout(()=>intro.classList.add('done'),reduce?0:1500);
+// (интро закрывается своим скриптом сразу после #intro)
+// звезда-точка в логотипах подвала и «Нашего знака» пульсирует в такт импульсам
+(window.__logoSvg||fetch('../img/logo_oval_w.svg').then(r=>r.text())).then(t=>{
+  const put=(el,markOnly)=>{if(!el)return;const img=el.querySelector('img');const d=document.createElement('div');d.innerHTML=t.slice(t.indexOf('<svg'));const sv=d.firstElementChild;
+    sv.removeAttribute('width');sv.removeAttribute('height');sv.setAttribute('role','img');sv.setAttribute('aria-label',img?img.alt:'buteyko.live');
+    const mark=sv.children[0];mark.children[1].setAttribute('class','star');
+    if(markOnly){sv.children[1].remove();el.replaceChild(sv,img);const b=mark.getBBox(),m=mark.getCTM(),vb=sv.viewBox.baseVal,r=sv.getBoundingClientRect();
+      const bb=mark.getBoundingClientRect(),k=vb.width/r.width;sv.setAttribute('viewBox',((bb.left-r.left)*k-20)+' '+((bb.top-r.top)*k-20)+' '+(bb.width*k+40)+' '+(bb.height*k+40))}
+    else el.replaceChild(sv,img)};
+  put($('.flogo'),false);put($('.znak .mk'),true)}).catch(()=>{});
 
 // smooth scroll
 if(window.Lenis&&!reduce){window.lenis=new Lenis({autoRaf:true,lerp:.1,wheelMultiplier:.9,anchors:true})}
@@ -705,6 +776,6 @@ $$('#exg .rv').forEach(el=>{io.observe(el);bindCursor(el)});
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js" data-design="4"></script>
+<script src="../music.js?v=20261216" data-design="4"></script>
 </body>
 </html>

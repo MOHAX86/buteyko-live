@@ -57,6 +57,7 @@ body.is-night .scene .lead-note{color:#FFF1C9}body.is-night .harrow path{stroke:
 .lead-note{font-size:clamp(30px,4.6vw,54px);line-height:1.1;margin:0}
 .circ{position:relative;display:inline-block;white-space:nowrap}
 .circ svg{position:absolute;left:-12%;top:-22%;width:124%;height:144%;overflow:visible;pointer-events:none}
+#den{overflow-x:clip}@media(max-width:600px){.circ svg{left:-6%;width:112%}}
 .circ path{fill:none;stroke:var(--cor);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1) .2s}
 .in .circ path,.circ.in path{stroke-dashoffset:0}
 .arrow{display:block;margin:8px auto;width:34px;height:60px;overflow:visible}
@@ -182,6 +183,57 @@ a.mod{display:block;text-decoration:none;color:inherit;cursor:pointer;transition
 .exc b{font-weight:600;font-size:16px;line-height:1.3}
 .exc small{display:block;font:400 16px Neucha,cursive;color:var(--muted)}
 
+
+/* toc */
+.toc{position:absolute;top:calc(100% - 6px);right:clamp(16px,3vw,40px);z-index:60;background:var(--paper);border:2.6px solid var(--ink);border-radius:18px 26px 18px 24px/24px 18px 26px 18px;padding:14px 22px 16px;box-shadow:4px 6px 0 rgba(20,33,61,.18);display:grid;gap:2px;min-width:200px}
+.toc[hidden]{display:none}
+.toc a{font:400 23px/1.5 Neucha,cursive;text-decoration:none;color:var(--ink);padding:2px 4px}
+.toc a:hover,.toc a:focus-visible{color:var(--cor)}
+.toc a span{color:var(--cor);margin-right:8px}
+
+/* modules */
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;padding-top:10px}
+.mcard{position:relative;margin:0;padding:30px 20px 22px;border-radius:16px 24px 18px 22px/22px 16px 24px 18px;background:#fff repeating-linear-gradient(transparent 0 29px,rgba(127,209,185,.28) 29px 30px);box-shadow:3px 5px 0 rgba(20,33,61,.14)}
+.mcard:nth-child(odd){transform:rotate(-1.2deg)}.mcard:nth-child(even){transform:rotate(1deg)}
+.mcard::after{content:"";position:absolute;top:-13px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,214,140,.65);border:1px solid rgba(20,33,61,.15)}
+.mcard small{display:block;font:700 18px Caveat,cursive;letter-spacing:.06em;color:var(--muted)}
+.mcard h3{font:400 40px/1.05 Neucha,cursive;margin:0 0 12px}
+.mcard ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.35}
+.mcard li{position:relative;padding-left:18px}
+.mcard li::before{content:"–";position:absolute;left:0;color:var(--cor)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.feat div{padding:14px 16px;border:2px dashed rgba(20,33,61,.3);border-radius:14px;background:rgba(255,255,255,.6);font-size:15px;line-height:1.4}
+.feat b{display:block;font:400 25px/1.1 Neucha,cursive;margin-bottom:4px}
+
+/* screens */
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px}
+.scr{margin:0}
+.phn{background:#fff;border-radius:30px;padding:12px 10px 16px;max-width:260px;margin:0 auto 16px;box-shadow:4px 6px 0 rgba(20,33,61,.14)}
+.scr:nth-child(odd) .phn{transform:rotate(-1.5deg)}.scr:nth-child(even) .phn{transform:rotate(1.2deg)}
+.phn>i{display:block;width:44px;height:6px;border-radius:9px;background:var(--ink);margin:0 auto 10px}
+.scrn{border:2px solid var(--ink);border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--air)}
+.scrn img{width:100%;height:100%;object-fit:cover}
+.scrn.graph{display:flex;flex-direction:column;justify-content:space-between;padding:14px 14px 12px}
+.scrn.graph strong{font:400 22px Neucha,cursive}
+.scrn.graph .bars{flex:1;display:flex;align-items:flex-end;gap:7px;margin:12px 0 8px}
+.scrn.graph .bars i{flex:1;width:auto;height:auto;display:block;margin:0;background:var(--mint);border:2px solid var(--ink);border-radius:5px 5px 0 0}
+.scrn.graph .bars i:last-child{background:var(--cor)}
+.scrn.graph span{font:700 18px Caveat,cursive;color:var(--muted)}
+.scr figcaption{padding:0 4px}
+.scr .n{font:400 26px Neucha,cursive;color:var(--cor);margin-right:8px}
+.scr h3{font:400 27px/1.1 Neucha,cursive;margin:8px 0 4px}
+.scr p{margin:0;font-size:15px}
+
+/* znak */
+.znak{text-align:center}
+.znak .logo-card{display:inline-block;background:#fff;padding:18px 24px;border-radius:20px 28px 22px 26px/26px 20px 28px 22px;transform:rotate(-1.5deg);margin-bottom:22px;box-shadow:4px 6px 0 rgba(20,33,61,.14)}
+.znak .logo-card img{width:min(220px,60vw);margin:0 auto}
+.znak blockquote{font:400 clamp(26px,3.6vw,42px)/1.2 Neucha,cursive;margin:0 auto;max-width:720px}
+.znak cite{display:block;margin-top:14px;font:700 22px Caveat,cursive;font-style:normal;color:var(--muted)}
+.about .num{font:400 20px Neucha,cursive;color:var(--cor);display:block}
+
 /* about */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
 .pola{position:relative;background:#fff;padding:14px 14px 58px;border:2.6px solid var(--ink);transform:rotate(-3deg);box-shadow:6px 8px 0 rgba(20,33,61,.15);max-width:360px;margin:0 auto}
@@ -223,6 +275,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
  .notes{grid-template-columns:repeat(4,minmax(0,1fr))}
  .mods{grid-template-columns:1fr 1fr}
  .exg{grid-template-columns:1fr 1fr}
+ .mgrid,.sgrid,.feat{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
  body{font-size:16px}
@@ -236,7 +289,9 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
  .ctas .hbtn{flex:1 1 100%;justify-content:center}
  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .notes button{aspect-ratio:auto;min-height:96px}
- .mods,.exg{grid-template-columns:1fr}
+ .mods,.exg,.mgrid,.sgrid,.feat{grid-template-columns:1fr}
+ .mcard{max-width:420px;margin:0 auto;width:100%}
+ .toc{right:16px}
  .pin{width:38px;height:38px;font-size:18px}
  .hintp{display:none}
  .pageno,.pagename{display:none}
@@ -251,19 +306,20 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
 
-<header class="top" id="top">
+<header class="top" id="topbar">
   <a class="logo" href="#start" aria-label="Buteyko.live, в начало"><img src="img/logo_oval.svg" alt="buteyko.live"></a>
   <div class="tools">
-    <a href="#den"><span class="txt">оглавление</span><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h16M5 13h12M5 18h14"/></svg><span class="sr">Оглавление</span></a>
+    <button type="button" id="tocBtn" aria-expanded="false" aria-controls="toc"><span class="txt">оглавление</span><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h16M5 13h12M5 18h14"/></svg><span class="sr">Оглавление</span></button>
     <button type="button" id="nightBtn" aria-pressed="false" aria-label="Ночь на картинке"><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 16.5A8 8 0 0 1 10 6a8 8 0 1 0 9 10.5z"/></svg><span class="txt">ночь</span></button>
     <button type="button" id="soundBtn" aria-pressed="false" aria-label="Звук ветра"><svg class="ico" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h4l6-5v16l-6-5H4z"/><path id="sw" d="M18 9c2 2 2 6 0 8M21 6c4 4 4 10 0 14"/></svg><span class="txt">звук</span></button>
     <a class="dl" href="https://apps.apple.com/app/id6839001762">скачать</a>
   </div>
+  <nav class="toc" id="toc" aria-label="Оглавление" hidden><a href="#moduli"><span>01</span>модули</a><a href="#den"><span>02</span>день</a><a href="#vokrug"><span>03</span>вокруг нас</a><a href="#dyshim"><span>04</span>подышать</a><a href="#nedelya"><span>05</span>неделя</a><a href="#uprazhneniya"><span>06</span>упражнения</a><a href="#voprosy"><span>07</span>вопросы</a></nav>
 </header>
 
 <main id="start">
 <!-- 00 HERO -->
-<section class="hero" aria-label="Главная">
+<section class="hero" id="top" aria-label="Главная">
   <figure class="scene" id="scene">
     <h1 class="lead-note hand"><span class="l1">как вы дышите —</span><br><span class="circ">важно<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 18C70 2 168 4 190 30 206 54 150 76 92 74 30 72 0 56 6 36 12 18 52 10 100 9"/></svg></span></h1>
     <svg class="arrow harrow" viewBox="0 0 60 90" aria-hidden="true"><path pathLength="1" d="M8 6C40 14 56 40 44 80M34 70l10 12 10-14"/></svg>
@@ -285,9 +341,22 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
   </div>
 </section>
 
-<!-- 01 BOOK -->
+<!-- 01 MODULES -->
+<section class="sec" id="moduli" aria-label="Что умеет приложение" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">01 · модули приложения</span><h2>можно выбрать →</h2></div>
+    <div class="mgrid rv">
+      <article class="mcard"><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="st now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></article>
+      <article class="mcard"><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="st jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></article>
+      <article class="mcard"><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="st jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></article>
+      <article class="mcard"><small>ПОМОЩЬ ДЛЯ</small><h3>специалистов</h3><span class="st plan">В планах</span><ul><li>Академия Бутейко для специалистов</li><li>Партнёрский кабинет для школ</li><li>Куратор видит результаты только с вашего согласия</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 02 BOOK -->
 <section class="sec" id="den" aria-label="Один день с приложением">
-  <div class="sh rv"><span class="num">01 · один день</span><h2>один день с Дышей</h2><p>Нажмите на коралловую кнопку — приложение «напечатает» следующий кадр дня.</p></div>
+  <div class="sh rv"><span class="num">02 · один день</span><h2>один день с Дышей</h2><p>Пять кадров одного дня с приложением. Нажмите на коралловую кнопку или выберите кадр — приложение «напечатает» его.</p></div>
   <div class="book" id="book">
     <p class="cap hand" id="capTop" aria-live="polite"></p>
     <svg class="arrow in" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 4C13 20 21 34 17 54M8 44l9 11 9-11"/></svg>
@@ -303,9 +372,9 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
   </div>
 </section>
 
-<!-- 02 HOUSE -->
-<section class="sec" id="dom" aria-label="Всё, что вокруг нас" style="padding-top:20px">
-  <div class="sh rv"><span class="num">02 · вокруг нас</span><h2>всё, что вокруг нас,<br>тоже дышит с нами</h2><p>Сон, еда, одежда, воздух в комнате, движение. Нажмите на кружок — расскажем, что приложение умеет в этой комнате.</p></div>
+<!-- 03 HOUSE -->
+<section class="sec" id="vokrug" aria-label="Всё, что вокруг нас" style="padding-top:20px">
+  <div class="sh rv"><span class="num">03 · вокруг нас</span><h2>всё, что вокруг нас,<br>тоже дышит с нами</h2><p>Сон, дыхание, еда, одежда, движение. Всё это связано с тем, как вы дышите. Нажмите на кружок в домике.</p></div>
   <div class="house rv" id="house">
     <img src="img/house.webp" alt="Рисунок: домик в разрезе — спальня, гостиная, кухня, гардероб и сад" loading="lazy">
     <span class="sign hsign" style="left:56.2%;top:30%">buteyko<b>.</b>live</span>
@@ -313,10 +382,10 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
   <div class="hnote hb" id="hnote" aria-live="polite"></div>
 </section>
 
-<!-- 03 BREATHE -->
+<!-- 04 BREATHE -->
 <section class="sec" id="dyshim" aria-label="Подышите сейчас" style="background:var(--air)">
   <div class="wrap">
-    <div class="sh rv"><span class="num">03 · попробуйте</span><h2>не глубже, а тише</h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Попробуйте прямо здесь: подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
+    <div class="sh rv"><span class="num">04 · попробуйте прямо здесь</span><h2>не глубже, а тише</h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
     <div class="bgrid">
       <div class="bcircle rv" aria-hidden="true">
         <svg viewBox="0 0 400 400"><circle class="ring2" cx="200" cy="200" r="196"/><circle class="ring" id="ring" cx="200" cy="200" r="170"/></svg>
@@ -324,38 +393,67 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
       </div>
       <div class="pause hb rv">
         <h3>контрольная пауза</h3>
-        <p>Сядьте ровно, расслабьтесь. Спокойно выдохните, нажмите «старт» и не дышите. При первом желании вдохнуть нажмите «стоп».</p>
+        <p>Сядьте ровно, расслабьтесь. Спокойно выдохните, нажмите «Старт» и не дышите. При первом желании вдохнуть нажмите «Стоп».</p>
         <div class="sec-n" id="sec" aria-live="polite">0</div>
         <p class="hint" id="hint">секунд. В приложении результат попадёт в дневник.</p>
-        <button type="button" id="go">старт</button>
+        <button type="button" id="go">Старт</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 04 WEEK -->
+<!-- 05 WEEK -->
 <section class="sec" id="nedelya" aria-label="Семь тем недели">
   <div class="wrap">
-    <div class="sh rv"><span class="num">04 · неделя</span><h2>семь листочков недели</h2><p>Каждый день — своя тема и свои модули. Нажмите на листочек.</p></div>
+    <div class="sh rv"><span class="num">05 · неделя</span><h2>семь листочков недели</h2><p><span class="hand" style="font-size:24px;color:var(--ink)">семь тем · 1000 направлений</span><br>У каждого дня своя тема. Нажмите на день — откроются его модули и их статус.</p></div>
     <div class="notes rv" id="notes"></div>
     <div class="wpanel hb rv" id="wpanel" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- 05 EXERCISES -->
+<!-- 06 EXERCISES -->
 <section class="sec" id="uprazhneniya" aria-label="Упражнения" style="padding-top:20px">
   <div class="wrap">
-    <div class="sh rv"><span class="num">05 · упражнения</span><h2>девять упражнений с голосом</h2><p>Голос ведёт по шагам, приложение считает время. Уже в приложении.</p></div>
+    <div class="sh rv"><span class="num">06 · уже в приложении</span><h2>девять упражнений с голосом</h2><p>Голос ведёт по шагам, приложение считает время и записывает результат.</p></div>
     <div class="exg" id="exg"></div>
+    <div class="feat rv">
+      <div><b>Дневник</b>Ход контрольной паузы и выгрузка в PDF.</div>
+      <div><b>Напоминания</b>В то время, которое выберете вы сами.</div>
+      <div><b>Куратор</b>По желанию. Результаты передаются только с вашего согласия.</div>
+      <div><b>Четыре языка</b>Русский, украинский, немецкий и английский.</div>
+    </div>
   </div>
 </section>
 
-<!-- 06 ABOUT -->
-<section class="sec" aria-label="О проекте" style="background:var(--air)">
+<!-- 07 SCREENS -->
+<section class="sec" id="ekrany" aria-label="Экраны приложения" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">07 · приложение</span><h2>всё в одном телефоне</h2></div>
+    <div class="sgrid">
+      <figure class="scr rv"><div class="phn hb"><i aria-hidden="true"></i><div class="scrn"><img src="img/ch_pause.webp" alt="" loading="lazy"></div></div><figcaption><span class="n">01</span><span class="st now">сейчас</span><h3>Утро: контрольная пауза</h3><p>Спокойный выдох, «Старт» — и стоп при первом желании вдохнуть. Результат сразу в дневнике.</p></figcaption></figure>
+      <figure class="scr rv"><div class="phn hb"><i aria-hidden="true"></i><div class="scrn"><img src="img/ch_food.webp" alt="" loading="lazy"></div></div><figcaption><span class="n">02</span><span class="st jan">с 15 января 2027</span><h3>День: фото еды</h3><p>Состав, порция, калории и БЖУ по фото. Пауза до еды и через 15 минут после.</p></figcaption></figure>
+      <figure class="scr rv"><div class="phn hb"><i aria-hidden="true"></i><div class="scrn"><img src="img/ch_clothes.webp" alt="" loading="lazy"></div></div><figcaption><span class="n">03</span><span class="st jan">с 15 января 2027</span><h3>Вечер: бирка одежды</h3><p>Волокна, значки ухода, страна. Без оценок «хорошо» или «плохо».</p></figcaption></figure>
+      <figure class="scr rv"><div class="phn hb"><i aria-hidden="true"></i><div class="scrn graph" aria-hidden="true"><strong>дневник пауз</strong><div class="bars"><i style="height:42%"></i><i style="height:50%"></i><i style="height:48%"></i><i style="height:60%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:84%"></i></div><span>7 дней · рисунок</span></div></div><figcaption><span class="n">04</span><span class="st now">сейчас</span><h3>Каждый день: динамика</h3><p>Дневник пауз, график за неделю, выгрузка в PDF и напоминания в удобное время.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 08 ZNAK -->
+<section class="sec znak" id="znak" aria-label="Наш знак" style="padding-top:20px">
+  <div class="wrap rv">
+    <div class="sh" style="margin-bottom:18px"><span class="num">08 · наш знак</span></div>
+    <div class="logo-card hb"><img src="img/logo_oval.svg" alt="Логотип Buteyko.live" loading="lazy"></div>
+    <blockquote>«Звезда в центре галактики — человек, его жизнь и здоровье.»</blockquote>
+    <cite>Знак Buteyko.live «Овальная галактика»</cite>
+  </div>
+</section>
+
+<!-- 09 ABOUT -->
+<section class="sec" id="o-proekte" aria-label="О проекте" style="background:var(--air)">
   <div class="wrap about">
     <div class="pola rv"><img src="img/alik2.webp" alt="Алик Муллахметов" loading="lazy"><span class="cap2">Алик Муллахметов</span></div>
     <div class="rv">
-      <h2>о проекте</h2>
+      <span class="num">09 · о проекте</span><h2>о проекте</h2>
       <p>Buteyko.live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни.</p>
       <p>Методическая основа — Алик Муллахметов, методист-ревизор ВЛГД с практикой более 30 лет.</p>
       <p>Модули выбираете вы сами, без одного большого курса. Новые появляются в приложении без переустановки.</p>
@@ -363,11 +461,11 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
   </div>
 </section>
 
-<!-- 07 START + FAQ -->
+<!-- 10 START + FAQ -->
 <section class="sec" id="voprosy" aria-label="Как начать и вопросы">
   <div class="wrap fgrid">
     <div class="rv">
-      <div class="sh" style="text-align:left;margin:0 0 20px"><span class="num">06 · начнём</span><h2>начнём?</h2></div>
+      <div class="sh" style="text-align:left;margin:0 0 20px"><span class="num">10 · начнём</span><h2>начнём?</h2></div>
       <ol class="steps">
         <li><b>1</b><div><strong>скачайте приложение</strong>App Store сейчас, Google Play скоро. Или откройте в браузере.</div></li>
         <li><b>2</b><div><strong>выберите модуль</strong>Начните с «Метод Бутейко» и упражнения 1А.</div></li>
@@ -389,8 +487,8 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
 
 <footer>
   <p class="mega">buteyko<i>.</i>live</p>
-  <nav class="fl" aria-label="Ссылки"><a href="#den">один день</a><a href="#dom">вокруг нас</a><a href="#dyshim">подышать</a><a href="#nedelya">неделя</a><a href="#voprosy">вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
-  <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные, искусственный интеллект может ошибаться. Рисунки — иллюстрации, экраны приложения могут отличаться.</p>
+  <nav class="fl" aria-label="Ссылки"><a href="#moduli">модули</a><a href="#den">день</a><a href="#vokrug">вокруг нас</a><a href="#dyshim">подышать</a><a href="#nedelya">неделя</a><a href="#uprazhneniya">упражнения</a><a href="#voprosy">вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
+  <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные, искусственный интеллект может ошибаться. Изображения — иллюстрации, экраны приложения могут отличаться.</p>
   <p class="small">© 2026 Buteyko.live · дыши · учись · живи</p>
 </footer>
 <span class="pageno" id="pageno" aria-hidden="true"></span>
@@ -401,7 +499,14 @@ const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // top bar
-const top=$('#top');addEventListener('scroll',()=>top.classList.toggle('on',scrollY>40),{passive:true});
+const top=$('#topbar');addEventListener('scroll',()=>top.classList.toggle('on',scrollY>40),{passive:true});
+
+// toc
+const tb=$('#tocBtn'),tp=$('#toc');const tset=o=>{tp.hidden=!o;tb.setAttribute('aria-expanded',String(o))};
+tb.addEventListener('click',e=>{e.stopPropagation();tset(tp.hidden)});
+tp.addEventListener('click',e=>{if(e.target.closest('a'))tset(false)});
+document.addEventListener('click',e=>{if(!tp.hidden&&!tp.contains(e.target))tset(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tp.hidden){tset(false);tb.focus()}});
 
 // reveal + draw
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -425,11 +530,11 @@ sb.addEventListener('click',()=>{
 
 // book
 const ch=[
- {n:'утро',top:'утро начинается с <span class="circ">контрольной паузы</span>',img:'ch_pause',bot:'Спокойный выдох — и не дышите, пока не захочется вдохнуть. Приложение засечёт время и запишет в дневник.',tag:'в приложении сейчас',st:'now'},
- {n:'обед',top:'сфотографируйте <span class="circ">тарелку</span>',img:'ch_food',bot:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',tag:'с 15 января 2027',st:'jan'},
- {n:'вечер',top:'загляните на <span class="circ">бирку</span> свитера',img:'ch_clothes',bot:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',tag:'с 15 января 2027',st:'jan'},
- {n:'прогулка',top:'дышите носом <span class="circ">на ходу</span>',img:'ch_walk',bot:'Упражнения 1B и 1C: при ходьбе и лёгком беге. Голос подскажет, что делать.',tag:'в приложении сейчас',st:'now'},
- {n:'ночь',top:'ночью дыхание <span class="circ">тихое</span>',img:'ch_sleep',bot:'Рот закрыт, сон спокойнее. Модуль «Всё для хорошего сна» — в планах.',tag:'в планах',st:'plan'}];
+ {n:'утро',top:'утро начинается с <span class="circ">контрольной паузы</span>',img:'ch_pause',bot:'Спокойный выдох — и не дышите, пока не захочется вдохнуть. Приложение засечёт время и запишет в дневник.',tag:'В приложении сейчас',st:'now'},
+ {n:'обед',top:'сфотографируйте <span class="circ">тарелку</span>',img:'ch_food',bot:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',tag:'С 15 января 2027',st:'jan'},
+ {n:'вечер',top:'загляните на <span class="circ">бирку</span> свитера',img:'ch_clothes',bot:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',tag:'С 15 января 2027',st:'jan'},
+ {n:'прогулка',top:'дышите носом <span class="circ">на ходу</span>',img:'ch_walk',bot:'Упражнения 1B и 1C: при ходьбе и лёгком беге. Голос подскажет, что делать.',tag:'В приложении сейчас',st:'now'},
+ {n:'ночь',top:'ночью дыхание <span class="circ">тихое</span>',img:'ch_sleep',bot:'Рот закрыт, сон спокойнее. Модуль «Всё для хорошего сна» — в планах.',tag:'В планах',st:'plan'}];
 const stc={now:'var(--mint)',jan:'#FFB59E',plan:'var(--air)'};
 const circSVG='<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M28 18C70 2 168 4 190 30 206 54 150 76 92 74 30 72 0 56 6 36 12 18 52 10 100 9"/></svg>';
 const capTop=$('#capTop'),capBot=$('#capBot'),photo=$('#photo'),pimg=$('#pimg'),ptag=$('#ptag'),pwhen=$('#pwhen'),dots=$('#dots'),cs=$('#camScreen'),shoot=$('#shoot');
@@ -449,16 +554,16 @@ show(0,false);
 
 // house hotspots
 const rooms=[
- {k:'спальня',x:33,y:30,t:'Сон',d:'Рот закрыт, дыхание тихое, сон спокойнее. Модули «Всё для хорошего сна» и «Послушай своё ночное дыхание».',st:'plan',s:'в планах'},
- {k:'гостиная',x:21,y:60,t:'Дыхание',d:'Метод Бутейко, контрольная пауза с таймером, девять упражнений с голосом, дневник пауз и напоминания.',st:'now',s:'в приложении сейчас'},
- {k:'кухня',x:44,y:72,t:'Питание',d:'Фото блюда: состав, порция, калории, БЖУ. Пауза до еды и через 15 минут после.',st:'jan',s:'с 15 января 2027'},
- {k:'гардероб',x:66,y:66,t:'Одежда и дом',d:'Фото бирки: волокна, значки ухода, страна — без оценок. Косметика, жильё и микроклимат — в планах.',st:'jan',s:'с 15 января 2027'},
- {k:'сад',x:85,y:64,t:'Движение',d:'Упражнения при ходьбе и лёгком беге уже в приложении. Модули «Дыхание и спорт» и «Улучши свою выносливость» — в планах.',st:'plan',s:'частично сейчас'}];
+ {k:'спальня',x:33,y:30,t:'Сон',d:'Рот закрыт, дыхание тихое, сон спокойнее. Модули «Всё для хорошего сна» и «Послушай своё ночное дыхание».',st:'plan',s:'В планах'},
+ {k:'гостиная',x:21,y:60,t:'Дыхание',d:'Метод Бутейко, контрольная пауза с таймером, девять упражнений с голосом, дневник пауз и напоминания.',st:'now',s:'В приложении сейчас'},
+ {k:'кухня',x:44,y:72,t:'Питание',d:'Фото блюда: состав, порция, калории, БЖУ. Пауза до еды и через 15 минут после.',st:'jan',s:'С 15 января 2027'},
+ {k:'гардероб',x:66,y:66,t:'Одежда и дом',d:'Фото бирки: волокна, значки ухода, страна — без оценок. Косметика, жильё и микроклимат — в планах.',st:'jan',s:'С 15 января 2027'},
+ {k:'сад',x:85,y:64,t:'Движение',d:'Упражнения при ходьбе и лёгком беге уже в приложении. «Дыхание и спорт» и «Улучши свою выносливость» — в планах.',st:'now',s:'Частично сейчас'}];
 const house=$('#house'),hnote=$('#hnote');
-house.insertAdjacentHTML('beforeend',rooms.map((r,i)=>'<button class="pin" type="button" style="left:'+r.x+'%;top:'+r.y+'%" aria-expanded="false" aria-controls="hnote" aria-label="'+r.k+'">'+(i+1)+'</button>').join(''));
+house.insertAdjacentHTML('beforeend',rooms.map((r,i)=>'<button class="pin" type="button" style="left:'+r.x+'%;top:'+r.y+'%" aria-expanded="false" aria-controls="hnote" aria-label="'+r.t+' ('+r.k+')">'+(i+1)+'</button>').join(''));
 const pins=[...house.querySelectorAll('.pin')];
 const room=i=>{const r=rooms[i];pins.forEach((p,j)=>p.setAttribute('aria-expanded',String(j===i)));
-  hnote.innerHTML='<h3>'+(i+1)+' · '+r.k+': '+r.t.toLowerCase()+'</h3><p>'+r.d+'</p><span class="st '+r.st+'">'+r.s+'</span>'};
+  hnote.innerHTML='<h3>'+(i+1)+' · '+r.t+'</h3><p class="small" style="margin:-4px 0 8px">комната: '+r.k+'</p><p>'+r.d+'</p><span class="st '+r.st+'">'+r.s+'</span>'};
 pins.forEach((p,i)=>p.addEventListener('click',()=>room(i)));room(1);
 
 // breathing circle: лёгкий вдох 2 с · расслабленный выдох 3 с · пауза 3 с
@@ -472,8 +577,8 @@ breathe();
 // control pause timer
 let t=null,s=0;const go=$('#go'),sec=$('#sec'),hint=$('#hint');
 go.addEventListener('click',()=>{
-  if(t){clearInterval(t);t=null;go.textContent='ещё раз';hint.textContent='Ваша пауза: '+s+' с. В приложении она попадёт в дневник и покажет динамику.';return}
-  s=0;sec.textContent='0';go.textContent='стоп';hint.textContent='Идёт отсчёт. Остановите при первом желании вдохнуть.';
+  if(t){clearInterval(t);t=null;go.textContent='Ещё раз';hint.textContent='Ваша пауза: '+s+' с. В приложении она попадёт в дневник и покажет динамику.';return}
+  s=0;sec.textContent='0';go.textContent='Стоп';hint.textContent='Идёт отсчёт. Остановите при первом желании вдохнуть.';
   t=setInterval(()=>{s++;sec.textContent=s;if(s>=180)go.click()},1000)});
 
 // week
@@ -486,7 +591,7 @@ const days=[
  {d:'Пт',n:'Сон',s:'Глубокий отдых и восстановление',c:'#D9D2F5',m:[['Всё для хорошего сна'],['Послушай своё ночное дыхание']]},
  {d:'Сб',n:'Эмоции',s:'Спокойствие, радость, устойчивость',c:'#FFD3DC',m:[['Управляй своими эмоциями'],['Подготовься к трудному разговору'],['Поговори со мной'],['Группы психологической поддержки'],['Семья и забота о близких']]},
  {d:'Вс',n:'Осознанность',s:'Забота о себе, осознанные привычки',c:'#DDEFF5',m:[['Мой жизненный навигатор'],['Найди своё увлечение'],['Финансы, профессия и своё дело'],['Улучши свою концентрацию'],['Напиши свою книгу голосом'],['Воплоти свою идею'],['Найди единомышленников'],['Найди своего специалиста'],['Группы по здоровью']]}];
-const lab={now:'в приложении сейчас',jan:'с 15 января 2027',plan:'в планах'};
+const lab={now:'В приложении сейчас',jan:'С 15 января 2027',plan:'В планах'};
 const notes=$('#notes'),wp=$('#wpanel');
 notes.innerHTML=days.map((x,i)=>'<button type="button" style="--c:'+x.c+'" aria-pressed="false"><b>'+x.d+'</b>'+x.n+'</button>').join('');
 const day=i=>{const x=days[i];[...notes.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
@@ -543,6 +648,6 @@ addEventListener('scroll',()=>{const i=secs.findIndex(x=>{const r=x.getBoundingC
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js" data-design="2"></script>
+<script src="../music.js?v=20261216" data-design="2"></script>
 </body>
 </html>
