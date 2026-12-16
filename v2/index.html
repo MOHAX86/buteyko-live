@@ -631,10 +631,10 @@ addEventListener('scroll',()=>{const i=secs.findIndex(x=>{const r=x.getBoundingC
   <button id="dzb" type="button" aria-expanded="false" aria-controls="dzp" aria-label="Сменить дизайн страницы"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Дизайн</span></button>
   <div id="dzp" role="menu" aria-label="Дизайн страницы">
     <p>Выберите, как вам удобнее. Выбор запомнится.</p>
-    <a role="menuitem" href="../v1/index.html" data-v="1"><img src="../img/prev1.webp" alt=""><div>Природа<span>небо, полёт, облака</span></div></a>
+    <a role="menuitem" href="../v1/index.html" data-v="1"><img src="../img/prev1.webp" alt=""><div>Природа<span>пейзажи, мягкие краски</span></div></a>
     <a role="menuitem" href="../v2/index.html" data-v="2"><img src="../img/prev2.webp" alt=""><div>Дневник<span>рисованный, тёплый</span></div></a>
     <a role="menuitem" href="../v3/index.html" data-v="3"><img src="../img/prev3.webp" alt=""><div>Космос<span>тёмный, звёзды</span></div></a>
-    <a role="menuitem" href="../v4/index.html" data-v="4"><img src="../img/prev4.webp" alt=""><div>Космос синий<span>светлее, голограммы</span></div></a>
+    <a role="menuitem" href="../v4/index.html" data-v="4"><img src="../img/prev4.webp?v=2" alt=""><div>Полёт<span>облака, аватар в небе</span></div></a>
     <a role="menuitem" class="all" href="../index.html#vybor">Все дизайны рядом</a>
   </div>
 </div>
@@ -648,6 +648,6 @@ addEventListener('scroll',()=>{const i=secs.findIndex(x=>{const r=x.getBoundingC
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js?v=20261216" data-design="2"></script>
+<script src="../music.js?v=20261216b" data-design="2"></script>
 </body>
 </html>
