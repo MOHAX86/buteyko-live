@@ -1,9 +1,10 @@
-/* Buteyko.live: тихая фоновая музыка, 4 композиции на выбор (с 16.12.2026).
+/* Buteyko.live: фоновая музыка, 5 композиций на выбор (с 16.12.2026; «Полёт» — ритмичная, с 16.12 вечером).
    Звук собирается прямо в браузере, без файлов и без чужих записей:
    «Утро» — светлый эмбиент (настроение по ссылке Алика: PS4 Home Screen Music),
    «Орбита» — космический эмбиент (настроение по ссылке Елены: Chronoscapes «Diffusion»),
    «Ночь» — тёмный эмбиент (настроение по ссылке Виталия: .diedlonely «bipolar»),
-   «Сказка» — тихая мелодия (настроение по ссылкам Алика: Edith Finch, J.-M. Jarre «Oxygen II»).
+   «Сказка» — тихая мелодия (настроение по ссылкам Алика: Edith Finch, J.-M. Jarre «Oxygen II»),
+   «Полёт» — ритмичная: мягкий бит, бас, электропиано, 86 ударов в минуту (по просьбе Виталия «более ритмичная»; основная в дизайне 4).
    Сами записи по ссылкам защищены авторским правом, поэтому на сайте только своя музыка в том же настроении.
    Кнопка слева внизу: включить/выключить, стрелка рядом открывает выбор. Выбор запоминается. */
 (function(){
@@ -11,16 +12,16 @@ var D=document.currentScript.dataset.design||'1';
 var lang=(document.documentElement.lang||'ru').slice(0,2);
 var T={
  ru:{on:'Включить музыку',off:'Выключить музыку',pick:'Выбрать музыку',title:'Музыка',hint:'Тихая музыка для спокойного дыхания',
-     n:[['Утро','светлый эмбиент'],['Орбита','космический эмбиент'],['Ночь','тёмный эмбиент'],['Сказка','тихая мелодия']]},
+     n:[['Утро','светлый эмбиент'],['Орбита','космический эмбиент'],['Ночь','тёмный эмбиент'],['Сказка','тихая мелодия'],['Полёт','ритм, мягкий бит']]},
  en:{on:'Play music',off:'Stop music',pick:'Choose music',title:'Music',hint:'Quiet music for calm breathing',
-     n:[['Morning','bright ambient'],['Orbit','space ambient'],['Night','dark ambient'],['Tale','gentle melody']]},
+     n:[['Morning','bright ambient'],['Orbit','space ambient'],['Night','dark ambient'],['Tale','gentle melody'],['Flight','rhythm, soft beat']]},
  de:{on:'Musik an',off:'Musik aus',pick:'Musik wählen',title:'Musik',hint:'Leise Musik für ruhiges Atmen',
-     n:[['Morgen','helles Ambient'],['Orbit','Weltraum-Ambient'],['Nacht','dunkles Ambient'],['Märchen','leise Melodie']]},
+     n:[['Morgen','helles Ambient'],['Orbit','Weltraum-Ambient'],['Nacht','dunkles Ambient'],['Märchen','leise Melodie'],['Flug','Rhythmus, weicher Beat']]},
  uk:{on:'Увімкнути музику',off:'Вимкнути музику',pick:'Обрати музику',title:'Музика',hint:'Тиха музика для спокійного дихання',
-     n:[['Ранок','світлий ембієнт'],['Орбіта','космічний ембієнт'],['Ніч','темний ембієнт'],['Казка','тиха мелодія']]}};
+     n:[['Ранок','світлий ембієнт'],['Орбіта','космічний ембієнт'],['Ніч','темний ембієнт'],['Казка','тиха мелодія'],['Політ','ритм, м’який біт']]}};
 var L=T[lang]||T.ru;
-var KEY='buteyko-live-music',DEF={'1':0,'2':3,'3':1,'4':0}[D]||0;
-var cur=DEF;try{var sv=localStorage.getItem(KEY);if(sv!==null&&+sv>=0&&+sv<4)cur=+sv}catch(e){}
+var NT=L.n.length,KEY='buteyko-live-music-2',DEF={'1':0,'2':3,'3':1,'4':4}[D]||0;
+var cur=DEF;try{var sv=localStorage.getItem(KEY);if(sv!==null&&+sv>=0&&+sv<NT)cur=+sv}catch(e){}
 
 var css=document.createElement('style');
 css.textContent='#mzw{position:fixed;left:16px;bottom:16px;z-index:100;display:flex;gap:6px;font:600 14px/1.2 Manrope,system-ui,sans-serif}'+
@@ -46,7 +47,7 @@ function label(){var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('
 label();
 
 /* ---------- звук ---------- */
-var ac,out,rev,bus,timer,playing=false;
+var ac,out,rev,bus,timer,playing=false,NZ;
 function hz(n){return 440*Math.pow(2,(n-69)/12)} /* MIDI → Гц */
 function impulse(sec,decay){var r=ac.sampleRate,len=r*sec,b=ac.createBuffer(2,len,r);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}return b}
 function init(){
@@ -54,8 +55,10 @@ function init(){
  var lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=6;lim.attack.value=.01;lim.release.value=.4;lim.connect(ac.destination);
  out=ac.createGain();out.gain.value=.8;out.connect(lim);
  rev=ac.createConvolver();rev.buffer=impulse(5,2.6);var rg=ac.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(out);
+ NZ=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var nd=NZ.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
 }
-function newBus(){var g=ac.createGain();g.gain.value=0;g.connect(out);var s=ac.createGain();s.gain.value=.9;g.connect(s);s.connect(rev);return g}
+function newBus(){var g=ac.createGain();g.gain.value=0;g.connect(out);var s=ac.createGain();s.gain.value=.9;g.connect(s);s.connect(rev);
+ var d=ac.createGain();d.gain.value=0;d.connect(out);var ds=ac.createGain();ds.gain.value=.14;d.connect(ds);ds.connect(rev);g.dry=d;return g} /* g — с эхом, g.dry — ударные почти сухо */
 /* голоса */
 function padChord(notes,t,dur,o){notes.forEach(function(n,i){[-1,1].forEach(function(dt){
   var osc=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();osc.type=o.wave||'sine';osc.frequency.value=hz(n);osc.detune.value=dt*(o.det||6);
@@ -71,6 +74,17 @@ function pluck(n,t,v){var o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+2.3)}
 function hiss(t,dur,v){var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(Math.random()<.002?4:1);
   var s=ac.createBufferSource();s.buffer=buf;s.loop=true;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=3500;f.Q.value=.6;var g=ac.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(bus);s.start(t);s.stop(t+dur)}
+/* ударные и бас для «Полёта»: мягко, как lo-fi, без резких щелчков */
+function noise(t,dur,type,fq,q,v,dec,dst){var s=ac.createBufferSource();s.buffer=NZ;var f=ac.createBiquadFilter();f.type=type;f.frequency.value=fq;f.Q.value=q;var g=ac.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dec);s.connect(f);f.connect(g);g.connect(dst);s.start(t,Math.random()*.5);s.stop(t+dur)}
+function kick(t,v){var o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(46,t+.13);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(bus.dry);o.start(t);o.stop(t+.55)}
+function snare(t,v){noise(t,.3,'bandpass',1900,.7,v,.22,bus.dry);var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(150,t+.08);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(bus.dry);o.start(t);o.stop(t+.16)}
+function hat(t,v,open){noise(t,open?.4:.1,'highpass',7200,.5,v,open?.32:.05,bus.dry)}
+function bass(n,t,dur,v){var f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(260,t+.25);
+  [['triangle',1,1],['sine',.5,.8],['sawtooth',1,.12]].forEach(function(p){var o=ac.createOscillator();o.type=p[0];o.frequency.value=hz(n)*p[1];var gg=ac.createGain();gg.gain.value=p[2];o.connect(gg);gg.connect(f);o.start(t);o.stop(t+dur+.1)});
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setTargetAtTime(v*.55,t+.05,.15);g.gain.setTargetAtTime(0,t+dur-.04,.03);f.connect(g);g.connect(bus.dry)}
 function pick(a){return a[Math.random()*a.length|0]}
 /* композиции: аккорды (MIDI), длина аккорда (с), что звучит поверх */
 var TR=[
@@ -82,11 +96,26 @@ var TR=[
   top:function(t){var sc=[62,65,67,69,72,74,77];keys(pick(sc),t,.07,1300);if(Math.random()<.4)keys(pick(sc)-12,t+.9,.05,900);return 3+Math.random()*3.5}},
  {/* Сказка: тихий перебор, как гитара или шкатулка, на мягком фоне */ g:1,ch:[[50,57,62,66],[47,54,62,66],[43,50,59,62],[45,52,57,61]],len:6.4,pad:{wave:'sine',vol:.032,cut:900,det:4},
   arp:[[62,66,69,74,69,66],[59,62,66,71,66,62],[55,59,62,67,62,59],[57,61,64,69,64,61]],
-  top:null}
+  top:null},
+ {/* Полёт: ритмичная, 86 ударов в минуту, лёгкая раскачка (swing); Dm9 → G13 → Cmaj9 → Am7, по такту на аккорд */ g:.6,beat:1,bpm:86,swing:.17,
+  ch:[[53,57,60,64],[53,57,59,64],[52,55,59,62],[55,60,64,67]],bs:[38,43,36,45],pad:{wave:'sine',vol:.018,cut:900,det:5},
+  K:[1,0,0,0,0,0,0,.5,0,0,.8,0,0,0,0,0],S:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,.25],
+  B:[[0,.7],[7,.3],[10,.45]],M:[72,74,76,79,81,84],top:null}
 ];
 var nextCh,nextTop,ci;
+function step(tr,t,k){ /* один шестнадцатый шаг ритмичной композиции */
+ var bar=Math.floor(k/16),i=k%16,c=bar%tr.ch.length,intro=bar<1,sd=60/tr.bpm/4;
+ if(i===0){tr.ch[c].forEach(function(n,j){keys(n,t+j*.012,.034,1500)});padChord(tr.ch[c],t,sd*16,tr.pad)}
+ if(i===6||i===11)tr.ch[c].slice(1).forEach(function(n,j){keys(n,t+j*.01,.018,1100)});
+ if(!intro){if(tr.K[i])kick(t,.5*tr.K[i]);if(tr.S[i])snare(t,.13*tr.S[i]);
+   tr.B.forEach(function(b){if(b[0]===i)bass(tr.bs[c]+(i===7?12:0),t,sd*(i===10?5.5:2.5),.22*b[1]/.7)})}
+ if(i%2===0)hat(t,(i%4===0?.03:.045)*(intro?.6:1),false);else if(Math.random()<.35)hat(t,.018,false);
+ if(i===14&&bar%2===1)hat(t,.03,true);
+ if(bar>=2&&[2,5,9,13].indexOf(i)>=0&&Math.random()<.4)pluck(pick(tr.M),t,.032);
+}
 function sched(){
  var tr=TR[cur],now=ac.currentTime;
+ if(tr.beat){var sd=60/tr.bpm/4;while(nextCh<now+.6){step(tr,nextCh+(ci%2?tr.swing*sd:0),ci);ci++;nextCh+=sd}return}
  while(nextCh<now+1){var c=tr.ch[ci%tr.ch.length];padChord(c,nextCh,tr.len,tr.pad);
    if(tr.arp){var a=tr.arp[ci%tr.arp.length],st=tr.len/12;for(var j=0;j<12;j++)pluck(a[j%a.length]+(j>=6&&j%3===0?12:0),nextCh+j*st+Math.random()*.02,.05)}
    if(tr.noise)hiss(nextCh,tr.len,tr.noise);
@@ -94,8 +123,8 @@ function sched(){
  while(tr.top&&nextTop<now+1){nextTop+=tr.top(nextTop,ci)}
 }
 function play(){init();ac.resume();bus=newBus();var tr=TR[cur];ci=0;nextCh=ac.currentTime+.1;nextTop=ac.currentTime+2.5;
- bus.gain.setTargetAtTime(tr.g||1,ac.currentTime,1.2);sched();timer=setInterval(sched,250);playing=true}
-function halt(){if(!playing)return;clearInterval(timer);var g=bus,t=ac.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.2);setTimeout(function(){try{g.disconnect()}catch(e){}},1600);playing=false}
+ bus.gain.setTargetAtTime(tr.g||1,ac.currentTime,1.2);bus.dry.gain.setTargetAtTime(tr.g||1,ac.currentTime,.6);sched();timer=setInterval(sched,250);playing=true}
+function halt(){if(!playing)return;clearInterval(timer);var g=bus,t=ac.currentTime;[g,g.dry].forEach(function(x){x.gain.cancelScheduledValues(t);x.gain.setValueAtTime(x.gain.value,t);x.gain.linearRampToValueAtTime(0,t+1.2)});setTimeout(function(){try{g.disconnect();g.dry.disconnect()}catch(e){}},1600);playing=false}
 function setOn(on){b.setAttribute('aria-pressed',String(on));on?play():halt();label()}
 b.addEventListener('click',function(){setOn(b.getAttribute('aria-pressed')!=='true')});
 function menu(open){w.classList.toggle('open',open);m.setAttribute('aria-expanded',String(open));if(open)items[cur].focus()}
@@ -103,7 +132,7 @@ m.addEventListener('click',function(){menu(!w.classList.contains('open'))});
 items.forEach(function(x,i){x.addEventListener('click',function(){cur=i;try{localStorage.setItem(KEY,String(i))}catch(e){}
   if(playing)halt();setOn(true);menu(false);b.focus()})});
 w.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){menu(false);m.focus()}
-  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&w.classList.contains('open')){e.preventDefault();var k=items.indexOf(document.activeElement);k=(k+(e.key==='ArrowDown'?1:3))%4;items[k].focus()}});
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&w.classList.contains('open')){e.preventDefault();var k=items.indexOf(document.activeElement);k=(k+(e.key==='ArrowDown'?1:NT-1))%NT;items[k].focus()}});
 document.addEventListener('click',function(e){if(!w.contains(e.target))menu(false)});
 document.addEventListener('visibilitychange',function(){if(!ac)return;document.hidden?ac.suspend():(playing&&ac.resume())});
 })();
