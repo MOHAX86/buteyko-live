@@ -412,6 +412,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero .bg{transform:none!important}}
 </style>
+<script src="../extras.js?v=20261216e"></script>
 </head>
 <body>
 
@@ -503,7 +504,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="dy" id="dyshim" data-nav-theme="light" aria-label="Подышите сейчас">
   <div class="bg" style="background-image:url(img/l_hills.webp)"></div>
   <div class="wrap">
-    <div class="sh rv"><span class="eb">попробуйте</span><h2>не глубже, а тише</h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
+    <div class="sh rv"><span class="eb">попробуйте</span><h2>дышите спокойно и легко</h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
     <div class="bgrid">
       <div class="bcore rv" aria-hidden="true"><span class="rr"></span><span class="rr"></span><div class="orb" id="orb"></div><div class="bword" id="bword">лёгкий вдох<small>носом</small></div></div>
       <div class="tcard gcard rv" id="timer">
@@ -656,7 +657,7 @@ if(window.Lenis&&!reduce){window.lenis=new Lenis({autoRaf:true,lerp:.11,wheelMul
 const clamp=v=>Math.min(Math.max(v,0),1),ease=v=>v*v*(3-2*v),easeIn=v=>v*v*(2-v),back=v=>{const o=1.25,x=v-1;return 1+(o+1)*x*x*x+o*x*x};
 
 // words dissolve into dust
-const words=['дышите','спите','едите','двигаетесь','живёте'];const rot=$('#rot');
+const words=(window.BLT?BLT.a:function(x){return x})(['дышите','спите','едите','двигаетесь','живёте']);const rot=$('#rot');
 rot.innerHTML=words.map((w,k)=>'<span class="ph"'+(k?' aria-hidden="true"':'')+' style="--dust:'+(k?1:0)+'">'+[...w].map(c=>'<i style="--dx:'+(Math.random()*120+30).toFixed(0)+'px;--dy:'+(-Math.random()*140-40).toFixed(0)+'px;--r:'+(Math.random()*70-35).toFixed(0)+'deg;--d:'+(Math.random()*.45).toFixed(3)+'">'+c+'</i>').join('')+'</span>').join('');
 const phs=[...rot.querySelectorAll('.ph')];
 if(!reduce){let cur=0;const swap=()=>{const nx=(cur+1)%phs.length,a=phs[cur],b=phs[nx],t0=performance.now();
@@ -825,6 +826,6 @@ document.querySelectorAll('#grid9 .rv').forEach(el=>{io.observe(el);bindCursor(e
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js?v=20261216b" data-design="1"></script>
+<script src="../music.js?v=20261216c" data-design="1"></script>
 </body>
 </html>

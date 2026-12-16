@@ -302,6 +302,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
  .circ path,.arrow path{stroke-dashoffset:0}
 }
 </style>
+<script src="../extras.js?v=20261216e"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
@@ -385,7 +386,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
 <!-- 04 BREATHE -->
 <section class="sec" id="dyshim" aria-label="Подышите сейчас" style="background:var(--air)">
   <div class="wrap">
-    <div class="sh rv"><span class="num">04 · попробуйте прямо здесь</span><h2>не глубже, а тише</h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
+    <div class="sh rv"><span class="num">04 · попробуйте прямо здесь</span><h2>дышите спокойно и легко</h2><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
     <div class="bgrid">
       <div class="bcircle rv" aria-hidden="true">
         <svg viewBox="0 0 400 400"><circle class="ring2" cx="200" cy="200" r="196"/><circle class="ring" id="ring" cx="200" cy="200" r="170"/></svg>
@@ -648,6 +649,6 @@ addEventListener('scroll',()=>{const i=secs.findIndex(x=>{const r=x.getBoundingC
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js?v=20261216b" data-design="2"></script>
+<script src="../music.js?v=20261216c" data-design="2"></script>
 </body>
 </html>

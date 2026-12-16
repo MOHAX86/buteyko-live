@@ -477,6 +477,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rot .ph.on{opacity:1}}
 </style>
+<script src="../extras.js?v=20261216e"></script>
 </head>
 <body>
 <a class="skip" href="#moduli">К содержанию</a>
@@ -572,7 +573,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 <section class="sec deep skyb" id="dyshim" aria-label="Подышите сейчас">
   <div class="sbg" aria-hidden="true"><video id="dysVid" muted loop playsinline preload="none" poster="media/earth.webp"><source src="media/earth.mp4" type="video/mp4"></video></div>
   <div class="wrap">
-    <div class="sh"><div><span class="eyebrow"><b>04</b>попробуйте</span><h2>не глубже,<br><em>а тише</em></h2></div><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
+    <div class="sh"><div><span class="eyebrow"><b>04</b>попробуйте</span><h2>дышите спокойно<br><em>и легко</em></h2></div><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
     <div class="bgrid">
       <div class="lens" aria-hidden="true">
         <span class="ring r2"></span><span class="ring"></span>
@@ -717,7 +718,7 @@ const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIn
 vids.forEach(v=>v&&vio.observe(v));
 
 // слова в герое
-const words=['дышите','спите','едите','двигаетесь','живёте'];const rot=$('#rot');
+const words=(window.BLT?BLT.a:function(x){return x})(['дышите','спите','едите','двигаетесь','живёте']);const rot=$('#rot');
 rot.innerHTML=words.map((w,k)=>'<span class="ph'+(k?'':' on')+'"'+(k?' aria-hidden="true"':'')+'>'+w+'</span>').join('');
 const phs=$$('#rot .ph');
 if(!reduce){let cur=0;setTimeout(()=>setInterval(()=>{const a=phs[cur],nx=(cur+1)%phs.length,b=phs[nx];a.classList.remove('on');a.classList.add('out');
