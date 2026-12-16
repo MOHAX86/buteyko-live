@@ -18,11 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--bg:#1E3563;--ink:#14213D;--ink2:#1A2D57;--cor:#FF6A3D;--mint:#7FD1B9;--air:#EAF4F4;--txt:#C9D6DE;--dim:#8494A8;--line:rgba(234,244,244,.14);--r:28px;color-scheme:dark}
+:root{--bg:#070D1C;--ink:#14213D;--ink2:#0D162D;--cor:#FF6A3D;--mint:#7FD1B9;--air:#EAF4F4;--txt:#C9D6DE;--dim:#8494A8;--line:rgba(234,244,244,.14);--r:28px;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#4A6DB5 0%,var(--bg) 58%) fixed,var(--bg);color:var(--txt);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#16264A 0%,var(--bg) 55%) fixed,var(--bg);color:var(--txt);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{color:#fff;font-weight:800;letter-spacing:-.035em;margin:0}
@@ -89,8 +89,8 @@ main,footer{position:relative;z-index:1}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:110px 20px 140px}
-.hero .bg{position:absolute;inset:0;background:url(img/bg_hall.webp) center 60%/cover no-repeat;filter:brightness(1.9) saturate(1.15) hue-rotate(-6deg);opacity:.9;transform:scale(1.06);will-change:transform}
-.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,transparent,rgba(30,53,99,.45) 70%,var(--bg)),linear-gradient(180deg,rgba(30,53,99,.2),transparent 30%,transparent 70%,var(--bg))}
+.hero .bg{position:absolute;inset:0;background:url(img/bg_hall.webp) center 60%/cover no-repeat;opacity:.85;transform:scale(1.06);will-change:transform}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,transparent,rgba(7,13,28,.55) 70%,var(--bg)),linear-gradient(180deg,rgba(7,13,28,.3),transparent 30%,transparent 70%,var(--bg))}
 .core{position:absolute;left:50%;top:44%;width:min(640px,92vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;-webkit-mask:radial-gradient(circle,#000 42%,transparent 70%);mask:radial-gradient(circle,#000 42%,transparent 70%);mix-blend-mode:screen;opacity:.75}
 .core img{width:100%;height:100%;object-fit:cover;animation:breath 8s ease-in-out infinite}
 @keyframes breath{0%,100%{transform:scale(.9) rotate(0)}25%{transform:scale(1.02) rotate(4deg)}62%{transform:scale(.9) rotate(8deg)}}
@@ -690,7 +690,8 @@ $$('#exg .rv').forEach(el=>{io.observe(el);bindCursor(el)});
     <p>Выберите, как вам удобнее. Выбор запомнится.</p>
     <a role="menuitem" href="../v1/index.html" data-v="1"><img src="../img/prev1.webp" alt=""><div>Природа<span>небо, полёт, облака</span></div></a>
     <a role="menuitem" href="../v2/index.html" data-v="2"><img src="../img/prev2.webp" alt=""><div>Дневник<span>рисованный, тёплый</span></div></a>
-    <a role="menuitem" href="../v3/index.html" data-v="3"><img src="../img/prev3.webp" alt=""><div>Космос<span>синий, голограммы</span></div></a>
+    <a role="menuitem" href="../v3/index.html" data-v="3"><img src="../img/prev3.webp" alt=""><div>Космос<span>тёмный, звёзды</span></div></a>
+    <a role="menuitem" href="../v4/index.html" data-v="4"><img src="../img/prev4.webp" alt=""><div>Космос синий<span>светлее, голограммы</span></div></a>
     <a role="menuitem" class="all" href="../index.html#vybor">Все дизайны рядом</a>
   </div>
 </div>
