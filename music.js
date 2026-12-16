@@ -19,7 +19,7 @@ var T={
  uk:{on:'Увімкнути музику',off:'Вимкнути музику',pick:'Обрати музику',title:'Музика',hint:'Тиха музика для спокійного дихання',
      n:[['Ранок','світлий ембієнт'],['Орбіта','космічний ембієнт'],['Ніч','темний ембієнт'],['Казка','тиха мелодія']]}};
 var L=T[lang]||T.ru;
-var KEY='buteyko-live-music',DEF={'1':0,'2':3,'3':1,'4':1}[D]||0;
+var KEY='buteyko-live-music',DEF={'1':0,'2':3,'3':1,'4':0}[D]||0;
 var cur=DEF;try{var sv=localStorage.getItem(KEY);if(sv!==null&&+sv>=0&&+sv<4)cur=+sv}catch(e){}
 
 var css=document.createElement('style');
