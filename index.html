@@ -233,5 +233,7 @@ function musicOn(){
 function musicOff(){if(!master)return;master.gain.setTargetAtTime(0,ac.currentTime,.4);const n=nodes;nodes=[];setTimeout(()=>n.forEach(o=>{try{o.stop()}catch(e){}}),1500)}
 $('#mus').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);on?musicOn():musicOff()};
 </script>
+<!-- Cloudflare Web Analytics (аккаунт Алика, без cookie) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8a8bd8768b614edfbdd0909cc472946b"}'></script>
 </body>
 </html>
