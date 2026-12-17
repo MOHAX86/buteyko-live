@@ -49,25 +49,25 @@ function trHead(){
 
 /* ---------- тексты дополнений ---------- */
 var X={
- ru:{team:'команда',teamH:'Кто делает Buteyko.live',teamP:'Трое людей, которые собирают приложение и отвечают за него.',
+ ru:{auth:'Авторы приложения',team:'команда',teamH:'Кто делает Buteyko.live',teamP:'Трое людей, которые собирают приложение и отвечают за него.',
      alik:['Алик Муллахметов','Автор и методист, практика ВЛГД более 30 лет'],
      elena:['Елена','Бренд, иллюстрации и материалы'],
      vit:['Виталий Беккер','Приложение и технологии'],
      cnt:function(n){return 'Уже <b>'+fmt(n)+'</b> '+pl(n,['человек','человека','человек'])+' дышат с нами'},
      cnt0:'Приложение только вышло — станьте одним из первых, кто дышит с нами'},
- en:{team:'team',teamH:'Who makes Buteyko.live',teamP:'Three people who build the app and stand behind it.',
+ en:{auth:'Made by',team:'team',teamH:'Who makes Buteyko.live',teamP:'Three people who build the app and stand behind it.',
      alik:['Alik Mullakhmetov','Author and methodologist, 30+ years of VLGD practice'],
      elena:['Elena','Brand, illustrations and content'],
      vit:['Vitalij Becker','App and technology'],
      cnt:function(n){return '<b>'+fmt(n)+'</b> '+(n===1?'person is':'people are')+' already breathing with us'},
      cnt0:'The app has just launched — be one of the first to breathe with us'},
- de:{team:'Team',teamH:'Wer Buteyko.live macht',teamP:'Drei Menschen, die die App entwickeln und dafür einstehen.',
+ de:{auth:'Die App machen',team:'Team',teamH:'Wer Buteyko.live macht',teamP:'Drei Menschen, die die App entwickeln und dafür einstehen.',
      alik:['Alik Mullakhmetov','Autor und Methodiker, über 30 Jahre VLGD-Praxis'],
      elena:['Elena','Marke, Illustrationen und Inhalte'],
      vit:['Vitalij Becker','App und Technik'],
      cnt:function(n){return 'Schon <b>'+fmt(n)+'</b> '+(n===1?'Mensch atmet':'Menschen atmen')+' mit uns'},
      cnt0:'Die App ist gerade erschienen — atmen Sie als einer der Ersten mit uns'},
- uk:{team:'команда',teamH:'Хто робить Buteyko.live',teamP:'Троє людей, які створюють застосунок і відповідають за нього.',
+ uk:{auth:'Автори застосунку',team:'команда',teamH:'Хто робить Buteyko.live',teamP:'Троє людей, які створюють застосунок і відповідають за нього.',
      alik:['Алік Муллахметов','Автор і методист, практика ВЛГД понад 30 років'],
      elena:['Олена','Бренд, ілюстрації та матеріали'],
      vit:['Віталій Беккер','Застосунок і технології'],
@@ -81,6 +81,7 @@ function pl(n,f){var a=n%10,b=n%100;return (a===1&&b!==11)?f[0]:(a>=2&&a<=4&&(b<
 var me=document.currentScript,base=me&&me.src?me.src.replace(/extras\.js.*$/,''):'../';
 var css=document.createElement('style');
 css.textContent=
+'.blt-auth{margin:14px 0 0;font:500 13px/1.4 Manrope,system-ui,sans-serif;opacity:.6;color:inherit;text-align:inherit;width:100%}'+
 '.blt-team{grid-column:1/-1;width:100%;margin-top:clamp(36px,6vw,64px);color:inherit}'+
 '.blt-team .blt-eb{display:block;font:600 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-bottom:10px}'+
 '.blt-team h3{margin:0 0 6px;font:700 clamp(22px,2.6vw,32px)/1.15 Manrope,system-ui,sans-serif;color:inherit}'+
@@ -103,18 +104,11 @@ document.head.appendChild(css);
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ini(n){return n.split(' ').map(function(w){return w[0]}).join('').slice(0,2)}
 function team(){
-  var sec=document.getElementById('o-proekte');if(!sec||sec.querySelector('.blt-team'))return;
-  var host=sec.querySelector('.wrap')||sec;
-  var P=[['alik','a',TX.alik],['elena','e',TX.elena],['vitalij','v',TX.vit]];
-  var d=document.createElement('div');d.className='blt-team';d.setAttribute('data-blt','1');
-  d.innerHTML='<span class="blt-eb">'+esc(TX.team)+'</span><h3>'+esc(TX.teamH)+'</h3><p>'+esc(TX.teamP)+'</p><div class="blt-row">'+
-    P.map(function(p){return '<div class="blt-p"><span class="blt-av '+p[1]+'" data-id="'+p[0]+'">'+esc(ini(p[2][0]))+'</span><span><b>'+esc(p[2][0])+'</b><small>'+esc(p[2][1])+'</small></span></div>'}).join('')+'</div>';
+  if(document.querySelector('.blt-auth'))return;
+  var host=document.querySelector('footer')||document.getElementById('o-proekte');if(!host)return;
+  var d=document.createElement('p');d.className='blt-auth';d.setAttribute('data-blt','1');
+  d.textContent=TX.auth+': '+[TX.alik[0],TX.elena[0],TX.vit[0]].join(' · ');
   host.appendChild(d);
-  d.querySelectorAll('.blt-av').forEach(function(av){
-    var im=new Image();im.alt=av.parentNode.querySelector('b').textContent;im.decoding='async';
-    im.onload=function(){av.textContent='';av.appendChild(im)};
-    im.src=base+'img/team/'+av.getAttribute('data-id')+'.webp?v=1';
-  });
 }
 function counter(){
   var a=document.querySelector('#top .hero-low .note, #top .hero-low .small, #top .in .note, #top .hero .actions');

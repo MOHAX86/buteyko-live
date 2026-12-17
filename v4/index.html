@@ -243,7 +243,7 @@ a.card:hover,.lift:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(10
 .orbit .dot{fill:var(--sky)}
 .ocore{position:absolute;left:50%;top:50%;width:min(24%,210px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:#DDEFFA;box-shadow:0 0 0 10px rgba(11,142,210,.10),0 0 0 22px rgba(11,142,210,.05),0 24px 50px -16px rgba(10,37,64,.35)}
 .ocore img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.ocore span{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:600}
+.ocore span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(16px,2vw,22px)!important;background:#fff;color:var(--ink);border-radius:999px;padding:3px 14px;font-size:15px;font-weight:600}
 .node{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:17px;font-weight:520;white-space:nowrap;
   box-shadow:0 1px 2px rgba(10,37,64,.06),0 12px 28px -12px rgba(10,37,64,.28);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
 .node i{width:32px;height:32px;border-radius:50%;background:#E2F2FC;display:grid;place-items:center}
@@ -477,7 +477,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rot .ph.on{opacity:1}}
 </style>
-<script src="../extras.js?v=20261216e"></script>
+<script src="../extras.js?v=20261218a"></script>
 </head>
 <body>
 <a class="skip" href="#moduli">К содержанию</a>
@@ -493,7 +493,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 </header>
 <nav class="menu glass" id="menu" aria-label="Меню">
   <a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a>
-  <div class="mc"><a class="btn btn-light" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+  <div class="mc"><a class="btn btn-light" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
 </nav>
 
 <main>
@@ -513,7 +513,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
       <span class="badge glass"><span class="chip-n">Бесплатно</span>Регистрация бесплатная. Android — скоро.</span>
       <h1 aria-label="Как вы дышите — важно"><span class="ln"><span class="ln-i">Как вы <span class="rot" id="rot"><span class="ph on">дышите</span></span></span></span><span class="ln"><span class="ln-i">— важно</span></span></h1>
       <p class="lede">Buteyko.live — приложение для спокойного дыхания по методу Бутейко. И для всего, что нас окружает: еды, одежды, дома, сна.</p>
-      <div class="actions"><a class="btn btn-light" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Скачать для iPhone</a></div>
+      <div class="actions"><a class="btn btn-light" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Скачать для iPhone</a></div>
     </div>
     <span class="vsp vsp-b"></span>
     <div class="inside">
@@ -533,7 +533,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
   <div class="wrap">
     <div class="sh"><div><span class="eyebrow"><b>01</b>модули приложения</span><h2>можно <em>выбрать</em> →</h2></div></div>
     <div class="mgrid">
-      <a class="card mcard" href="https://butejko.com/?app=1"><div class="im sky" data-ic="pause"><img src="img/k3.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div></a>
+      <a class="card mcard" href="https://butejko.com/?app=1&theme=blue"><div class="im sky" data-ic="pause"><img src="img/k3.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div></a>
       <article class="card mcard lift"><div class="im sky" data-ic="food"><img src="img/k2.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div></article>
       <article class="card mcard lift"><div class="im sky" data-ic="clothes"><img src="img/k1.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div></article>
       <a class="card mcard" href="#voprosy"><div class="im"><img src="../v3/img/alik2.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>специалистов</h3><span class="chip">В планах</span><ul><li>Академия Бутейко для специалистов</li><li>Партнёрский кабинет для школ</li><li>Куратор видит результаты только с вашего согласия</li></ul></div></a>
@@ -563,7 +563,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
     <div class="sh c"><span class="eyebrow"><b>03</b>вокруг нас</span><h2>в центре — <em>вы</em></h2><p>Сон, дыхание, еда, одежда, движение. Всё это связано с тем, как вы дышите. Нажмите на точку на орбите.</p></div>
     <div class="orbit" id="orbit">
       <svg class="lines" id="olines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><ellipse class="ell" cx="500" cy="300" rx="420" ry="220"/><ellipse class="ell2" cx="500" cy="300" rx="300" ry="150"/><circle class="dot" r="4"><animateMotion dur="30s" repeatCount="indefinite" path="M920 300 A420 220 0 1 1 80 300 A420 220 0 1 1 920 300"/></circle></svg>
-      <div class="ocore" aria-hidden="true"><img src="img/face.webp" alt=""><span>вы</span></div>
+      <div class="ocore" aria-hidden="true"><span>вы</span></div>
     </div>
     <div class="card opanel" id="opanel" aria-live="polite"></div>
   </div>
@@ -666,7 +666,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
         <li class="card"><b>2</b><div><strong>Выберите модуль</strong>Начните с «Метод Бутейко» и упражнения 1А.</div></li>
         <li class="card"><b>3</b><div><strong>Занимайтесь в своём темпе</strong>Приложение напомнит и покажет динамику.</div></li>
       </ol>
-      <div class="cbtns"><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><a class="btn btn-line" href="https://butejko.com/?app=1">Начать в браузере</a></div>
+      <div class="cbtns"><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><a class="btn btn-line" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a></div>
     </div>
     <div class="card faq">
       <details open><summary>Что входит в приложение?</summary><p>Модули по методу Бутейко и смежным темам: упражнения, контрольная пауза, дневник, напоминания, а также проверки питания и одежды по фото. Набор модулей растёт, новые появляются без переустановки.</p></details>
@@ -684,7 +684,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
   <div class="fbg" aria-hidden="true"><video id="footVid" muted loop playsinline preload="none" poster="media/man.webp"><source src="media/man.mp4" type="video/mp4"></video></div>
   <div class="wrap">
     <p class="bigline" aria-label="дыши · учись · живи"><span>дыши</span> <i>·</i> <span>учись</span> <i>·</i> <span>живи</span></p>
-    <div class="cbtns"><a class="btn btn-light" href="https://butejko.com/?app=1">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+    <div class="cbtns"><a class="btn btn-light" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
     <div class="frow">
       <img src="../img/logo_oval_w.svg" alt="buteyko.live" width="173" height="34">
       <nav class="fl" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
@@ -829,12 +829,12 @@ const lab={now:'В приложении сейчас',jan:'С 15 января 20
 const dz=$('#days'),wp=$('#wpanel');
 dz.innerHTML=days.map(x=>'<button type="button" style="--c:'+x.c+'" aria-pressed="false"><b>'+x.d+'</b>'+x.n+'</button>').join('');
 const day=i=>{const x=days[i];[...dz.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-  wp.innerHTML='<h3>'+x.d+' · '+x.n+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
+  wp.innerHTML='<h3>'+x.d+' · '+x.n+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1&theme=blue" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
 dz.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day([...dz.children].indexOf(b))});day(0);
 
 // упражнения
 const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
-$('#exg').innerHTML=ex.map(e=>'<a class="card xc" href="https://butejko.com/?app=1"><div class="im"><img src="../v3/img/av_'+e[0]+'.webp" alt="Упражнение '+e[0]+': '+e[1]+'" loading="lazy"></div><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
+$('#exg').innerHTML=ex.map(e=>'<a class="card xc" href="https://butejko.com/?app=1&theme=blue"><div class="im"><img src="../v3/img/ex_'+e[0]+'.webp" alt="Упражнение '+e[0]+': '+e[1]+'" loading="lazy"></div><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
 });
 </script>
 <!-- design switcher 10.12 (один сайт — три дизайна) -->

@@ -302,7 +302,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
  .circ path,.arrow path{stroke-dashoffset:0}
 }
 </style>
-<script src="../extras.js?v=20261216e"></script>
+<script src="../extras.js?v=20261218a"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
@@ -336,7 +336,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
     <div class="who hand rv"><svg viewBox="0 0 46 52" aria-hidden="true"><path d="M40 48C30 40 14 30 10 6M10 6 4 16M10 6l9 7"/></svg><span>это Дыша.<br>она дышит носом —<br>тихо и спокойно.</span></div>
     <div class="rv">
       <p class="desc">Buteyko.live — приложение для спокойного дыхания по методу Бутейко. И для всего, что нас окружает: еды, одежды, дома, сна.</p>
-      <div class="ctas"><a class="hbtn pri" href="https://butejko.com/?app=1">начать в браузере</a><a class="hbtn" href="https://apps.apple.com/app/id6839001762">скачать для iPhone</a></div>
+      <div class="ctas"><a class="hbtn pri" href="https://butejko.com/?app=1&theme=diary">начать в браузере</a><a class="hbtn" href="https://apps.apple.com/app/id6839001762">скачать для iPhone</a></div>
       <p class="small">Регистрация бесплатная. Android — скоро.</p>
     </div>
   </div>
@@ -472,7 +472,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
         <li><b>2</b><div><strong>выберите модуль</strong>Начните с «Метод Бутейко» и упражнения 1А.</div></li>
         <li><b>3</b><div><strong>занимайтесь в своём темпе</strong>Приложение напомнит и покажет динамику.</div></li>
       </ol>
-      <div class="ctas"><a class="hbtn pri" href="https://apps.apple.com/app/id6839001762">скачать для iPhone</a><a class="hbtn" href="https://butejko.com/?app=1">начать в браузере</a></div>
+      <div class="ctas"><a class="hbtn pri" href="https://apps.apple.com/app/id6839001762">скачать для iPhone</a><a class="hbtn" href="https://butejko.com/?app=1&theme=diary">начать в браузере</a></div>
     </div>
     <div class="rv">
       <details open><summary>Что входит в приложение?</summary><p>Модули по методу Бутейко и смежным темам: упражнения, контрольная пауза, дневник, напоминания, а также проверки питания и одежды по фото. Набор модулей растёт, новые появляются без переустановки.</p></details>
@@ -596,13 +596,13 @@ const lab={now:'В приложении сейчас',jan:'С 15 января 20
 const notes=$('#notes'),wp=$('#wpanel');
 notes.innerHTML=days.map((x,i)=>'<button type="button" style="--c:'+x.c+'" aria-pressed="false"><b>'+x.d+'</b>'+x.n+'</button>').join('');
 const day=i=>{const x=days[i];[...notes.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-  wp.innerHTML='<h3>'+x.d+' · '+x.n.toLowerCase()+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
+  wp.innerHTML='<h3>'+x.d+' · '+x.n.toLowerCase()+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1&theme=diary" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
 notes.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day([...notes.children].indexOf(b))});day(0);
 
 // exercises
 const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
 const exc=['#FFC9B5','#BFE8DB','#FFE3A3'];
-$('#exg').innerHTML=ex.map((e,i)=>'<a class="exc hb rv" href="https://butejko.com/?app=1" style="--c:'+exc[Math.floor(i/3)]+'"><span class="code">'+e[0]+'</span><span><b>'+e[1]+'</b><small>с голосом · открыть</small></span></a>').join('');
+$('#exg').innerHTML=ex.map((e,i)=>'<a class="exc hb rv" href="https://butejko.com/?app=1&theme=diary" style="--c:'+exc[Math.floor(i/3)]+'"><span class="code">'+e[0]+'</span><span><b>'+e[1]+'</b><small>с голосом · открыть</small></span></a>').join('');
 document.querySelectorAll('#exg .rv').forEach(el=>io.observe(el));
 
 // page number like a notebook
