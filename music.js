@@ -28,10 +28,9 @@ var EL=[{id:'priroda-2',g:'1',n:2},{id:'priroda-3',g:'1',n:3,fav:1},
  {id:'kosmos-1',g:'3',n:1,fav:1},{id:'kosmos-2',g:'3',n:2},
  {id:'nebo-1',g:'4',n:1},{id:'nebo-2',g:'4',n:2}];
 var ITEMS=[],HEAD={};
-EL.filter(function(x){return x.g===D}).concat(EL.filter(function(x){return x.g!==D})).forEach(function(x){
+EL.filter(function(x){return x.g===D}).forEach(function(x){
  ITEMS.push({id:x.id,file:new URL('music/'+x.id+'.mp3',BASE).href,t:L.G[x.g]+' '+x.n,s:L.by,fav:x.fav})});
-HEAD[0]=L.el;HEAD[ITEMS.length]=L.syn;
-L.n.forEach(function(x,i){ITEMS.push({id:'syn-'+i,syn:i,t:x[0],s:x[1]})});
+HEAD[0]=L.el; // 18.12.2026: в каждом дизайне только его музыка
 var NT=ITEMS.length,KEY='buteyko-live-music-4-d'+D,VKEY='buteyko-live-volume',DEFID={'1':'priroda-3','2':'dnevnik-3','3':'kosmos-1','4':'nebo-1'}[D]||'priroda-3';
 function idx(id){for(var i=0;i<NT;i++)if(ITEMS[i].id===id)return i;return -1}
 var cur=idx(DEFID);try{var sv=idx(localStorage.getItem(KEY));if(sv>=0)cur=sv}catch(e){}
