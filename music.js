@@ -13,13 +13,13 @@
 var D=document.currentScript.dataset.design||'1';
 var lang=(document.documentElement.lang||'ru').slice(0,2);
 var T={
- ru:{on:'Включить музыку',off:'Выключить музыку',pick:'Выбрать музыку',title:'Музыка',hint:'Тихая музыка для спокойного дыхания',vol:'Громкость',el:'Музыка Елены',syn:'Ещё: сгенерировано в браузере',fav:'выбор Алика',by:'Елена',G:{'1':'Природа','2':'Дневник','3':'Космос','4':'Небо'},
+ ru:{on:'Включить музыку',off:'Выключить музыку',pick:'Выбрать музыку',title:'Музыка',hint:'Тихая музыка для спокойного дыхания',vol:'Громкость',el:'Мелодии',syn:'Ещё: сгенерировано в браузере',fav:'выбор Алика',by:'',G:{'1':'Природа','2':'Дневник','3':'Космос','4':'Небо'},
      n:[['Утро','светлый эмбиент'],['Орбита','космический эмбиент'],['Ночь','тёмный эмбиент'],['Сказка','тихая мелодия'],['Полёт','ритм, мягкий бит']]},
- en:{on:'Play music',off:'Stop music',pick:'Choose music',title:'Music',hint:'Quiet music for calm breathing',vol:'Volume',el:'Music by Elena',syn:'More: generated in the browser',fav:'Alik’s pick',by:'Elena',G:{'1':'Nature','2':'Diary','3':'Cosmos','4':'Sky'},
+ en:{on:'Play music',off:'Stop music',pick:'Choose music',title:'Music',hint:'Quiet music for calm breathing',vol:'Volume',el:'Melodies',syn:'More: generated in the browser',fav:'Alik’s pick',by:'',G:{'1':'Nature','2':'Diary','3':'Cosmos','4':'Sky'},
      n:[['Morning','bright ambient'],['Orbit','space ambient'],['Night','dark ambient'],['Tale','gentle melody'],['Flight','rhythm, soft beat']]},
- de:{on:'Musik an',off:'Musik aus',pick:'Musik wählen',title:'Musik',hint:'Leise Musik für ruhiges Atmen',vol:'Lautstärke',el:'Musik von Elena',syn:'Mehr: im Browser erzeugt',fav:'Aliks Wahl',by:'Elena',G:{'1':'Natur','2':'Tagebuch','3':'Kosmos','4':'Himmel'},
+ de:{on:'Musik an',off:'Musik aus',pick:'Musik wählen',title:'Musik',hint:'Leise Musik für ruhiges Atmen',vol:'Lautstärke',el:'Melodien',syn:'Mehr: im Browser erzeugt',fav:'Aliks Wahl',by:'',G:{'1':'Natur','2':'Tagebuch','3':'Kosmos','4':'Himmel'},
      n:[['Morgen','helles Ambient'],['Orbit','Weltraum-Ambient'],['Nacht','dunkles Ambient'],['Märchen','leise Melodie'],['Flug','Rhythmus, weicher Beat']]},
- uk:{on:'Увімкнути музику',off:'Вимкнути музику',pick:'Обрати музику',title:'Музика',hint:'Тиха музика для спокійного дихання',vol:'Гучність',el:'Музика Олени',syn:'Ще: згенеровано в браузері',fav:'вибір Аліка',by:'Олена',G:{'1':'Природа','2':'Щоденник','3':'Космос','4':'Небо'},
+ uk:{on:'Увімкнути музику',off:'Вимкнути музику',pick:'Обрати музику',title:'Музика',hint:'Тиха музика для спокійного дихання',vol:'Гучність',el:'Мелодії',syn:'Ще: згенеровано в браузері',fav:'вибір Аліка',by:'',G:{'1':'Природа','2':'Щоденник','3':'Космос','4':'Небо'},
      n:[['Ранок','світлий ембієнт'],['Орбіта','космічний ембієнт'],['Ніч','темний ембієнт'],['Казка','тиха мелодія'],['Політ','ритм, м’який біт']]}};
 var L=T[lang]||T.ru;
 var BASE=document.currentScript.src;
