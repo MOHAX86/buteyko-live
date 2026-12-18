@@ -45,8 +45,9 @@ body.leaving{opacity:0}
 #mus svg{width:18px;height:18px}
 #mus.ring{animation:ring 1.1s ease-out 2}@keyframes ring{0%{box-shadow:0 0 0 0 rgba(127,209,185,.75)}100%{box-shadow:0 0 0 14px rgba(127,209,185,0)}}@media(prefers-reduced-motion:reduce){#mus.ring{animation:none;border-color:var(--mint)}}
 .intro{text-align:center;padding:clamp(14px,2.4vh,28px) 16px 0}
-.tag b{display:block;font-weight:700;font-size:clamp(15px,1.5vw,18px);color:#fff}
-.tag span{display:block;font-weight:300;font-size:clamp(12px,1.1vw,14px);letter-spacing:.14em;color:rgba(234,244,244,.78);margin-top:3px}
+.tag{margin-bottom:clamp(14px,2.4vw,30px)}
+.tag b{display:block;font-weight:800;font-size:clamp(26px,3.6vw,46px);line-height:1.12;letter-spacing:-.01em;color:#fff}
+.tag span{display:block;font-weight:600;font-size:clamp(15px,1.9vw,23px);letter-spacing:.06em;color:rgba(234,244,244,.92);margin-top:10px}
 h1{margin:clamp(14px,2.6vh,30px) auto 6px;font-weight:800;font-size:clamp(38px,5.6vw,72px);line-height:1.03;letter-spacing:-.035em;color:#fff;text-wrap:balance;max-width:1000px}
 .sub{margin:0;font-weight:600;font-size:clamp(18px,1.9vw,24px);color:var(--mint)}
 .lead{margin:6px auto 0;max-width:620px;color:rgba(234,244,244,.76);font-size:clamp(15px,1.2vw,17px)}
@@ -141,7 +142,6 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
     <div class="r">
       <div class="soc">
         <a href="https://t.me/buteyko_live" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 2.7 11.7c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.8.9.5 0 .8-.2 1.1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.6-1.4zM8.5 13.9l9.9-6.2c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4z"/></svg></a>
-        <a href="https://www.youtube.com/@buteykolive" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2c-.3-1-1-1.7-2-2C19.3 4.7 12 4.7 12 4.7s-7.300 0-9 .5c-1 .3-1.700 1-2 2C.5 8.900.5 12 .5 12s0 3.100.5 4.800c.3 1 1 1.700 2 2 1.700.5 9 .5 9 .5s7.300 0 9-.5c1-.3 1.700-1 2-2 .5-1.700.5-4.800.5-4.800s0-3.100-.5-4.800zM9.700 15.200V8.800l5.800 3.200z"/></svg></a>
       </div>
       <a class="mail" href="mailto:noastma@gmail.com">noastma@gmail.com</a>
     </div>
@@ -153,46 +153,46 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
 <script>
 const T={
 ru:{nav_about:'О проекте',nav_method:'О методе Бутейко',music:'Спокойная музыка',tag1:'Новая экосистема качества жизни',tag2:'Метод Бутейко · Искусственный интеллект · Человек',
-h1:'Выберите свой дизайн',sub:'Одно приложение. Четыре разных мира.',lead:'Возможности и содержание одинаковы. Выберите оформление, которое вам ближе.',
+h1:'Выберите свой дизайн',sub:'Одно приложение Бутейко. Четыре разных мира.',lead:'Возможности и содержание одинаковы. Выберите оформление, которое вам ближе.',
 open:'Открыть',mine:'Ваш выбор',after:'Ваш выбор сохранится автоматически. Изменить оформление можно в любой момент с помощью кнопки <b>«Дизайн»</b>.',
 motto:'У каждого свой мир. У каждого свой ритм. У каждого своё дыхание.',slogan:'Дыши. Учись. Живи.',f_priv:'Политика конфиденциальности',f_terms:'Пользовательское соглашение',close:'Закрыть',
 d1:['Природа','Гармония и спокойствие','Живые пейзажи, естественные краски и плавное движение'],
 d2:['Дневник','Тепло и уют','Мир добрых иллюстраций, живых историй и маленьких открытий'],
 d3:['Космос','Глубина и бесконечность','Звёздное пространство, свет и технологии будущего'],
-d4:['Небо','Лёгкость и простор','Живое видео: полёт сквозь облака к солнцу, всё лёгкое и светлое'],about_t:'О проекте',about:['Buteyko Live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни.','Методическая основа — Алик Муллахметов, методист-ревизор ВЛГД с практикой более 30 лет.','Модули вы выбираете сами, без одного большого курса. Новые появляются в приложении без переустановки.'],
+d4:['Небо','Лёгкость и простор','Живое видео: полёт сквозь облака к солнцу, всё лёгкое и светлое'],about_t:'О проекте',about:['Buteyko Live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни.','Методическая основа: приложение создано группой дипломированных методистов ВЛГД (К. П. Бутейко).','Модули вы выбираете сами, без одного большого курса. Новые появляются в приложении без переустановки.'],
 method_t:'О методе Бутейко',method:['Метод Бутейко учит дышать спокойно и легко, носом. Начать можно с замера контрольной паузы и упражнения 1А.','Приложение не ставит диагнозов и не назначает лечение. Материалы приложения не заменяют консультацию врача.'],
 priv_t:'Политика конфиденциальности',priv:['Эта стартовая страница не собирает персональные данные. Посещения считаются обезличенно через Cloudflare Web Analytics, без cookie. Выбранные язык и дизайн хранятся только в вашем браузере.','Политика самого приложения: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
 terms_t:'Пользовательское соглашение',terms:['Документ готовится. По вопросам пишите на noastma@gmail.com.']},
 en:{nav_about:'About',nav_method:'The Buteyko method',music:'Calm music',tag1:'A new ecosystem for quality of life',tag2:'Buteyko Method · Artificial Intelligence · People',
-h1:'Choose your design',sub:'One app. Four different worlds.',lead:'Features and content are the same. Pick the look you like best.',
+h1:'Choose your design',sub:'One Buteyko app. Four different worlds.',lead:'Features and content are the same. Pick the look you like best.',
 open:'Open',mine:'Your choice',after:'Your choice is saved automatically. You can change the design at any time with the <b>“Design”</b> button.',
 motto:'Everyone has their own world. Their own rhythm. Their own breath.',slogan:'Breathe. Learn. Live.',f_priv:'Privacy policy',f_terms:'Terms of use',close:'Close',
 d1:['Nature','Harmony and calm','Living landscapes, natural colours and gentle motion'],
 d2:['Diary','Warmth and comfort','A world of kind illustrations, living stories and small discoveries'],
 d3:['Cosmos','Depth and infinity','Starry space, light and the technology of the future'],
-d4:['Sky','Lightness and space','Live video: a flight through clouds towards the sun, everything light and bright'],about_t:'About the project',about:['Buteyko Live brings the Buteyko method and everything that affects breathing into one app: nutrition, clothing, home, sleep and lifestyle.','The methodological basis is Alik Mullakhmetov, a VLGD methodist-auditor with more than 30 years of practice.','You choose the modules yourself, without one big course. New ones appear in the app without reinstalling.'],
+d4:['Sky','Lightness and space','Live video: a flight through clouds towards the sun, everything light and bright'],about_t:'About the project',about:['Buteyko Live brings the Buteyko method and everything that affects breathing into one app: nutrition, clothing, home, sleep and lifestyle.','Methodological basis: the app was created by a group of certified VLGD methodists (K. P. Buteyko).','You choose the modules yourself, without one big course. New ones appear in the app without reinstalling.'],
 method_t:'The Buteyko method',method:['The Buteyko method teaches calm, easy breathing through the nose. You can start with a control pause measurement and exercise 1A.','The app does not diagnose or prescribe treatment. Its materials do not replace a doctor’s advice.'],
 priv_t:'Privacy policy',priv:['This start page collects no personal data. Visits are counted anonymously with Cloudflare Web Analytics, without cookies. Your chosen language and design are stored only in your browser.','The app’s own policy: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
 terms_t:'Terms of use',terms:['This document is being prepared. Questions: noastma@gmail.com.']},
 de:{nav_about:'Über das Projekt',nav_method:'Die Buteyko-Methode',music:'Ruhige Musik',tag1:'Das neue Ökosystem für Lebensqualität',tag2:'Buteyko-Methode · Künstliche Intelligenz · Mensch',
-h1:'Wählen Sie Ihr Design',sub:'Eine App. Vier verschiedene Welten.',lead:'Funktionen und Inhalte sind gleich. Wählen Sie die Gestaltung, die Ihnen besser gefällt.',
+h1:'Wählen Sie Ihr Design',sub:'Eine Buteyko-App. Vier verschiedene Welten.',lead:'Funktionen und Inhalte sind gleich. Wählen Sie die Gestaltung, die Ihnen besser gefällt.',
 open:'Öffnen',mine:'Ihre Wahl',after:'Ihre Wahl wird automatisch gespeichert. Das Design können Sie jederzeit mit der Schaltfläche <b>„Design“</b> ändern.',
 motto:'Jeder hat seine eigene Welt. Seinen eigenen Rhythmus. Seinen eigenen Atem.',slogan:'Atme. Lerne. Lebe.',f_priv:'Datenschutzerklärung',f_terms:'Nutzungsbedingungen',close:'Schließen',
 d1:['Natur','Harmonie und Ruhe','Lebendige Landschaften, natürliche Farben und sanfte Bewegung'],
 d2:['Tagebuch','Wärme und Geborgenheit','Eine Welt aus freundlichen Illustrationen, lebendigen Geschichten und kleinen Entdeckungen'],
 d3:['Kosmos','Tiefe und Unendlichkeit','Sternenraum, Licht und Technologie der Zukunft'],
-d4:['Himmel','Leichtigkeit und Weite','Lebendiges Video: ein Flug durch die Wolken zur Sonne, alles leicht und hell'],about_t:'Über das Projekt',about:['Buteyko Live vereint in einer App die Buteyko-Methode und alles, was die Atmung beeinflusst: Ernährung, Kleidung, Wohnen, Schlaf und Lebensstil.','Die methodische Grundlage ist Alik Mullachmetow, VLGD-Methodiker-Revisor mit mehr als 30 Jahren Praxis.','Die Module wählen Sie selbst, ohne einen großen Kurs. Neue erscheinen in der App ohne Neuinstallation.'],
+d4:['Himmel','Leichtigkeit und Weite','Lebendiges Video: ein Flug durch die Wolken zur Sonne, alles leicht und hell'],about_t:'Über das Projekt',about:['Buteyko Live vereint in einer App die Buteyko-Methode und alles, was die Atmung beeinflusst: Ernährung, Kleidung, Wohnen, Schlaf und Lebensstil.','Methodische Grundlage: Die App wurde von einer Gruppe diplomierter VLGD-Methodiker (K. P. Buteyko) entwickelt.','Die Module wählen Sie selbst, ohne einen großen Kurs. Neue erscheinen in der App ohne Neuinstallation.'],
 method_t:'Die Buteyko-Methode',method:['Die Buteyko-Methode lehrt ruhiges, leichtes Atmen durch die Nase. Beginnen können Sie mit der Messung der Kontrollpause und der Übung 1A.','Die App stellt keine Diagnosen und verordnet keine Behandlung. Ihre Inhalte ersetzen keinen ärztlichen Rat.'],
 priv_t:'Datenschutzerklärung',priv:['Diese Startseite erhebt keine personenbezogenen Daten. Besuche werden anonym mit Cloudflare Web Analytics gezählt, ohne Cookies. Gewählte Sprache und gewähltes Design werden nur in Ihrem Browser gespeichert.','Die Datenschutzerklärung der App: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
 terms_t:'Nutzungsbedingungen',terms:['Dieses Dokument wird vorbereitet. Fragen: noastma@gmail.com.']},
 uk:{nav_about:'Про проєкт',nav_method:'Про метод Бутейка',music:'Спокійна музика',tag1:'Нова екосистема якості життя',tag2:'Метод Бутейка · Штучний інтелект · Людина',
-h1:'Оберіть свій дизайн',sub:'Один застосунок. Чотири різні світи.',lead:'Можливості та зміст однакові. Оберіть оформлення, яке вам ближче.',
+h1:'Оберіть свій дизайн',sub:'Один застосунок Бутейка. Чотири різні світи.',lead:'Можливості та зміст однакові. Оберіть оформлення, яке вам ближче.',
 open:'Відкрити',mine:'Ваш вибір',after:'Ваш вибір збережеться автоматично. Змінити оформлення можна будь-коли кнопкою <b>«Дизайн»</b>.',
 motto:'У кожного свій світ. У кожного свій ритм. У кожного своє дихання.',slogan:'Дихай. Навчайся. Живи.',f_priv:'Політика конфіденційності',f_terms:'Угода користувача',close:'Закрити',
 d1:['Природа','Гармонія і спокій','Живі краєвиди, природні барви та плавний рух'],
 d2:['Щоденник','Тепло й затишок','Світ добрих ілюстрацій, живих історій і маленьких відкриттів'],
 d3:['Космос','Глибина і нескінченність','Зоряний простір, світло й технології майбутнього'],
-d4:['Небо','Легкість і простір','Живе відео: політ крізь хмари до сонця, усе легке й світле'],about_t:'Про проєкт',about:['Buteyko Live збирає в одному застосунку метод Бутейка та все, що впливає на дихання: харчування, одяг, житло, сон і спосіб життя.','Методична основа — Алік Муллахметов, методист-ревізор ВЛГД з практикою понад 30 років.','Модулі ви обираєте самі, без одного великого курсу. Нові з’являються в застосунку без перевстановлення.'],
+d4:['Небо','Легкість і простір','Живе відео: політ крізь хмари до сонця, усе легке й світле'],about_t:'Про проєкт',about:['Buteyko Live збирає в одному застосунку метод Бутейка та все, що впливає на дихання: харчування, одяг, житло, сон і спосіб життя.','Методична основа: застосунок створила група дипломованих методистів ВЛГД (К. П. Бутейко).','Модулі ви обираєте самі, без одного великого курсу. Нові з’являються в застосунку без перевстановлення.'],
 method_t:'Про метод Бутейка',method:['Метод Бутейка вчить дихати спокійно й легко, носом. Почати можна з виміру контрольної паузи та вправи 1А.','Застосунок не ставить діагнозів і не призначає лікування. Його матеріали не замінюють консультацію лікаря.'],
 priv_t:'Політика конфіденційності',priv:['Ця стартова сторінка не збирає персональних даних. Відвідування рахуються знеособлено через Cloudflare Web Analytics, без cookie. Обрані мова й дизайн зберігаються лише у вашому браузері.','Політика самого застосунку: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
 terms_t:'Угода користувача',terms:['Документ готується. Питання: noastma@gmail.com.']}};

@@ -47,6 +47,13 @@ p{margin:0}
 .btn-dark{background:#000;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.16)}
 .btn-dark:hover{box-shadow:0 6px 18px rgba(0,0,0,.26)}
 .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(10,37,64,.18)}
+.btn-glass{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.soon{cursor:default;opacity:.72}
+.sh .sub2{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.2;color:inherit;margin-bottom:6px}
+.blue .sh .sub2,.deep .sh .sub2{color:#fff}
+.exnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:26px;padding:22px 26px}
+.exnote p{margin:0;max-width:620px}
+.hint2 a{color:inherit;font-weight:700}
 .btn-line:hover{box-shadow:inset 0 0 0 1.5px rgba(10,37,64,.4)}
 .btn svg{width:18px;height:18px;flex:none}
 
@@ -486,16 +493,15 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 
 <header class="head" id="head">
   <a class="logo" href="#top" aria-label="Buteyko.live, наверх"><img src="../img/logo_oval_w.svg" alt="buteyko.live" width="153" height="30"></a>
-  <nav class="nav" aria-label="Разделы"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a></nav>
+  <nav class="nav" aria-label="Разделы"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#dyshim">Контрольная пауза</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">С чего начать</a></nav>
   <div class="hr">
-    <button class="ib" id="soundBtn" type="button" aria-pressed="false" aria-label="Звук дыхания"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9c1.5 1.5 1.5 4.5 0 6M20 6c3 3 3 9 0 12"/></svg></button>
     <a class="btn btn-light cta" href="https://apps.apple.com/app/id6839001762">Скачать</a>
     <button class="ib burger" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M0 0h17v1.9H0z"/><path d="M0 5.05h17v1.9H0z"/><path d="M0 10.1h17V12H0z"/></svg></button>
   </div>
 </header>
 <nav class="menu glass" id="menu" aria-label="Меню">
-  <a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a>
-  <div class="mc"><a class="btn btn-light" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+  <a href="#moduli">Модули</a><a href="#den">День</a><a href="#dyshim">Контрольная пауза</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">С чего начать</a>
+  <div class="mc"><a class="btn btn-glass" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><span class="btn btn-glass soon" aria-disabled="true">Google Play · скоро</span><a class="btn btn-glass" href="https://butejko.com/?app=1&theme=blue">На компьютере</a></div>
 </nav>
 
 <main>
@@ -512,10 +518,10 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
     <div class="hs-head" aria-hidden="true"></div>
     <span class="vsp vsp-a"></span>
     <div class="hero">
-      <span class="badge glass"><span class="chip-n">Бесплатно</span>Регистрация бесплатная. Android — скоро.</span>
+      <span class="badge glass"><span class="chip-n">Бесплатно</span>Регистрация бесплатная.</span>
       <h1 aria-label="Как вы дышите — важно"><span class="ln"><span class="ln-i">Как вы <span class="rot" id="rot"><span class="ph on">дышите</span></span></span></span><span class="ln"><span class="ln-i">— важно</span></span></h1>
       <p class="lede">Buteyko.live — приложение для спокойного дыхания по методу Бутейко. И для всего, что нас окружает: еды, одежды, дома, сна.</p>
-      <div class="actions"><a class="btn btn-light" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-1-2.4-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Скачать для iPhone</a></div>
+      <div class="actions"><a class="btn btn-glass" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><span class="btn btn-glass soon" aria-disabled="true">Google Play · скоро</span><a class="btn btn-glass" href="https://butejko.com/?app=1&theme=blue">На компьютере</a></div>
     </div>
     <span class="vsp vsp-b"></span>
     <div class="inside">
@@ -538,44 +544,32 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
       <a class="card mcard" href="https://butejko.com/?app=1&theme=blue"><div class="im sky" data-ic="pause"><img src="img/k3.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div></a>
       <article class="card mcard lift"><div class="im sky" data-ic="food"><img src="img/k2.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div></article>
       <article class="card mcard lift"><div class="im sky" data-ic="clothes"><img src="img/k1.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div></article>
-      <a class="card mcard" href="#voprosy"><div class="im"><img src="../v3/img/alik2.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>специалистов</h3><span class="chip">В планах</span><ul><li>Академия Бутейко для специалистов</li><li>Партнёрский кабинет для школ</li><li>Куратор видит результаты только с вашего согласия</li></ul></div></a>
+      <a class="card mcard" href="#voprosy"><div class="im sky"><img src="media/rays.webp" alt="" loading="lazy"></div><div class="bd"><small>ПОМОЩЬ ДЛЯ</small><h3>методистов ВЛГД</h3><span class="chip">Для дипломированных методистов</span><ul><li>Внесите себя в реестр методистов приложения</li><li>Клиенты находят вас в разделе «Найти своего методиста»</li><li>Участие в реестре — 3 € в месяц</li></ul></div></a>
     </div>
   </div>
 </section>
 
 <!-- ДЕНЬ -->
-<section class="sec blue" id="den" aria-label="Один день с приложением">
+<section class="sec blue" id="den" aria-label="С утра до ночи по методу Бутейко">
   <div class="wrap">
-    <div class="sh"><div><span class="eyebrow"><b>02</b>один день</span><h2>от утра<br>до <em>ночи</em></h2></div><p>Пять кадров одного дня с приложением. Выберите кадр — картинка сменится.</p></div>
+    <div class="sh"><div><span class="eyebrow"><b>02</b>день</span><h2>С утра до ночи<br><em>по методу Бутейко</em></h2></div><p><b class="sub2">5 приложений на каждый день</b>Выберите картинку.</p></div>
     <div class="day">
-      <div class="tabs" role="tablist" aria-label="Кадры дня" id="tabs"></div>
+      <div class="tabs" role="tablist" aria-label="Картинки дня" id="tabs"></div>
       <div>
         <div class="dstage" id="stage" role="img" aria-label=""></div>
         <div class="glass dcap"><div><h3 id="htitle"></h3><p id="htext"></p></div><span class="chip" id="hchip"></span></div>
-        <div class="dnext"><button class="btn btn-light" id="hnext" type="button">Следующий кадр →</button></div>
+        <div class="dnext"><button class="btn btn-light" id="hnext" type="button">Следующая картинка →</button></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ВОКРУГ НАС -->
-<section class="sec blue skyb" id="vokrug" aria-label="Всё, что вокруг нас">
-  <div class="sbg" aria-hidden="true"><video id="vokVid" muted loop playsinline preload="none" poster="media/rays.webp"><source src="media/rays.mp4" type="video/mp4"></video></div>
-  <div class="wrap">
-    <div class="sh c"><span class="eyebrow"><b>03</b>вокруг нас</span><h2>в центре — <em>вы</em></h2><p>Сон, дыхание, еда, одежда, движение. Всё это связано с тем, как вы дышите. Нажмите на точку на орбите.</p></div>
-    <div class="orbit" id="orbit">
-      <svg class="lines" id="olines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><ellipse class="ell" cx="500" cy="300" rx="420" ry="220"/><ellipse class="ell2" cx="500" cy="300" rx="300" ry="150"/><circle class="dot" r="4"><animateMotion dur="30s" repeatCount="indefinite" path="M920 300 A420 220 0 1 1 80 300 A420 220 0 1 1 920 300"/></circle></svg>
-      <div class="ocore" aria-hidden="true"><span>вы</span></div>
-    </div>
-    <div class="card opanel" id="opanel" aria-live="polite"></div>
-  </div>
-</section>
 
 <!-- ПОДЫШИТЕ -->
-<section class="sec deep skyb" id="dyshim" aria-label="Подышите сейчас">
+<section class="sec deep skyb" id="dyshim" aria-label="Контрольная пауза">
   <div class="sbg" aria-hidden="true"><video id="dysVid" muted loop playsinline preload="none" poster="media/earth.webp"><source src="media/earth.mp4" type="video/mp4"></video></div>
   <div class="wrap">
-    <div class="sh"><div><span class="eyebrow"><b>04</b>попробуйте</span><h2>дышите спокойно<br><em>и легко</em></h2></div><p>Метод Бутейко учит дышать спокойно и легко, носом. Подышите вместе с кругом, а потом измерьте свою контрольную паузу.</p></div>
+    <div class="sh"><div><span class="eyebrow"><b>03</b>прямо здесь</span><h2>Измерьте контрольную паузу <em>по Бутейко (КП)</em></h2></div><p><b class="sub2">Узнайте уровень вашего здоровья</b></p></div>
     <div class="bgrid">
       <div class="lens" aria-hidden="true">
         <span class="ring r2"></span><span class="ring"></span>
@@ -588,33 +582,26 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
         <h3>Контрольная пауза</h3>
         <p>Сядьте ровно, расслабьтесь. Спокойно выдохните, нажмите «Старт» и не дышите. При первом желании вдохнуть нажмите «Стоп».</p>
         <div class="tring"><svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="94" fill="none" stroke="#E2F2FC" stroke-width="8"/><circle id="arc" cx="105" cy="105" r="94" fill="none" stroke="url(#tg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6"/><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#0b8ed2"/><stop offset="1" stop-color="#FF6A3D"/></linearGradient></defs></svg><div class="num"><div><span id="sec" aria-live="polite">0</span><small>секунд</small></div></div></div>
-        <p class="hint2" id="hint">В приложении результат попадёт в дневник.</p>
+        <p class="hint2" id="hint">Результат покажем сразу. В приложении он попадёт в дневник.</p>
         <button class="btn btn-light" id="go" type="button">Старт</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- НЕДЕЛЯ -->
-<section class="sec" id="nedelya" aria-label="Семь тем недели">
-  <div class="wrap">
-    <div class="sh"><div><span class="eyebrow"><b>05</b>неделя</span><h2>семь тем<br><em>1000 направлений</em></h2></div><p>У каждого дня своя тема. Нажмите на день — откроются его модули и их статус.</p></div>
-    <div class="days" id="days"></div>
-    <div class="card wpanel" id="wpanel" aria-live="polite"></div>
-  </div>
-</section>
 
 <!-- УПРАЖНЕНИЯ -->
 <section class="sec white" id="uprazhneniya" aria-label="Упражнения">
   <div class="wrap">
-    <div class="sh"><div><span class="eyebrow"><b>06</b>уже в приложении</span><h2>девять упражнений<br><em>с голосом</em></h2></div><p>Голос ведёт по шагам, приложение считает время и записывает результат.</p></div>
+    <div class="sh"><div><span class="eyebrow"><b>04</b>метод Бутейко</span><h2>как это<br><em>работает</em></h2></div><p>Измерили паузу — хотите её увеличить? Вот упражнения метода. Голос ведёт по шагам, приложение считает время и записывает результат.</p></div>
     <div class="exg" id="exg"></div>
     <div class="feats">
       <div><h3>Дневник</h3><p>Ход контрольной паузы и выгрузка в PDF.</p></div>
       <div><h3>Напоминания</h3><p>В то время, которое выберете вы сами.</p></div>
-      <div><h3>Куратор</h3><p>По желанию. Результаты передаются только с вашего согласия.</p></div>
+      <div><h3>Методист</h3><p>По желанию. Результаты передаются только с вашего согласия.</p></div>
       <div><h3>Четыре языка</h3><p>Русский, украинский, немецкий и английский.</p></div>
     </div>
+    <div class="card exnote"><p><b>Упражнения даны для ознакомления.</b> Чтобы подобрать их эффективно и безопасно, обязательно посоветуйтесь с методистом.</p><a class="btn btn-dark" href="https://butejko.com/coaches?theme=blue">Найти своего методиста</a></div>
   </div>
 </section>
 
@@ -623,7 +610,7 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
   <div class="wrap pgrid">
     <div class="phones"><div class="phone ph1"><img src="../v3/img/app_ru_02.webp" alt="Экран приложения Buteyko.live" loading="lazy"></div><div class="phone ph2"><img src="../v3/img/app_ru_04.webp" alt="Экран упражнения в приложении" loading="lazy"></div></div>
     <div>
-      <div class="sh" style="grid-template-columns:1fr"><div><span class="eyebrow"><b>07</b>приложение</span><h2>всё в одном<br><em>телефоне</em></h2></div></div>
+      <div class="sh" style="grid-template-columns:1fr"><div><span class="eyebrow"><b>05</b>приложение</span><h2>пошаговая программа<br><em>в телефоне</em></h2></div></div>
       <div class="steps4">
         <article class="glass"><span class="n">01</span><span class="chip now">сейчас</span><h3>Утро: контрольная пауза</h3><p>Спокойный выдох, «Старт» — и стоп при первом желании вдохнуть. Результат сразу в дневнике.</p></article>
         <article class="glass"><span class="n">02</span><span class="chip jan">с 15 января 2027</span><h3>День: фото еды</h3><p>Состав, порция, калории и БЖУ по фото. Пауза до еды и через 15 минут после.</p></article>
@@ -639,19 +626,19 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
   <div class="wrap">
     <figure class="card znak">
       <div class="mk"><img src="../img/logo_oval.svg" alt="Знак buteyko.live «Овальная галактика»"></div>
-      <div><span class="eyebrow"><b>08</b>наш знак</span><blockquote>«Звезда в центре галактики — человек, его жизнь и здоровье.»</blockquote><figcaption>Знак Buteyko.live «Овальная галактика»</figcaption></div>
+      <div><span class="eyebrow"><b>06</b>наш знак</span><blockquote>«Звезда в центре галактики — человек, его жизнь и здоровье.»</blockquote><figcaption>Знак Buteyko.live «Овальная галактика»</figcaption></div>
     </figure>
   </div>
 </section>
 <section class="sec" id="o-proekte" aria-label="О проекте" style="padding-top:0">
   <div class="wrap">
     <div class="card about">
-      <div class="pic"><img src="../v3/img/alik2.webp" alt="Алик Муллахметов" loading="lazy"><span>Алик Муллахметов</span></div>
+      <div class="pic"><img src="media/earth.webp" alt="" loading="lazy"><span>методисты ВЛГД</span></div>
       <div>
-        <span class="eyebrow"><b>09</b>о проекте</span>
-        <h2>метод с опытом<br><em>30 лет</em></h2>
+        <span class="eyebrow"><b>07</b>о проекте</span>
+        <h2>создано<br><em>методистами ВЛГД</em></h2>
         <p>Buteyko.live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни.</p>
-        <p>Методическая основа — Алик Муллахметов, методист-ревизор ВЛГД с практикой более 30 лет.</p>
+        <p>Методическая основа: приложение создано группой дипломированных методистов ВЛГД (К. П. Бутейко).</p>
         <p>Модули выбираете вы сами, без одного большого курса. Новые появляются в приложении без переустановки.</p>
       </div>
     </div>
@@ -662,21 +649,23 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 <section class="sec white" id="voprosy" aria-label="Как начать и вопросы">
   <div class="wrap fgrid">
     <div>
-      <div class="sh" style="grid-template-columns:1fr;margin-bottom:28px"><div><span class="eyebrow"><b>10</b>начнём</span><h2>три шага</h2></div></div>
+      <div class="sh" style="grid-template-columns:1fr;margin-bottom:28px"><div><span class="eyebrow"><b>08</b>3 шага</span><h2>С чего начать?</h2></div></div>
       <ol class="steps">
-        <li class="card"><b>1</b><div><strong>Скачайте приложение</strong>App Store сейчас, Google Play скоро. Или откройте в браузере.</div></li>
-        <li class="card"><b>2</b><div><strong>Выберите модуль</strong>Начните с «Метод Бутейко» и упражнения 1А.</div></li>
-        <li class="card"><b>3</b><div><strong>Занимайтесь в своём темпе</strong>Приложение напомнит и покажет динамику.</div></li>
+        <li class="card"><b>1</b><div><strong>Скачайте приложение</strong>App Store сейчас, Google Play скоро. Или откройте на компьютере.</div></li>
+        <li class="card"><b>2</b><div><strong>Измерьте контрольную паузу</strong>И познакомьтесь с упражнениями модуля «Метод Бутейко».</div></li>
+        <li class="card"><b>3</b><div><strong>Найдите своего методиста</strong>Он подберёт упражнения именно для вас.</div></li>
       </ol>
-      <div class="cbtns"><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><a class="btn btn-line" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a></div>
+      <div class="cbtns"><a class="btn btn-line" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><span class="btn btn-line soon" aria-disabled="true">Google Play · скоро</span><a class="btn btn-line" href="https://butejko.com/?app=1&theme=blue">На компьютере</a></div>
     </div>
     <div class="card faq">
       <details open><summary>Что входит в приложение?</summary><p>Модули по методу Бутейко и смежным темам: упражнения, контрольная пауза, дневник, напоминания, а также проверки питания и одежды по фото. Набор модулей растёт, новые появляются без переустановки.</p></details>
-      <details><summary>На каких устройствах работает?</summary><p>iPhone: приложение уже в App Store. Версия для Android проходит проверку Google Play и скоро появится. В браузере работает на компьютере и телефоне.</p></details>
+      <details><summary>На каких устройствах работает?</summary><p>iPhone: приложение уже в App Store. Версия для Android проходит проверку Google Play и скоро появится. На компьютере работает в браузере, без установки.</p></details>
       <details><summary>Можно выбрать только интересные модули?</summary><p>Да. Приложение не навязывает один большой курс: вы собираете набор под свои задачи.</p></details>
-      <details><summary>Подойдёт ли новичкам?</summary><p>Да. Начните с модуля «Метод Бутейко» и упражнения 1А: приложение подскажет следующий шаг и напомнит о занятии.</p></details>
+      <details><summary>Подойдёт ли новичкам?</summary><p>Да. Измерьте контрольную паузу и познакомьтесь с упражнениями. Подобрать упражнения под вас поможет методист.</p></details>
       <details><summary>Это заменяет врача?</summary><p>Нет. Приложение не ставит диагнозов и не назначает лечение. Оценки по фото ориентировочные, ИИ может ошибаться. При вопросах о здоровье обращайтесь к врачу.</p></details>
-      <details><summary>Сколько это стоит?</summary><p>Регистрация бесплатная. Состав и условия доступа уточняются по мере разработки — мы сообщим об этом в приложении и на сайте.</p></details>
+      <details><summary>Сколько это стоит?</summary><p>Сейчас приложение бесплатное. Позже отдельные модули будут стоить несколько евро в App Store или Google Play. Консультации методиста оплачиваются отдельно, по договорённости с ним.</p></details>
+      <details><summary>Кто сделал приложение?</summary><p>Группа дипломированных методистов ВЛГД (К. П. Бутейко).</p></details>
+      <details><summary>Нашли ошибку?</summary><p>Многие приложения сделаны с помощью искусственного интеллекта, поэтому возможны ошибки. Напишите нам: <a href="mailto:noastma@gmail.com?subject=buteyko.live">написать в поддержку</a>.</p></details>
     </div>
   </div>
 </section>
@@ -686,12 +675,12 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
   <div class="fbg" aria-hidden="true"><video id="footVid" muted loop playsinline preload="none" poster="media/man.webp"><source src="media/man.mp4" type="video/mp4"></video></div>
   <div class="wrap">
     <p class="bigline" aria-label="дыши · учись · живи"><span>дыши</span> <i>·</i> <span>учись</span> <i>·</i> <span>живи</span></p>
-    <div class="cbtns"><a class="btn btn-light" href="https://butejko.com/?app=1&theme=blue">Начать в браузере</a><a class="btn btn-dark" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a></div>
+    <div class="cbtns"><a class="btn btn-glass" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><span class="btn btn-glass soon" aria-disabled="true">Google Play · скоро</span><a class="btn btn-glass" href="https://butejko.com/?app=1&theme=blue">На компьютере</a></div>
     <div class="frow">
       <img src="../img/logo_oval_w.svg" alt="buteyko.live" width="173" height="34">
-      <nav class="fl" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#vokrug">Вокруг нас</a><a href="#dyshim">Подышать</a><a href="#nedelya">Неделя</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">Вопросы</a><a href="https://butejko.com/">butejko.com</a></nav>
+      <nav class="fl" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#dyshim">Контрольная пауза</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">С чего начать</a><a href="https://butejko.com/">butejko.com</a></nav>
     </div>
-    <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные, искусственный интеллект может ошибаться. Изображения — иллюстрации, экраны приложения могут отличаться.</p>
+    <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные. Многие приложения сделаны с помощью искусственного интеллекта, возможны ошибки — <a href="mailto:noastma@gmail.com?subject=buteyko.live">напишите нам</a>. Изображения — иллюстрации, экраны приложения могут отличаться.</p>
     <p class="disc">© 2026 Buteyko.live · дыши · учись · живи</p>
   </div>
 </footer>
@@ -715,7 +704,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('ope
 document.addEventListener('click',e=>{if(menu.classList.contains('open')&&!menu.contains(e.target)&&!mb.contains(e.target))setMenu(false)});
 
 // видео: играют только на экране
-const vids=[$('#heroVid'),$('#vokVid'),$('#lensVid'),$('#dysVid'),$('#footVid')];
+const vids=[$('#heroVid'),$('#lensVid'),$('#dysVid'),$('#footVid')];
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'120px 0px'});
 vids.forEach(v=>v&&vio.observe(v));
 
@@ -726,16 +715,6 @@ const phs=$$('#rot .ph');
 if(!reduce){let cur=0;setTimeout(()=>setInterval(()=>{const a=phs[cur],nx=(cur+1)%phs.length,b=phs[nx];a.classList.remove('on');a.classList.add('out');
   b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),700);cur=nx},2800),1600)}
 
-// звук: тихий «ветер», который дышит (4 с вдох, 6 с выдох)
-let ac=null,gain=null;const sb=$('#soundBtn');
-sb.addEventListener('click',()=>{
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);let last=0;
-    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}
-    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;
-    gain=ac.createGain();gain.gain.value=0;src.connect(lp).connect(gain).connect(ac.destination);src.start();
-    const cycle=()=>{const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(.2,t+4);gain.gain.linearRampToValueAtTime(.04,t+10)};
-    cycle();setInterval(()=>{if(sb.getAttribute('aria-pressed')==='true')cycle()},10000);sb.setAttribute('aria-pressed','true');return}
-  const on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',String(on));on?ac.resume():ac.suspend()});
 
 // знак: пульс звезды
 const parse=t=>{const d=document.createElement('div');d.innerHTML=t.slice(t.indexOf('<svg'));const sv=d.firstElementChild;sv.removeAttribute('width');sv.removeAttribute('height');return sv};
@@ -752,9 +731,9 @@ const IC={
  walk:'<svg viewBox="0 0 48 48" fill="none" stroke="#FF6A3D" stroke-width="2.4" stroke-linecap="round"><path d="M14 30c-3-5 0-12 4-12s5 6 3 10-3 6-7 2zM28 18c-2-5 1-11 5-10s4 7 2 11-5 4-7-1z"/><path d="M14 36h6M30 26h6"/></svg>',
  sleep:'<svg viewBox="0 0 48 48" fill="none" stroke="#FF6A3D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M36 30A15 15 0 1 1 22 8a12 12 0 0 0 14 22z"/><path d="M30 8h7l-7 8h7"/></svg>'};
 const ch=[
- {n:'Утро',t:'Утро начинается с контрольной паузы',d:'Спокойный выдох — и не дышите, пока не захочется вдохнуть. Приложение засечёт время и запишет в дневник.',pose:'sit',ic:'pause',st:'now',s:'В приложении сейчас'},
- {n:'Обед',t:'Сфотографируйте тарелку',d:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',pose:'sit',ic:'food',st:'jan',s:'С 15 января 2027'},
- {n:'Вечер',t:'Загляните на бирку свитера',d:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',pose:'stand',ic:'clothes',st:'jan',s:'С 15 января 2027'},
+ {n:'КП утром',t:'Утро начинается с контрольной паузы',d:'Спокойный выдох — и не дышите, пока не захочется вдохнуть. Приложение засечёт время и запишет в дневник.',pose:'sit',ic:'pause',st:'now',s:'В приложении сейчас'},
+ {n:'Что я ем',t:'Сфотографируйте тарелку',d:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',pose:'sit',ic:'food',st:'jan',s:'С 15 января 2027'},
+ {n:'Одежда',t:'Загляните на бирку свитера',d:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',pose:'stand',ic:'clothes',st:'jan',s:'С 15 января 2027'},
  {n:'Прогулка',t:'Дышите носом на ходу',d:'Упражнения 1B и 1C: при ходьбе и лёгком беге. Голос подскажет, что делать.',pose:'walk',ic:'walk',st:'now',s:'В приложении сейчас'},
  {n:'Ночь',t:'Ночью дыхание тихое',d:'Рот закрыт, сон спокойнее. Модуль «Всё для хорошего сна» — в планах.',pose:'sit',ic:'sleep',st:'plan',s:'В планах'}];
 // у каждого времени суток своё живое видео: v — файл, pos — что видно в кадре, f — цвет, sun — только луна ночью
@@ -786,22 +765,6 @@ $('#hnext').addEventListener('click',()=>showCh(hi+1,true));
 showCh(0,false);
 new IntersectionObserver(es=>es.forEach(e=>{stageOn=e.isIntersecting;const v=stage.lastElementChild&&stage.lastElementChild.querySelector('video.fsky');if(stageOn)playFr(stage.lastElementChild);else if(v)v.pause()}),{rootMargin:'120px 0px'}).observe(stage);
 
-// орбита
-const rooms=[
- {k:'Сон',a:-150,d:'Рот закрыт, дыхание тихое, сон спокойнее. Модули «Всё для хорошего сна» и «Послушай своё ночное дыхание».',st:'plan',s:'В планах'},
- {k:'Дыхание',a:-90,d:'Метод Бутейко, контрольная пауза с таймером, девять упражнений с голосом, дневник пауз и напоминания.',st:'now',s:'В приложении сейчас'},
- {k:'Питание',a:-30,d:'Фото блюда: состав, порция, калории, БЖУ. Пауза до еды и через 15 минут после.',st:'jan',s:'С 15 января 2027'},
- {k:'Одежда и дом',a:40,d:'Фото бирки: волокна, значки ухода, страна — без оценок. Косметика, жильё и микроклимат — в планах.',st:'jan',s:'С 15 января 2027'},
- {k:'Движение',a:140,d:'Упражнения при ходьбе и лёгком беге уже в приложении. «Дыхание и спорт» и «Улучши свою выносливость» — в планах.',st:'now',s:'Частично сейчас'}];
-const orbit=$('#orbit'),ol=$('#olines'),op=$('#opanel');
-rooms.forEach((r,i)=>{const rad=r.a*Math.PI/180,x=500+420*Math.cos(rad),y=300+220*Math.sin(rad);
-  ol.insertAdjacentHTML('beforeend','<path class="lk" d="M500 300 Q'+(500+(x-500)*.5+(y-300)*.25)+' '+(300+(y-300)*.5-(x-500)*.12)+' '+x+' '+y+'"/>');
-  orbit.insertAdjacentHTML('beforeend','<button class="node" type="button" style="left:'+(x/10)+'%;top:'+(y/6)+'%" aria-expanded="false" aria-controls="opanel"><i></i>'+r.k+'</button>')});
-const nodes=$$('.node'),lks=$$('.lk');
-const room=i=>{const r=rooms[i];nodes.forEach((n,j)=>n.setAttribute('aria-expanded',String(j===i)));lks.forEach((l,j)=>l.classList.toggle('on',j===i));
-  op.innerHTML='<span class="eyebrow"><b>0'+(i+1)+'</b>орбита</span><h3>'+r.k+'</h3><p>'+r.d+'</p><span class="chip '+r.st+'">'+r.s+'</span>'};
-nodes.forEach((n,i)=>n.addEventListener('click',()=>room(i)));room(1);
-const fitNodes=()=>{const W=document.documentElement.clientWidth;nodes.forEach(n=>{n.style.marginLeft='0px';const r=n.getBoundingClientRect();let d=0;if(r.right>W-8)d=W-8-r.right;if(r.left<8)d=8-r.left;n.style.marginLeft=d+'px'})};fitNodes();addEventListener('resize',fitNodes);
 
 // дышащий шар неба: лёгкий вдох 2 с · спокойный выдох 3 с · пауза 3 с
 const ball=$('#ball'),bw=$('#bword'),rips=[$('#rip1'),$('#rip2')];const phases=[['лёгкий вдох','носом',2000,1],['спокойный выдох','расслабьтесь',3000,.84],['пауза','тихо',3000,.84]];let ph=0,rk=0;
@@ -813,26 +776,10 @@ const breathe=()=>{const p=phases[ph];bw.style.opacity=0;setTimeout(()=>{bw.inne
 // контрольная пауза
 let t=null,s=0;const go=$('#go'),sec=$('#sec'),arc=$('#arc'),hint=$('#hint');
 go.addEventListener('click',()=>{
-  if(t){clearInterval(t);t=null;go.textContent='Ещё раз';hint.textContent='Ваша пауза: '+s+' с. В приложении она попадёт в дневник и покажет динамику.';return}
+  if(t){clearInterval(t);t=null;go.textContent='Ещё раз';hint.innerHTML=(window.BLT?BLT:String)('Ваша пауза: '+s+' с.')+' '+(window.BLT?BLT:String)('Хотите увеличить паузу? Пройдите метод Бутейко.')+' <a href="#uprazhneniya">'+(window.BLT?BLT:String)('Упражнения ниже ↓')+'</a>';return}
   s=0;sec.textContent='0';arc.setAttribute('stroke-dashoffset','590.6');go.textContent='Стоп';hint.textContent='Идёт отсчёт. Остановите при первом желании вдохнуть.';
   t=setInterval(()=>{s++;sec.textContent=s;arc.setAttribute('stroke-dashoffset',String(590.6*(1-Math.min(s,60)/60)));if(s>=180)go.click()},1000)});
 
-// неделя
-const P='plan',N='now',J='jan';
-const days=[
- {d:'Пн',n:'Дыхание',s:'Лёгкое, спокойное, носовое',c:'#FF9B7A',m:[['Освой метод Бутейко',N],['Бутейко 24/7'],['Бутейко в повседневной жизни'],['Дисциплина под контролем'],['Дневник здоровья и дыхания'],['Найди свои раздышивающие факторы'],['Всё для красивой речи'],['Академия Бутейко'],['Партнёрский кабинет для школ и специалистов']]},
- {d:'Вт',n:'Расслабление',s:'Снятие напряжения, восстановление',c:'#7FD1B9',m:[['Всё для внутреннего спокойствия'],['Всё для хорошего зрения'],['Улучши свою гибкость'],['Улучши свою осанку']]},
- {d:'Ср',n:'Движение',s:'Естественная активность и энергия',c:'#A4C85B',m:[['Дыхание и спорт'],['Улучши свою выносливость'],['Активное долголетие'],['Удиви себя']]},
- {d:'Чт',n:'Питание',s:'Поддержка лёгкого дыхания и здоровья',c:'#F4C76A',m:[['Проверь своё питание',J],['Мой дневник питания'],['Проверь свою аптечку'],['Мои лекарства'],['Разберись в медицинских документах'],['Проверь свою одежду',J],['Проверь свою косметику'],['Проверь своё жильё'],['Здоровый микроклимат дома']]},
- {d:'Пт',n:'Сон',s:'Глубокий отдых и восстановление',c:'#6FA8E6',m:[['Всё для хорошего сна'],['Послушай своё ночное дыхание']]},
- {d:'Сб',n:'Эмоции',s:'Спокойствие, радость, устойчивость',c:'#FFB88A',m:[['Управляй своими эмоциями'],['Подготовься к трудному разговору'],['Поговори со мной'],['Группы психологической поддержки'],['Семья и забота о близких']]},
- {d:'Вс',n:'Осознанность',s:'Забота о себе, осознанные привычки',c:'#5CC8D6',m:[['Мой жизненный навигатор'],['Найди своё увлечение'],['Финансы, профессия и своё дело'],['Улучши свою концентрацию'],['Напиши свою книгу голосом'],['Воплоти свою идею'],['Найди единомышленников'],['Найди своего специалиста'],['Группы по здоровью']]}];
-const lab={now:'В приложении сейчас',jan:'С 15 января 2027',plan:'В планах'};
-const dz=$('#days'),wp=$('#wpanel');
-dz.innerHTML=days.map(x=>'<button type="button" style="--c:'+x.c+'" aria-pressed="false"><b>'+x.d+'</b>'+x.n+'</button>').join('');
-const day=i=>{const x=days[i];[...dz.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
-  wp.innerHTML='<h3>'+x.d+' · '+x.n+'</h3><p class="sub">'+x.s+' · модулей: '+x.m.length+'</p><div class="mods">'+x.m.map(m=>{const st=m[1]||P;return st==='now'?'<a class="mod '+st+'" href="https://butejko.com/?app=1&theme=blue" target="_blank" rel="noopener">'+m[0]+'<span>'+lab[st]+' →</span></a>':'<div class="mod '+st+'">'+m[0]+'<span>'+lab[st]+'</span></div>'}).join('')+'</div><p class="fine">Состав и условия доступа уточняются по мере разработки.</p>'};
-dz.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day([...dz.children].indexOf(b))});day(0);
 
 // упражнения
 const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
@@ -878,7 +825,7 @@ $('#exg').innerHTML=ex.map(e=>'<a class="card xc" href="https://butejko.com/?app
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js?v=20261217a" data-design="4"></script>
+<script src="../music.js?v=20261218a" data-design="4"></script>
 <!-- Cloudflare Web Analytics (аккаунт Алика, без cookie) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8a8bd8768b614edfbdd0909cc472946b"}'></script>
 </body>
