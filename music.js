@@ -13,13 +13,13 @@
 var D=document.currentScript.dataset.design||'1';
 var lang=(document.documentElement.lang||'ru').slice(0,2);
 var T={
- ru:{on:'Включить музыку',off:'Выключить музыку',pick:'Выбрать музыку',title:'Музыка',hint:'Тихая музыка для спокойного дыхания',el:'Музыка Елены',syn:'Ещё: сгенерировано в браузере',fav:'выбор Алика',by:'Елена',G:{'1':'Природа','2':'Дневник','3':'Космос','4':'Небо'},
+ ru:{on:'Включить музыку',off:'Выключить музыку',pick:'Выбрать музыку',title:'Музыка',hint:'Тихая музыка для спокойного дыхания',vol:'Громкость',el:'Музыка Елены',syn:'Ещё: сгенерировано в браузере',fav:'выбор Алика',by:'Елена',G:{'1':'Природа','2':'Дневник','3':'Космос','4':'Небо'},
      n:[['Утро','светлый эмбиент'],['Орбита','космический эмбиент'],['Ночь','тёмный эмбиент'],['Сказка','тихая мелодия'],['Полёт','ритм, мягкий бит']]},
- en:{on:'Play music',off:'Stop music',pick:'Choose music',title:'Music',hint:'Quiet music for calm breathing',el:'Music by Elena',syn:'More: generated in the browser',fav:'Alik’s pick',by:'Elena',G:{'1':'Nature','2':'Diary','3':'Cosmos','4':'Sky'},
+ en:{on:'Play music',off:'Stop music',pick:'Choose music',title:'Music',hint:'Quiet music for calm breathing',vol:'Volume',el:'Music by Elena',syn:'More: generated in the browser',fav:'Alik’s pick',by:'Elena',G:{'1':'Nature','2':'Diary','3':'Cosmos','4':'Sky'},
      n:[['Morning','bright ambient'],['Orbit','space ambient'],['Night','dark ambient'],['Tale','gentle melody'],['Flight','rhythm, soft beat']]},
- de:{on:'Musik an',off:'Musik aus',pick:'Musik wählen',title:'Musik',hint:'Leise Musik für ruhiges Atmen',el:'Musik von Elena',syn:'Mehr: im Browser erzeugt',fav:'Aliks Wahl',by:'Elena',G:{'1':'Natur','2':'Tagebuch','3':'Kosmos','4':'Himmel'},
+ de:{on:'Musik an',off:'Musik aus',pick:'Musik wählen',title:'Musik',hint:'Leise Musik für ruhiges Atmen',vol:'Lautstärke',el:'Musik von Elena',syn:'Mehr: im Browser erzeugt',fav:'Aliks Wahl',by:'Elena',G:{'1':'Natur','2':'Tagebuch','3':'Kosmos','4':'Himmel'},
      n:[['Morgen','helles Ambient'],['Orbit','Weltraum-Ambient'],['Nacht','dunkles Ambient'],['Märchen','leise Melodie'],['Flug','Rhythmus, weicher Beat']]},
- uk:{on:'Увімкнути музику',off:'Вимкнути музику',pick:'Обрати музику',title:'Музика',hint:'Тиха музика для спокійного дихання',el:'Музика Олени',syn:'Ще: згенеровано в браузері',fav:'вибір Аліка',by:'Олена',G:{'1':'Природа','2':'Щоденник','3':'Космос','4':'Небо'},
+ uk:{on:'Увімкнути музику',off:'Вимкнути музику',pick:'Обрати музику',title:'Музика',hint:'Тиха музика для спокійного дихання',vol:'Гучність',el:'Музика Олени',syn:'Ще: згенеровано в браузері',fav:'вибір Аліка',by:'Олена',G:{'1':'Природа','2':'Щоденник','3':'Космос','4':'Небо'},
      n:[['Ранок','світлий ембієнт'],['Орбіта','космічний ембієнт'],['Ніч','темний ембієнт'],['Казка','тиха мелодія'],['Політ','ритм, м’який біт']]}};
 var L=T[lang]||T.ru;
 var BASE=document.currentScript.src;
@@ -32,7 +32,7 @@ EL.filter(function(x){return x.g===D}).concat(EL.filter(function(x){return x.g!=
  ITEMS.push({id:x.id,file:new URL('music/'+x.id+'.mp3',BASE).href,t:L.G[x.g]+' '+x.n,s:L.by,fav:x.fav})});
 HEAD[0]=L.el;HEAD[ITEMS.length]=L.syn;
 L.n.forEach(function(x,i){ITEMS.push({id:'syn-'+i,syn:i,t:x[0],s:x[1]})});
-var NT=ITEMS.length,KEY='buteyko-live-music-3',DEFID={'1':'priroda-3','2':'dnevnik-3','3':'kosmos-1','4':'nebo-1'}[D]||'priroda-3';
+var NT=ITEMS.length,KEY='buteyko-live-music-4-d'+D,VKEY='buteyko-live-volume',DEFID={'1':'priroda-3','2':'dnevnik-3','3':'kosmos-1','4':'nebo-1'}[D]||'priroda-3';
 function idx(id){for(var i=0;i<NT;i++)if(ITEMS[i].id===id)return i;return -1}
 var cur=idx(DEFID);try{var sv=idx(localStorage.getItem(KEY));if(sv>=0)cur=sv}catch(e){}
 
@@ -43,7 +43,7 @@ css.textContent='#mzw{position:fixed;left:16px;bottom:16px;z-index:100;display:f
 '#mzm{width:44px;display:grid;place-items:center;padding:0}#mzm svg{width:16px;height:16px;transition:transform .25s}#mzm[aria-expanded=true] svg{transform:rotate(180deg)}'+
 '#mzb .bars{display:none;gap:2px;align-items:flex-end;height:14px}#mzb[aria-pressed=true] .bars{display:flex}#mzb .bars i{width:3px;background:#fff;border-radius:2px;animation:mzb 1.1s ease-in-out infinite}#mzb .bars i:nth-child(2){animation-delay:.2s}#mzb .bars i:nth-child(3){animation-delay:.4s}@keyframes mzb{0%,100%{height:4px}50%{height:14px}}'+
 '#mzp{position:absolute;left:0;bottom:54px;width:250px;padding:10px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:rgba(16,26,50,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}'+
-'#mzp{width:270px;max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}#mzp p.h{margin:12px 8px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7FD1B9}'+
+'#mzp .mzv{display:flex;align-items:center;gap:10px;margin:2px 8px 10px;font-size:12px;color:rgba(255,255,255,.75)}#mzp .mzv input{flex:1;accent-color:#FF6A3D;height:18px;cursor:pointer}'+'#mzp{width:270px;max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}#mzp p.h{margin:12px 8px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7FD1B9}'+
 '#mzp i.fav{font-style:normal;display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#F5C04A;color:#14213D;font-size:11px;font-weight:700;vertical-align:1px}#mzp button.fv b{background:#F5C04A;color:#14213D}'+
 '#mzw.open #mzp{opacity:1;visibility:visible;transform:none}#mzp p{margin:4px 8px 8px;font-size:12px;font-weight:500;color:rgba(234,244,244,.7)}'+
 '#mzp button{display:flex;width:100%;min-height:44px;align-items:center;gap:12px;padding:8px 10px;margin:0;border:0;border-radius:14px;background:none;box-shadow:none;text-align:left;backdrop-filter:none;-webkit-backdrop-filter:none}'+
@@ -53,7 +53,7 @@ css.textContent='#mzw{position:fixed;left:16px;bottom:16px;z-index:100;display:f
 '@media(max-width:600px){#mzw{left:12px;bottom:12px}#mzb span.t{display:none}#mzb{padding:0 14px}}@media(prefers-reduced-motion:reduce){#mzb .bars i{animation:none;height:10px}#mzp,#mzm svg{transition:none}}';
 document.head.appendChild(css);
 var w=document.createElement('div');w.id='mzw';
-w.innerHTML='<div id="mzp" role="menu" aria-label="'+L.pick+'"><p>'+L.hint+'</p>'+ITEMS.map(function(x,i){return (HEAD[i]?'<p class="h">'+HEAD[i]+'</p>':'')+'<button type="button" role="menuitemradio" aria-checked="false" data-i="'+i+'"'+(x.fav?' class="fv"':'')+'><b>'+(x.fav?'★':(x.syn!=null?x.syn+1:'♪'))+'</b><div>'+x.t+(x.fav?'<i class="fav">★ '+L.fav+'</i>':'')+'<span>'+x.s+'</span></div></button>'}).join('')+'</div>'+
+w.innerHTML='<div id="mzp" role="menu" aria-label="'+L.pick+'"><p>'+L.hint+'</p><label class="mzv"><span>'+L.vol+'</span><input id="mzvol" type="range" min="0" max="100" step="1" aria-label="'+L.vol+'"></label>'+ITEMS.map(function(x,i){return (HEAD[i]?'<p class="h">'+HEAD[i]+'</p>':'')+'<button type="button" role="menuitemradio" aria-checked="false" data-i="'+i+'"'+(x.fav?' class="fv"':'')+'><b>'+(x.fav?'★':(x.syn!=null?x.syn+1:'♪'))+'</b><div>'+x.t+(x.fav?'<i class="fav">★ '+L.fav+'</i>':'')+'<span>'+x.s+'</span></div></button>'}).join('')+'</div>'+
  '<button id="mzb" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="t">'+L.title+'</span><em class="bars" aria-hidden="true"><i></i><i></i><i></i></em></button>'+
  '<button id="mzm" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mzp" aria-label="'+L.pick+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>';
 document.body.appendChild(w);
@@ -62,14 +62,14 @@ function label(){var on=b.getAttribute('aria-pressed')==='true';b.setAttribute('
 label();
 
 /* ---------- звук ---------- */
-var ac,out,rev,bus,timer,playing=false,NZ,au,VOL=.45,sy=0;
+var ac,out,rev,bus,timer,playing=false,NZ,au,VOL=.2,sy=0;try{var sv0=parseFloat(localStorage.getItem('buteyko-live-volume'));if(sv0>=0&&sv0<=1)VOL=sv0}catch(e){}
 function fade(a,to,ms,done){var from=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
 function hz(n){return 440*Math.pow(2,(n-69)/12)} /* MIDI → Гц */
 function impulse(sec,decay){var r=ac.sampleRate,len=r*sec,b=ac.createBuffer(2,len,r);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}return b}
 function init(){
  if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
  var lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.knee.value=10;lim.ratio.value=6;lim.attack.value=.01;lim.release.value=.4;lim.connect(ac.destination);
- out=ac.createGain();out.gain.value=.8;out.connect(lim);
+ out=ac.createGain();out.gain.value=Math.min(1,VOL*1.8);out.connect(lim);
  rev=ac.createConvolver();rev.buffer=impulse(5,2.6);var rg=ac.createGain();rg.gain.value=.55;rev.connect(rg);rg.connect(out);
  NZ=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var nd=NZ.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
 }
@@ -153,6 +153,6 @@ items.forEach(function(x,i){x.addEventListener('click',function(){if(playing)hal
   setOn(true);menu(false);b.focus()})});
 w.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){menu(false);m.focus()}
   if((e.key==='ArrowDown'||e.key==='ArrowUp')&&w.classList.contains('open')){e.preventDefault();var k=items.indexOf(document.activeElement);k=(k+(e.key==='ArrowDown'?1:NT-1))%NT;items[k].focus()}});
-document.addEventListener('click',function(e){if(!w.contains(e.target))menu(false)});
+document.addEventListener('click',function(e){if(!w.contains(e.target))menu(false)}); var vr=document.getElementById('mzvol');if(vr){vr.value=Math.round(VOL*100);vr.addEventListener('input',function(){VOL=vr.value/100;try{localStorage.setItem(VKEY,String(VOL))}catch(e){}if(au)au.volume=VOL;if(out)out.gain.setTargetAtTime(Math.min(1,VOL*1.8),ac.currentTime,.05)});vr.addEventListener('keydown',function(e){e.stopPropagation()})}
 document.addEventListener('visibilitychange',function(){if(au){document.hidden?au.pause():(playing&&au.play().catch(function(){}))}if(!ac)return;document.hidden?ac.suspend():(playing&&ac.resume())});
 })();
