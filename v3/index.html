@@ -243,11 +243,11 @@ a.mod{display:block;text-decoration:none;color:inherit;cursor:pointer;transition
 .xc .code{font:800 30px Manrope;letter-spacing:-.04em;color:var(--cor);text-shadow:0 0 20px rgba(255,106,61,.45)}
 .xc h3{font:600 16px/1.3 Manrope;letter-spacing:0;color:#fff}
 [data-cursor]{cursor:none}
-.cbadge{position:fixed;top:0;left:0;z-index:150;width:132px;height:132px;margin:-66px 0 0 -66px;pointer-events:none}
-.cbadge .in{position:absolute;inset:0;border-radius:50%;background:rgba(234,244,244,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(234,244,244,.3);color:#fff;transform:scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1);box-shadow:0 0 40px rgba(127,209,185,.25)}
+.cbadge{position:fixed;top:0;left:0;z-index:150;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none}
+.cbadge .in{position:absolute;inset:0;transform:scale(0);transition:transform .3s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 2px 8px rgba(20,33,61,.35)) drop-shadow(0 0 10px rgba(255,90,61,.35))}
 .cbadge.on .in{transform:scale(1)}
-.cbadge svg.t{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
-.cbadge b{position:absolute;inset:28px;display:grid;place-items:center}.cbadge b img{width:33%;height:auto;display:block;filter:drop-shadow(0 0 10px rgba(255,106,61,.45))}
+.cbadge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cbadge .rg{transform-origin:23px 23px;animation:spin 2.4s linear infinite}
 
 /* phones + stack */
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
@@ -401,7 +401,7 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
   <nav><a href="#moduli"><span>01</span>Модули</a><a href="#den"><span>02</span>День</a><a href="#dyshim"><span>03</span>Контрольная пауза</a><a href="#uprazhneniya"><span>04</span>Упражнения</a><a href="#voprosy"><span>05</span>С чего начать</a></nav>
   <div class="ctas"><a class="btn b-gl" href="https://apps.apple.com/app/id6839001762">Скачать для iPhone</a><span class="btn b-gl soon" aria-disabled="true">Google Play · скоро</span><a class="btn b-gl" href="https://butejko.com/?app=1&theme=cosmosNight">На компьютере</a></div>
 </div>
-<div class="cbadge" id="cbadge" aria-hidden="true"><div class="in"><svg class="t" viewBox="0 0 132 132"><defs><path id="cbp" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Manrope" font-size="11.5" font-weight="800" letter-spacing="3" fill="currentColor"><textPath href="#cbp" id="cbt"> </textPath></text></svg><b><img src="../img/live_dot.svg" alt=""></b></div></div>
+<div class="cbadge" id="cbadge" aria-hidden="true"><div class="in"><svg viewBox="0 0 46 46"><circle class="rg" cx="23" cy="23" r="16" fill="none" stroke="#FF5A3D" stroke-width="3" stroke-linecap="round" stroke-dasharray="80 20.5"/><circle cx="23" cy="23" r="6.5" fill="#FF5A3D"/></svg><span id="cbt" hidden></span></div></div>
 
 <main>
 <!-- HERO -->
