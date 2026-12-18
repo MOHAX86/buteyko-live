@@ -23,9 +23,9 @@ var T={
      n:[['Ранок','світлий ембієнт'],['Орбіта','космічний ембієнт'],['Ніч','темний ембієнт'],['Казка','тиха мелодія'],['Політ','ритм, м’який біт']]}};
 var L=T[lang]||T.ru;
 var BASE=document.currentScript.src;
-var EL=[{id:'priroda-2',g:'1',n:2},{id:'priroda-3',g:'1',n:3,fav:1},
- {id:'dnevnik-1',g:'2',n:1},{id:'dnevnik-2',g:'2',n:2},{id:'dnevnik-3',g:'2',n:3,fav:1},
- {id:'kosmos-1',g:'3',n:1,fav:1},{id:'kosmos-2',g:'3',n:2},
+var EL=[{id:'priroda-2',g:'1',n:2},{id:'priroda-3',g:'1',n:3},
+ {id:'dnevnik-1',g:'2',n:1},{id:'dnevnik-2',g:'2',n:2},{id:'dnevnik-3',g:'2',n:3},
+ {id:'kosmos-1',g:'3',n:1},{id:'kosmos-2',g:'3',n:2},
  {id:'nebo-1',g:'4',n:1},{id:'nebo-2',g:'4',n:2}];
 var ITEMS=[],HEAD={};
 EL.filter(function(x){return x.g===D}).forEach(function(x){
