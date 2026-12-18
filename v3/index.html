@@ -405,9 +405,9 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
   <div class="stage" id="flyStage">
     <div class="ttl"><span class="eyebrow">модули приложения</span><h2>можно выбрать →</h2></div>
     <span class="fw" aria-hidden="true">ДЫХАНИЕ</span><span class="fw" aria-hidden="true">ПИТАНИЕ</span><span class="fw" aria-hidden="true">ДОМ</span><span class="fw" aria-hidden="true">ШКОЛЫ</span>
-    <article class="fcard gl" data-cursor="ОТКРЫТЬ УПРАЖНЕНИЯ · " data-href="https://butejko.com/?app=1&theme=cosmosNight"><div><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div><img src="img/ex_1A.webp" alt="" loading="lazy"></article>
-    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div><img src="img/ex_2A.webp" alt="" loading="lazy"></article>
-    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div><img src="img/ex_3A.webp" alt="" loading="lazy"></article>
+    <article class="fcard gl" data-cursor="ОТКРЫТЬ УПРАЖНЕНИЯ · " data-href="https://butejko.com/?app=1&theme=cosmosNight"><div><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div><img src="img/holo_pause.webp" alt="" loading="lazy"></article>
+    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div><img src="img/holo_food.webp" alt="" loading="lazy"></article>
+    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div><img src="img/holo_clothes.webp" alt="" loading="lazy"></article>
     <article class="fcard gl" data-cursor="В ПЛАНАХ · ПОДРОБНЕЕ · " data-href="#voprosy"><div><small>ПОМОЩЬ ДЛЯ</small><h3>специалистов</h3><span class="chip">В планах</span><ul><li>Академия Бутейко для специалистов</li><li>Партнёрский кабинет для школ</li><li>Куратор видит результаты только с вашего согласия</li></ul></div><img src="img/alik2.webp" alt="" loading="lazy"></article>
     <div class="fdots" aria-hidden="true"><span>дыхание</span><span>питание</span><span>дом</span><span>специалисты</span></div>
   </div>
@@ -736,7 +736,7 @@ dz.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day([...
 
 // exercises
 const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
-$('#exg').innerHTML=ex.map(e=>'<a class="xc gl rv" data-cursor="НАЧАТЬ УПРАЖНЕНИЕ · " href="https://butejko.com/?app=1&theme=cosmosNight"><img src="img/ex_'+e[0]+'.webp" alt="Упражнение '+e[0]+': '+e[1]+'" loading="lazy"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
+$('#exg').innerHTML=ex.map(e=>'<a class="xc gl rv" data-cursor="НАЧАТЬ УПРАЖНЕНИЕ · " href="https://butejko.com/?app=1&theme=cosmosNight"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
 $$('#exg .rv').forEach(el=>{io.observe(el);bindCursor(el)});
 });
 </script>

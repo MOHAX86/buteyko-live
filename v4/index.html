@@ -836,7 +836,7 @@ dz.addEventListener('click',e=>{const b=e.target.closest('button');if(b)day([...
 
 // упражнения
 const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
-$('#exg').innerHTML=ex.map(e=>'<a class="card xc" href="https://butejko.com/?app=1&theme=blue"><div class="im"><img src="../v3/img/ex_'+e[0]+'.webp" alt="Упражнение '+e[0]+': '+e[1]+'" loading="lazy"></div><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
+$('#exg').innerHTML=ex.map(e=>'<a class="card xc" href="https://butejko.com/?app=1&theme=blue"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3></div></a>').join('');
 });
 </script>
 <!-- design switcher 10.12 (один сайт — три дизайна) -->
