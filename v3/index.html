@@ -73,7 +73,7 @@ main,footer{position:relative;z-index:1}
 .chip{display:inline-flex;align-items:center;gap:8px;font:600 12px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--txt);background:rgba(234,244,244,.05)}
 .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dim)}
 .chip.now{color:var(--mint);border-color:rgba(127,209,185,.45)}.chip.now::before{background:var(--mint);box-shadow:0 0 10px var(--mint)}
-.chip.jan{color:#FFB59E;border-color:rgba(255,106,61,.4)}.chip.jan::before{background:var(--cor);box-shadow:0 0 10px var(--cor)}
+.chip.jan{color:var(--txt);border-color:rgba(127,209,185,.35)}.chip.jan::before{background:var(--mint);box-shadow:none}
 .eyebrow{font:600 13px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mint)}
 .grad{background:linear-gradient(180deg,#fff 20%,#BFE8DB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sec{padding:clamp(90px,14vh,150px) 0}
@@ -143,7 +143,7 @@ main,footer{position:relative;z-index:1}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* words fly (как WEBSITES / APPS в ролике) */
-.fly{position:relative;height:520vh}
+.fly{position:relative;height:280vh}
 .fly .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
 .fly .ttl{position:absolute;top:13vh;left:0;right:0;text-align:center;z-index:3}
 .fly .ttl h2{font-size:clamp(30px,4vw,54px)}
@@ -341,6 +341,22 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
  .js #intro{display:none}
  .cbadge,.spot{display:none}[data-cursor]{cursor:pointer}
 }
+/* все 11 модулей (19.12.2026) */
+.mall-h{max-width:720px;margin:0 auto clamp(28px,4vw,48px);text-align:center}
+.mall-badge{display:inline-flex;align-items:center;gap:9px;font:600 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid rgba(127,209,185,.45);color:var(--mint);background:rgba(127,209,185,.07)}
+.ml-lk{width:14px;height:14px;flex:none}
+.mall-h h3{font:800 clamp(32px,4.6vw,60px)/1.02 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;margin:16px 0 12px}
+.mall-h p{margin:0 auto;color:var(--txt);max-width:560px}
+.mall-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.ml-mt{display:flex;gap:14px;align-items:flex-start;height:100%;padding:18px;border-radius:20px;background:linear-gradient(140deg,rgba(234,244,244,.09),rgba(234,244,244,.025));border:1px solid var(--line);color:var(--txt);text-decoration:none;transition:border-color .25s,transform .25s,background .25s}
+.ml-mt:hover{border-color:rgba(127,209,185,.6);transform:translateY(-3px);background:linear-gradient(140deg,rgba(234,244,244,.14),rgba(234,244,244,.04))}
+.ml-mi{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--mint);background:rgba(127,209,185,.1);border:1px solid rgba(127,209,185,.35)}
+.ml-mi svg{width:24px;height:24px}
+.ml-mb{min-width:0}
+.ml-mn{display:block;font:700 18px/1.2 Manrope,sans-serif;color:#fff;margin-bottom:5px}
+.ml-md{display:block;font-size:14px;line-height:1.5}
+.ml-mk{display:flex;align-items:center;gap:6px;margin-top:10px;font:600 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ml-mk .ml-lk{width:13px;height:13px}
 </style>
 <script src="../extras.js?v=20261218b"></script>
 </head>
@@ -410,12 +426,34 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
 <section class="fly" id="moduli" aria-label="Что умеет приложение">
   <div class="stage" id="flyStage">
     <div class="ttl"><span class="eyebrow">модули приложения</span><h2>можно выбрать →</h2></div>
-    <span class="fw" aria-hidden="true">ДЫХАНИЕ</span><span class="fw" aria-hidden="true">ПИТАНИЕ</span><span class="fw" aria-hidden="true">ДОМ</span><span class="fw" aria-hidden="true">МЕТОДИСТЫ</span>
+    <span class="fw" aria-hidden="true">ДЫХАНИЕ</span><span class="fw" aria-hidden="true">МЕТОДИСТЫ</span>
     <article class="fcard gl" data-cursor="ОТКРЫТЬ УПРАЖНЕНИЯ · " data-href="https://butejko.com/?app=1&theme=cosmosNight"><div><small>ПОМОЩЬ ДЛЯ</small><h3>дыхания</h3><span class="chip now">В приложении сейчас</span><ul><li>Замер контрольной паузы с таймером</li><li>Девять упражнений метода с голосом</li><li>Дневник пауз и выгрузка в PDF</li><li>Напоминания в удобное время</li></ul></div><img src="img/holo_pause.webp" alt="" loading="lazy"></article>
-    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>питания</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото блюда: состав, порция, калории, БЖУ</li><li>Пауза до еды и через 15 минут после</li><li>Дневник питания и аптечка — в планах</li></ul></div><img src="img/holo_food.webp" alt="" loading="lazy"></article>
-    <article class="fcard gl" data-cursor="СКОРО · 15 ЯНВАРЯ · "><div><small>ПОМОЩЬ ДЛЯ</small><h3>дома</h3><span class="chip jan">С 15 января 2027</span><ul><li>Фото бирки одежды: волокна, значки ухода, страна</li><li>Без оценок «хорошо» или «плохо»</li><li>Косметика, жильё, микроклимат — в планах</li></ul></div><img src="img/holo_clothes.webp" alt="" loading="lazy"></article>
     <article class="fcard gl" data-cursor="РЕЕСТР МЕТОДИСТОВ · " data-href="#voprosy"><div><small>ПОМОЩЬ ДЛЯ</small><h3>методистов ВЛГД</h3><span class="chip">Для дипломированных методистов</span><ul><li>Внесите себя в реестр методистов приложения</li><li>Клиенты находят вас в разделе «Найти своего методиста»</li><li>Участие в реестре — 3 € в месяц</li></ul></div><img src="img/core.webp" alt="" loading="lazy"></article>
-    <div class="fdots" aria-hidden="true"><span>дыхание</span><span>питание</span><span>дом</span><span>методисты</span></div>
+    <div class="fdots" aria-hidden="true"><span>дыхание</span><span>методисты</span></div>
+  </div>
+</section>
+
+<!-- ВСЕ 11 МОДУЛЕЙ -->
+<section class="sec mall" id="moduli-vse" aria-labelledby="mall-h">
+  <div class="wrap">
+  <div class="mall-h">
+    <span class="mall-badge"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Закрытый доступ · по приглашению</span>
+    <h3 id="mall-h">Все 11 модулей</h3>
+    <p>Модули открыты по приглашению команды. Нажмите на модуль, войдите и запросите доступ.</p>
+  </div>
+  <ul class="mall-g">
+      <li><a class="ml-mt" href="https://butejko.com/moduli/pitanie"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></span><span class="ml-mb"><b class="ml-mn">Питание</b><span class="ml-md">Фото блюда: состав, порция, калории, БЖУ. Пауза до еды и через 15 минут после.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/odezhda"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3 3.5 6 5.5 10 8 9v11h8V9l2.5 1 2-4L15 3a3 3 0 0 1-6 0z"/></svg></span><span class="ml-mb"><b class="ml-mn">Одежда</b><span class="ml-md">Фото бирки: волокна, значки ухода, страна. Без оценок «хорошо» или «плохо».</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/kosmetika"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M7 10V7.5h10V10M9.5 4h5v3.5h-5z"/></svg></span><span class="ml-mb"><b class="ml-mn">Косметика</b><span class="ml-md">Фото состава: известные контактные аллергены и то, на что обратить внимание.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/lekarstva"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5h6v2M12 10.5v6M9 13.5h6"/></svg></span><span class="ml-mb"><b class="ml-mn">Аптечка</b><span class="ml-md">Фото упаковки → карточка средства, сроки годности, список для врача. Без доз.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/zhilye"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg></span><span class="ml-mb"><b class="ml-mn">Жильё</b><span class="ml-md">Фото комнаты: химия, сырость, вентиляция, приборы. План изменений.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/son"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="ml-mb"><b class="ml-mn">Сон</b><span class="ml-md">Сонник Бутейко, вечерний ритуал и утренний отчёт.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/navigator"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="ml-mb"><b class="ml-mn">Медицинский навигатор</b><span class="ml-md">Анализ или выписка простыми словами и вопросы к врачу.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/dnevnik"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></span><span class="ml-mb"><b class="ml-mn">Дневник КП</b><span class="ml-md">Контрольная пауза, пульс и самочувствие каждый день.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/faktory"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h10a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h7"/></svg></span><span class="ml-mb"><b class="ml-mn">Что раздышивает</b><span class="ml-md">Отметьте за минуту, что было сегодня, — со временем видно, в какие дни КП ниже.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/mikroklimat"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 10v6"/></svg></span><span class="ml-mb"><b class="ml-mn">Микроклимат</b><span class="ml-md">Показания прибора простыми словами: CO₂, влажность, температура. Таймер проветривания.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+      <li><a class="ml-mt" href="https://butejko.com/moduli/plan"><span class="ml-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17m-11 4.5 2 2 3.5-4"/></svg></span><span class="ml-mb"><b class="ml-mn">План практики</b><span class="ml-md">Ваше расписание, отметки «сделано», серия дней и напоминания.</span><span class="ml-mk"><svg class="ml-lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>по приглашению</span></span></a></li>
+  </ul>
   </div>
 </section>
 
@@ -478,8 +516,8 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
       <div class="sh rv"><span class="eyebrow">приложение</span><h2>пошаговая программа<br><span class="grad">в телефоне</span></h2></div>
       <div class="stack" id="stack">
         <article class="sc gl"><span class="n">01</span><span class="chip now">сейчас</span><h3>Утро: контрольная пауза</h3><p>Спокойный выдох, «Старт» — и стоп при первом желании вдохнуть. Результат сразу в дневнике.</p></article>
-        <article class="sc gl"><span class="n">02</span><span class="chip jan">с 15 января 2027</span><h3>День: фото еды</h3><p>Состав, порция, калории и БЖУ по фото. Пауза до еды и через 15 минут после.</p></article>
-        <article class="sc gl"><span class="n">03</span><span class="chip jan">с 15 января 2027</span><h3>Вечер: бирка одежды</h3><p>Волокна, значки ухода, страна. Без оценок «хорошо» или «плохо».</p></article>
+        <article class="sc gl"><span class="n">02</span><span class="chip jan">Закрытый доступ · по приглашению</span><h3>День: фото еды</h3><p>Состав, порция, калории и БЖУ по фото. Пауза до еды и через 15 минут после.</p></article>
+        <article class="sc gl"><span class="n">03</span><span class="chip jan">Закрытый доступ · по приглашению</span><h3>Вечер: бирка одежды</h3><p>Волокна, значки ухода, страна. Без оценок «хорошо» или «плохо».</p></article>
         <article class="sc gl"><span class="n">04</span><span class="chip now">сейчас</span><h3>Каждый день: динамика</h3><p>Дневник пауз, график за неделю, выгрузка в PDF и напоминания в удобное время.</p></article>
       </div>
     </div>
@@ -644,8 +682,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'
 // holo day with glass shatter
 const ch=[
  {n:'КП утром',t:'Утро начинается с контрольной паузы',d:'Спокойный выдох — и не дышите, пока не захочется вдохнуть. Приложение засечёт время и запишет в дневник.',img:'holo_pause',st:'now',s:'В приложении сейчас'},
- {n:'Что я ем',t:'Сфотографируйте тарелку',d:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',img:'holo_food',st:'jan',s:'С 15 января 2027'},
- {n:'Одежда',t:'Загляните на бирку свитера',d:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',img:'holo_clothes',st:'jan',s:'С 15 января 2027'},
+ {n:'Что я ем',t:'Сфотографируйте тарелку',d:'Состав, порция, калории и БЖУ по фото. И пауза до еды и через 15 минут после.',img:'holo_food',st:'jan',s:'Закрытый доступ · по приглашению'},
+ {n:'Одежда',t:'Загляните на бирку свитера',d:'Волокна, значки ухода, страна — по фото. Без оценок «хорошо» или «плохо».',img:'holo_clothes',st:'jan',s:'Закрытый доступ · по приглашению'},
  {n:'Прогулка',t:'Дышите носом на ходу',d:'Упражнения 1B и 1C: при ходьбе и лёгком беге. Голос подскажет, что делать.',img:'holo_walk',st:'now',s:'В приложении сейчас'},
  {n:'Ночь',t:'Ночью дыхание тихое',d:'Рот закрыт, сон спокойнее. Модуль «Всё для хорошего сна» — в планах.',img:'holo_sleep',st:'plan',s:'В планах'}];
 ch.forEach(c=>{const im=new Image();im.src='img/'+c.img+'.webp'});
