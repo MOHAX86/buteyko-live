@@ -448,6 +448,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .mega i{position:relative;color:transparent!important}.mega i::after{content:'';position:absolute;left:50%;top:var(--dot-top,.9em);width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--cor)}
 
 .badge.dotmark{width:76px;height:76px}.badge.dotmark svg{animation:none;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,90,61,.35))}.badge.dotmark .rg{transform-origin:23px 23px;animation:spin 2.4s linear infinite}.badge.dotmark:hover svg{transform:scale(1.08);transition:transform .3s}
+
+/* соцсети в подвале (20.12) */
+.socrow{display:flex;justify-content:center;gap:10px;margin:18px auto 6px;position:relative;z-index:2}.socrow a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;color:inherit;opacity:.8;transition:opacity .25s,transform .25s,color .25s}.socrow a:hover,.socrow a:focus-visible{opacity:1;transform:translateY(-2px);color:#FF5A3D}.socrow svg{width:19px;height:19px;fill:currentColor}
 </style>
 <script src="../extras.js?v=20261218b"></script>
 </head>
@@ -650,6 +653,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="bg" style="background-image:url(img/l_coast.webp);background-position:bottom"></div>
   <nav class="flinks" aria-label="Ссылки"><a href="#moduli">Модули</a><a href="#den">День</a><a href="#dyshim">Контрольная пауза</a><a href="#uprazhneniya">Упражнения</a><a href="#voprosy">С чего начать</a><a href="https://butejko.com/">butejko.com</a></nav>
   <div class="mega">buteyko<i>.</i>live</div>
+  <div class="socrow" aria-label="Соцсети"><a href="https://www.youtube.com/@buteyko-live" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a><a href="https://t.me/buteyko_live" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 2.7 11.7c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 1.9 5.8c.2.6.1.9.8.9.5 0 .8-.2 1.1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.6-1.4zM8.5 13.9l9.9-6.2c.5-.3.9-.1.6.2l-8.1 7.3-.3 3.4z"/></svg></a><a href="https://x.com/buteykolive" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8-9.2L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z"/></svg></a><a href="https://www.facebook.com/buteykolive" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6H14c-3.9 0-4.8 2.9-4.8 4.8v2.1H6.9v4h2.3v9.9H14v-9.9h3.3l.4-4H14z"/></svg></a></div>
   <p class="disc">Материалы приложения не заменяют консультацию врача и не являются медицинской услугой. Оценки по фотографиям ориентировочные. Многие приложения сделаны с помощью искусственного интеллекта, возможны ошибки — <a href="mailto:noastma@gmail.com?subject=buteyko.live">напишите нам</a>. Изображения — иллюстрации, экраны приложения могут отличаться.</p>
 </footer>
 <div class="copy"><span>© 2026 Buteyko.live</span><span>Дыши · Учись · Живи</span></div>
@@ -807,7 +811,7 @@ document.querySelectorAll('#grid9 .rv').forEach(el=>{io.observe(el);bindCursor(e
  document.addEventListener('click',e=>{if(!w.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});}
 </script>
-<script src="../music.js?v=20261219a" data-design="1"></script>
+<script src="../music.js?v=20261220a" data-design="1"></script>
 <!-- Cloudflare Web Analytics (аккаунт Алика, без cookie) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8a8bd8768b614edfbdd0909cc472946b"}'></script>
 </body>
