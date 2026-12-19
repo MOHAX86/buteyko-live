@@ -43,7 +43,8 @@ main,footer{position:relative;z-index:1}
 #intro.done{opacity:0;visibility:hidden}
 #intro .lg{position:relative;width:min(560px,82vw)}
 #intro .lg svg{display:block;width:100%;height:auto;overflow:visible}
-#intro .lg .star{transform-box:fill-box;transform-origin:50% 50%;animation:starin .7s cubic-bezier(.2,1.4,.4,1) both}
+#intro .lg .star{transform-box:fill-box;transform-origin:50% 50%;animation:starin .7s cubic-bezier(.2,1.4,.4,1) both,beat 1.05s ease-in-out 1.7s both}
+@keyframes beat{0%{transform:none}14%{transform:scale(1.55)}28%{transform:none}44%{transform:scale(1.4)}60%{transform:none}100%{transform:none}}
 #intro .lg .arms{transform-box:view-box;transform-origin:var(--ox) var(--oy);animation:armsin 1s cubic-bezier(.22,1,.36,1) .35s both}
 #intro .lg .word{clip-path:inset(0 100% 0 0);animation:wordin .8s cubic-bezier(.65,0,.35,1) .85s both}
 #intro .lg .burst{position:absolute;left:var(--bx);top:var(--by);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FF6A3D 45%,transparent 70%);box-shadow:0 0 40px 14px rgba(255,106,61,.55);animation:burst 1.4s ease-out both;pointer-events:none}
@@ -361,7 +362,7 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
 <script src="../extras.js?v=20261218b"></script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><span class="ln"></span><div class="lg" id="introLg"></div></div>
+<div id="intro" aria-hidden="true"><div class="lg" id="introLg"></div></div>
 <script>
 /* Логотип: звезда-точка вспыхивает первой, из неё раскручиваются дуги галактики, потом проявляется надпись. */
 (function(){
@@ -369,11 +370,11 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=Date.now(),closed=false;
  function close(){if(closed)return;closed=true;intro.classList.add('done')}
  if(reduce){close();return}
- setTimeout(close,3600);
+ setTimeout(close,4200);
  window.__logoSvg=fetch(LOGO).then(function(r){return r.text()});
  window.__logoSvg.then(function(t){
   box.innerHTML=t.slice(t.indexOf('<svg'));var sv=box.querySelector('svg');sv.removeAttribute('width');sv.removeAttribute('height');sv.setAttribute('aria-hidden','true');
-  var g=sv.children,mark=g[0],word=g[1],arms=mark.children[0],star=mark.children[1],NS='http://www.w3.org/2000/svg';
+  var g=sv.querySelectorAll(':scope > g'),mark=g[0],word=g[1],arms=mark.children[0],star=mark.children[1],NS='http://www.w3.org/2000/svg';
   var wa=document.createElementNS(NS,'g');wa.setAttribute('class','arms');mark.insertBefore(wa,arms);wa.appendChild(arms);
   star.setAttribute('class','star');word.setAttribute('class','word');
   var sr=star.getBoundingClientRect(),vr=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal;
@@ -381,7 +382,7 @@ footer{padding:120px 0 30px;text-align:center;overflow:hidden}
   wa.style.setProperty('--ox',(cx/vr.width*vb.width)+'px');wa.style.setProperty('--oy',(cy/vr.height*vb.height)+'px');
   box.style.setProperty('--bx',cx+'px');box.style.setProperty('--by',cy+'px');
   box.insertAdjacentHTML('beforeend','<i class="burst"></i><i class="wave"></i>');
-  setTimeout(close,2100);
+  setTimeout(close,2950);
  }).catch(function(){box.innerHTML='<img src="'+LOGO+'" alt="" style="width:100%">';setTimeout(close,1500)});
 })();
 </script>
