@@ -510,6 +510,11 @@ a.mod{transition:transform .2s}a.mod:hover{transform:translateY(-2px)}
 
 /* соцсети в подвале (20.12) */
 .socrow{display:flex;justify-content:center;gap:10px;margin:18px auto 6px;position:relative;z-index:2}.socrow a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;color:inherit;opacity:.8;transition:opacity .25s,transform .25s,color .25s}.socrow a:hover,.socrow a:focus-visible{opacity:1;transform:translateY(-2px);color:#FF5A3D}.socrow svg{width:19px;height:19px;fill:currentColor}
+
+/* картинки дня (20.12) */
+.fr .fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1%,-1%)}}
+@media(prefers-reduced-motion:reduce){.fr .fimg{animation:none}}
 </style>
 <script src="../extras.js?v=20261218b"></script>
 </head>
@@ -790,7 +795,9 @@ const TOD=[
  {v:'lens',pos:'50% 50%',f:'saturate(1.05) brightness(1.08)',tone:'linear-gradient(180deg,rgba(0,0,0,0),rgba(210,245,255,.18))',hz:'linear-gradient(180deg,rgba(255,255,255,0),rgba(236,250,255,.7))'},
  {v:'earth',pos:'50% 12%',f:'saturate(.6) brightness(.45) hue-rotate(10deg)',tone:'linear-gradient(180deg,rgba(3,10,32,.6) 0%,rgba(10,32,74,.4) 100%)',sun:[80,20,'radial-gradient(circle,#fff 0 7%,rgba(220,232,255,.35) 11%,rgba(220,232,255,0) 45%)'],hz:'linear-gradient(180deg,rgba(14,34,74,0),rgba(14,34,74,.8))',night:1}];
 let stageOn=false;
-const frame=i=>{const c=ch[i],p=TOD[i];let st='';if(p.night)for(let k=0;k<54;k++)st+='<i class="fst" style="left:'+((k*37.3)%100)+'%;top:'+((k*53.7)%62)+'%;opacity:'+(.35+(k%5)*.13)+';animation-delay:-'+(k%7)*.4+'s"></i>';
+// 20.12: картинки дня — серия ChatGPT (фото неба), вместо видео со значком
+const frame=i=>{const c=ch[i];return '<div class="fr"><img class="fimg" src="media/day_'+c.ic+'.jpg" alt="" loading="lazy"></div>'};
+const frameOld=i=>{const c=ch[i],p=TOD[i];let st='';if(p.night)for(let k=0;k<54;k++)st+='<i class="fst" style="left:'+((k*37.3)%100)+'%;top:'+((k*53.7)%62)+'%;opacity:'+(.35+(k%5)*.13)+';animation-delay:-'+(k%7)*.4+'s"></i>';
     return '<div class="fr"><video class="fsky" muted loop playsinline preload="none" poster="media/'+p.v+'.webp" data-src="media/'+p.v+'.mp4" style="object-position:'+p.pos+';filter:'+p.f+'"></video><span class="tone" style="background:'+p.tone+'"></span>'+st
    +(p.sun?'<span class="sun" style="left:'+p.sun[0]+'%;top:'+p.sun[1]+'%;background:'+p.sun[2]+'"></span>':'')
    +'<span class="haze" style="background:'+p.hz+'"></span><span class="fic">'+IC[c.ic]+'</span></div>'};
