@@ -446,6 +446,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 /* круглая точка в большой надписи (19.12) */
 .mega i{position:relative;color:transparent!important}.mega i::after{content:'';position:absolute;left:50%;top:var(--dot-top,.9em);width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--cor)}
+
+.badge.dotmark{width:76px;height:76px}.badge.dotmark svg{animation:none;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,90,61,.35))}.badge.dotmark .rg{transform-origin:23px 23px;animation:spin 2.4s linear infinite}.badge.dotmark:hover svg{transform:scale(1.08);transition:transform .3s}
 </style>
 <script src="../extras.js?v=20261218b"></script>
 </head>
@@ -581,10 +583,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <p class="line wide" style="font-size:clamp(14px,1.6vw,20px);margin-bottom:10px">приложение</p>
     <p class="line wide">пошаговая программа</p>
     <h2 class="big serif">в телефоне</h2>
-    <a class="badge" href="https://butejko.com/?app=1&theme=nature" aria-label="Открыть приложение на компьютере">
-      <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="cp2" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-family="Manrope" font-size="12.5" font-weight="700" letter-spacing="3.4" fill="#fff"><textPath href="#cp2">ОТКРЫТЬ НА КОМПЬЮТЕРЕ · БЕСПЛАТНО · </textPath></text></svg>
-      <b><svg width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>
-    </a>
+    <a class="badge dotmark" href="https://butejko.com/?app=1&theme=nature" aria-label="Открыть приложение на компьютере"><svg viewBox="0 0 46 46" aria-hidden="true"><circle class="rg" cx="23" cy="23" r="16" fill="none" stroke="#FF5A3D" stroke-width="3" stroke-linecap="round" stroke-dasharray="80 20.5"/><circle cx="23" cy="23" r="6.5" fill="#FF5A3D"/></svg></a>
   </div>
   <div class="stack">
     <article class="sc"><span class="num serif">01</span>
