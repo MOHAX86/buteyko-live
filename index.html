@@ -227,16 +227,11 @@ const dlg=$('#dlg');
 function openM(k){const t=T[lang];$('#dt').textContent=t[({about:'about_t',method:'method_t',privacy:'priv_t',terms:'terms_t'})[k]];$('#db').innerHTML=t[({about:'about',method:'method',privacy:'priv',terms:'terms'})[k]].map(p=>'<p>'+p+'</p>').join('');dlg.showModal()}
 $$('[data-open]').forEach(b=>b.onclick=()=>openM(b.dataset.open));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-/* музыка: мягкий «вдох-выдох» из генерируемых звуков, без файлов */
-let ac=null,master=null,nodes=[];
-function musicOn(){
- ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
- master=ac.createGain();master.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;master.connect(lp);lp.connect(ac.destination);
- const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=1/14;lg.gain.value=.05;lfo.connect(lg);lg.connect(master.gain);lfo.start();nodes=[lfo];
- [110,164.81,220,277.18,329.63].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-2)*4;g.gain.value=.16/(1+i*.4);o.connect(g);g.connect(master);o.start();nodes.push(o)});
- master.gain.setTargetAtTime(.08,ac.currentTime,1.5);
-}
-function musicOff(){if(!master)return;master.gain.setTargetAtTime(0,ac.currentTime,.4);const n=nodes;nodes=[];setTimeout(()=>n.forEach(o=>{try{o.stop()}catch(e){}}),1500)}
+/* музыка: «Небо 1» (запись Елены), по просьбе Виталия 20.12 вместо генерируемого гула */
+const bgm=new Audio('music/nebo-1.mp3');bgm.loop=true;bgm.preload='none';let fadeT=null;
+function fade(to,ms,done){clearInterval(fadeT);const from=bgm.volume,st=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);bgm.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)}
+function musicOn(){bgm.volume=0;bgm.play().then(()=>fade(.55,1500)).catch(()=>{})}
+function musicOff(){fade(0,500,()=>bgm.pause())}
 /* звоночек m3 (Елена, выбор Алика 17.12): один раз за визит подсказывает, что можно включить музыку.
    Браузер не даёт звук до первого действия посетителя: тогда звоночек звучит при первом касании или клике. */
 (function(){let done=false;try{done=sessionStorage.getItem('buteyko-live-bell')==='1'}catch(e){}if(done)return;
