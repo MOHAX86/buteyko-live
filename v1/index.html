@@ -443,6 +443,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ml-mk{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--vio)}
 .ml-mk .ml-lk{width:13px;height:13px}
 @media(max-width:600px){.mall{margin:8px}.ml-mt{padding:16px}.ml-mi{width:46px;height:46px}}
+
+/* круглая точка в большой надписи (19.12) */
+.mega i{position:relative;color:transparent!important}.mega i::after{content:'';position:absolute;left:50%;top:var(--dot-top,.9em);width:.17em;height:.17em;margin-left:-.085em;border-radius:50%;background:var(--cor)}
 </style>
 <script src="../extras.js?v=20261218b"></script>
 </head>
