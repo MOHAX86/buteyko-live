@@ -464,7 +464,7 @@ footer{padding:60px 0 30px;text-align:center;border-top:2px dashed rgba(20,33,61
     <div class="sh rv"><span class="num">03 · прямо здесь</span><h2>Измерьте контрольную паузу по Бутейко (КП)</h2><p class="sub2">Узнайте уровень вашего здоровья</p></div>
     <div class="bgrid">
       <div class="bcircle rv" id="bcirc" aria-hidden="true" data-ph="0">
-        <svg viewBox="0 0 400 400"><circle class="ring2" cx="200" cy="200" r="196"/><circle class="prog" id="bprog" cx="200" cy="200" r="184" pathLength="100"/><g class="bodyc" id="ring"><circle class="fillc" cx="200" cy="200" r="170"/><circle class="ink1" cx="200" cy="200" r="170"/><circle class="ink2" cx="201" cy="199" r="168.5"/></g><g class="puffs"><circle cx="200" cy="40" r="5"/><circle cx="214" cy="26" r="3.5"/><circle cx="226" cy="14" r="2.5"/></g></svg>
+        <svg viewBox="0 0 400 400"><circle class="prog" id="bprog" cx="200" cy="200" r="184" pathLength="100"/><g class="bodyc" id="ring"><circle class="fillc" cx="200" cy="200" r="170"/><circle class="ink1" cx="200" cy="200" r="170"/><circle class="ink2" cx="201" cy="199" r="168.5"/></g><g class="puffs"><circle cx="200" cy="40" r="5"/><circle cx="214" cy="26" r="3.5"/><circle cx="226" cy="14" r="2.5"/></g></svg>
         <div class="word" id="bword">лёгкий вдох<small>носом</small></div>
         <div class="phs" id="bphs"><span class="on">вдох</span><span>выдох</span><span>пауза</span></div>
       </div>
@@ -618,7 +618,7 @@ show(0,false);
 
 // breathing circle: лёгкий вдох 2 с · расслабленный выдох 3 с · пауза 3 с
 const ring=$('#ring'),bw=$('#bword'),bc=$('#bcirc'),bp=$('#bprog'),bph=[...document.querySelectorAll('#bphs span')];
-const phases=[['лёгкий вдох','носом',2000,1],['спокойный выдох','расслабьтесь',3000,.86],['пауза','тихо',3000,.86]];let ph=0;
+const phases=[['лёгкий вдох','носом',4000,1],['спокойный выдох','расслабьтесь',6000,.86],['пауза','тихо',4000,.86]];let ph=0;
 const breathe=()=>{const p=phases[ph];bw.innerHTML=p[0]+'<small>'+p[1]+'</small>';bc.dataset.ph=ph;bph.forEach((x,i)=>x.classList.toggle('on',i===ph));
   bp.style.transition='none';bp.style.strokeDashoffset=100;bp.getBoundingClientRect();bp.style.transition='stroke-dashoffset '+p[2]+'ms linear';bp.style.strokeDashoffset=0;
   if(!reduce){ring.style.transition='transform '+p[2]+'ms cubic-bezier(.45,0,.55,1)';ring.style.transform='scale('+p[3]+')'}
