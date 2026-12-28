@@ -1,5 +1,6 @@
 /* buteyko.live · статистика (22.12.2026)
    1) блок виджетов перед подвалом: сколько людей, рост, посещения, популярные модули
+   1а) крупный счётчик людей на первом экране, раз в 9 секунд «пересчитывает» цифры
    2) счётчик посещений и нажатий на модули: только суммы за день на butejko.com, без cookie и имён
    3) Microsoft Clarity: загружается ТОЛЬКО после «Разрешить». Пока CLARITY пуст, ничего не спрашивает. */
 (function(){
@@ -10,16 +11,16 @@ if(local)API=new URLSearchParams(location.search).get('api')||API;
 var L=(document.documentElement.lang||'ru').slice(0,2);
 var T={
 ru:{h:'Нас становится больше',people:'в приложении',growth:'Рост за 12 недель',visits:'Посещения сайта за 30 дней',wait:'Считаем с 22 декабря. График появится через несколько дней.',top:'Популярные модули',topwait:'Рейтинг появится, когда наберутся первые открытия.',
- pitanie:'Питание',odezhda:'Одежда',zhilye:'Жильё',son:'Сон',cnt:function(n){return '<b>'+f(n)+'</b> '+pl(n,['человек','человека','человек'])+' уже в приложении'},
+ pitanie:'Питание',odezhda:'Одежда',zhilye:'Жильё',son:'Сон',
  c:'Можно записывать, как пользуются этой страницей? Клики и прокрутка помогают нам её улучшать. Данные получает Microsoft Clarity.',yes:'Разрешить',no:'Нет',again:'Настройки статистики'},
 en:{h:'Our community is growing',people:'in the app',growth:'Growth over 12 weeks',visits:'Site visits, last 30 days',wait:'Counting since 22 December. The chart will appear in a few days.',top:'Popular modules',topwait:'The ranking will appear after the first openings.',
- pitanie:'Nutrition',odezhda:'Clothing',zhilye:'Home',son:'Sleep',cnt:function(n){return '<b>'+f(n)+'</b> '+(n===1?'person is':'people are')+' already in the app'},
+ pitanie:'Nutrition',odezhda:'Clothing',zhilye:'Home',son:'Sleep',
  c:'May we record how this page is used? Clicks and scrolling help us improve it. The data goes to Microsoft Clarity.',yes:'Allow',no:'No',again:'Statistics settings'},
 de:{h:'Wir werden mehr',people:'in der App',growth:'Wachstum in 12 Wochen',visits:'Besuche der Website, 30 Tage',wait:'Wir zählen seit dem 22. Dezember. Das Diagramm erscheint in einigen Tagen.',top:'Beliebte Module',topwait:'Die Rangliste erscheint nach den ersten Aufrufen.',
- pitanie:'Ernährung',odezhda:'Kleidung',zhilye:'Wohnen',son:'Schlaf',cnt:function(n){return 'Schon <b>'+f(n)+'</b> '+(n===1?'Mensch':'Menschen')+' in der App'},
+ pitanie:'Ernährung',odezhda:'Kleidung',zhilye:'Wohnen',son:'Schlaf',
  c:'Dürfen wir aufzeichnen, wie diese Seite genutzt wird? Klicks und Scrollen helfen uns, sie zu verbessern. Die Daten erhält Microsoft Clarity.',yes:'Erlauben',no:'Nein',again:'Statistik-Einstellungen'},
 uk:{h:'Нас стає більше',people:'у застосунку',growth:'Зростання за 12 тижнів',visits:'Відвідування сайту за 30 днів',wait:'Рахуємо з 22 грудня. Графік з’явиться за кілька днів.',top:'Популярні модулі',topwait:'Рейтинг з’явиться після перших відкриттів.',
- pitanie:'Харчування',odezhda:'Одяг',zhilye:'Житло',son:'Сон',cnt:function(n){return '<b>'+f(n)+'</b> '+pl(n,['людина','людини','людей'])+' уже в застосунку'},
+ pitanie:'Харчування',odezhda:'Одяг',zhilye:'Житло',son:'Сон',
  c:'Чи можна записувати, як користуються цією сторінкою? Кліки й прокручування допомагають нам її покращувати. Дані отримує Microsoft Clarity.',yes:'Дозволити',no:'Ні',again:'Налаштування статистики'}};
 var X=T[L]||T.ru;
 function loc(){return L==='uk'?'uk-UA':L}
@@ -53,6 +54,12 @@ css.textContent=
 '.bst-t[hidden]{display:none}.bst ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bst li{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;font-size:15px;transform:none}'+
 '.bst li i{display:block;height:10px;border-radius:0 4px 4px 0;background:#7FD1B9;min-width:3px}'+
 '@media(max-width:760px){.bst-g{grid-template-columns:1fr}}'+
+'.bct{position:absolute;z-index:3;right:clamp(20px,3vw,44px);bottom:84px;width:clamp(190px,19vw,270px);aspect-ratio:1.12;box-sizing:border-box;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:32px;text-align:center;color:#fff;background:rgba(20,33,61,.54);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}'+
+'.bct b{display:flex;font:800 clamp(84px,9vw,132px)/.9 Manrope,system-ui,sans-serif;letter-spacing:-.04em}.bct i{font-style:normal;display:inline-block;min-width:.6em;text-align:center;transition:opacity .15s,transform .15s}.bct i.go{opacity:.72;transform:translateY(-3px)}'+
+'.bct span{font:600 clamp(16px,1.4vw,19px)/1.25 Manrope,system-ui,sans-serif;text-shadow:none}'+
+'.scene .bct{right:2.2%;top:31%;bottom:auto;width:19%;min-width:170px;border-radius:28px 34px 26px 38px/36px 24px 34px 28px;background:rgba(255,253,248,.72);border:2.5px solid #14213D;color:#14213D}body.is-night .scene .bct{background:rgba(20,33,61,.62);border-color:#FFF1C9;color:#FFF1C9}.scene .bct b{line-height:1}.scene .bct b,.scene .bct span{font-family:Neucha,Manrope,cursive;font-weight:400}.scene .bct span{font-size:clamp(18px,1.8vw,24px)}'+
+'.frame.hero .hero-low{padding-bottom:78px}@media(min-width:821px){.frame.hero .bct{width:clamp(180px,14vw,210px);bottom:66px;aspect-ratio:1.3;gap:6px;border-radius:26px}.frame.hero .bct b{font-size:clamp(80px,7vw,104px)}}'+
+'@media(max-width:820px){.bct,.scene .bct{position:static;width:fit-content;max-width:100%;aspect-ratio:auto;flex-direction:row;gap:14px;margin:18px 0 0;padding:10px 20px 10px 16px;border-radius:24px;text-align:left}.hero>.in .bct{margin-inline:auto}.hero-low.wrap .bct{background:#FFFDF8;border:2.5px solid #14213D;color:#14213D;border-radius:22px 28px 20px 26px}.hero-low.wrap .bct b,.hero-low.wrap .bct span{font-family:Neucha,Manrope,cursive;font-weight:400}.hero-low.wrap .bct span{font-size:21px}.bct b{font-size:64px}.bct span{max-width:7.5em;font-size:17px}}'+
 '.bsc{position:fixed;z-index:9999;left:50%;bottom:68px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:18px 20px;border-radius:20px;background:#fff;color:#14213D;box-shadow:0 18px 50px rgba(20,33,61,.35);font:500 15px/1.45 Manrope,system-ui,sans-serif}'+
 '.bsc p{margin:0 0 14px;color:#14213D}.bsc div{display:flex;gap:10px}.bsc button{flex:1;min-height:44px;border-radius:99px;border:2px solid #14213D;background:#fff;color:#14213D;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}'+
 '.bsc-r{display:block;margin:10px auto;padding:10px;border:0;background:none;color:inherit;font:500 13px Manrope,system-ui,sans-serif;text-decoration:underline;opacity:.75;cursor:pointer;position:relative;z-index:2}';
@@ -75,6 +82,27 @@ function plot(host,rows,kind){
 }
 function card(g,title){var c=document.createElement('div');c.className='bst-c';if(title){var h=document.createElement('h4');h.textContent=title;c.appendChild(h)}g.appendChild(c);return c}
 function note(c,t){var p=document.createElement('p');p.textContent=t;c.appendChild(p)}
+/* подпись к числу: «33 человека в приложении» */
+function who(n){return (L==='de'?(n===1?'Mensch':'Menschen'):L==='en'?(n===1?'person':'people'):pl(n,L==='uk'?['людина','людини','людей']:['человек','человека','человек']))+' '+X.people.replace(' ','\u00a0')}
+function big(s){
+  var top=document.getElementById('top');if(!top||!s||!(s.people>0)||top.querySelector('.bct'))return;
+  var el=document.createElement('div'),n=f(s.people);el.className='bct';el.setAttribute('data-blt','1');el.setAttribute('role','img');el.setAttribute('aria-label',n+' '+who(s.people));
+  el.innerHTML='<b>'+n.split('').map(function(c){return '<i>'+c+'</i>'}).join('')+'</b><span>'+who(s.people)+'</span>';
+  var low=top.querySelector('.hero-low'),scene=top.querySelector('.scene .art'),phone=matchMedia('(max-width:820px)');
+  function place(){
+    var acts=top.querySelector('.ctas,.actions');
+    if(phone.matches)acts.parentNode.insertBefore(el,acts.nextSibling);
+    else(scene||low||top).appendChild(el)}
+  place();phone.addEventListener('change',place);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ds=[].filter.call(el.querySelectorAll('i'),function(i){return /\d/.test(i.textContent)}),end=ds.map(function(i){return i.textContent}),seen=false,busy=false;
+  function spin(){
+    if(busy||!seen||document.hidden)return;busy=true;var k=0;
+    var h=setInterval(function(){k++;ds.forEach(function(d,i){var done=k>=10+i*5;d.textContent=done?end[i]:Math.floor(Math.random()*10);d.classList.toggle('go',!done)});
+      if(k>=10+(ds.length-1)*5){clearInterval(h);busy=false}},70)}
+  new IntersectionObserver(function(r){var was=seen;seen=r[r.length-1].isIntersecting;if(seen&&!was)spin()}).observe(el);
+  setInterval(spin,9000);
+}
 function widgets(s){
   var foot=document.querySelector('footer');if(!foot||!s||!(s.people>0))return;
   var box=document.createElement('section');box.className='bst';box.id='statistika';box.setAttribute('data-blt','1');box.setAttribute('data-nav-theme','ink');box.setAttribute('aria-label',X.h);
@@ -92,7 +120,6 @@ function widgets(s){
   var t=card(g,X.top),open=['pitanie','odezhda','zhilye','son'].map(function(k){return [k,s.modules[k]||0]}).sort(function(a,b){return b[1]-a[1]}),sum=open.reduce(function(q,m){return q+m[1]},0);
   if(sum<20)note(t,X.topwait);else{var ol=document.createElement('ol');open.forEach(function(m){var li=document.createElement('li');li.innerHTML='<span>'+X[m[0]]+'</span><span><i style="width:'+m[1]/open[0][1]*100+'%"></i></span><b>'+f(m[1])+'</b>';ol.appendChild(li)});t.appendChild(ol)}
   foot.parentNode.insertBefore(box,foot);
-  var c=document.querySelector('.blt-cnt span');if(c&&!c.querySelector('b'))c.innerHTML=X.cnt(s.people);
 }
 
 /* Clarity: только с согласия, выбор можно изменить */
@@ -114,6 +141,6 @@ function clarityInit(){
   var c=choice();if(c==='yes')startClarity();else if(c!=='no')ask();
   var foot=document.querySelector('footer'),r=document.createElement('button');r.type='button';r.className='bsc-r';r.setAttribute('data-blt','1');r.textContent=X.again;r.onclick=ask;(foot||document.body).appendChild(r);
 }
-function run(){clarityInit();if(!document.querySelector('.mall'))return;data.then(widgets)}
+function run(){clarityInit();if(!document.querySelector('.mall'))return;data.then(function(s){big(s);widgets(s)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
