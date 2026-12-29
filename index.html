@@ -26,10 +26,31 @@ body{margin:0;min-height:100svh;background:var(--ink);color:var(--air);font:16px
 body.leaving{opacity:0}
 .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 70% at 50% 0%,#22355F 0%,var(--ink) 62%)}
 .halo{position:absolute;left:50%;top:46%;width:min(1100px,120vw);aspect-ratio:1;transform:translate(-50%,-50%) scale(.82);border-radius:50%;background:radial-gradient(closest-side,rgba(127,209,185,.26),rgba(255,106,61,.10) 45%,transparent 72%);opacity:.5;animation:breathe 14s ease-in-out infinite}
+/* Зима (декабрь–февраль): снег, иней, гирлянда. Включается сама по дате, см. сценарий внизу. */
+.zima .bg{background:radial-gradient(90% 70% at 50% 0%,#2C4A7C 0%,#1A2B52 38%,var(--ink) 70%)}
+.zima .halo{background:radial-gradient(closest-side,rgba(190,225,255,.30),rgba(127,209,185,.10) 45%,transparent 72%)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none}
+.zima #snow{display:block}
+.garland{display:none;position:absolute;left:0;right:0;top:0;height:clamp(58px,8.5vw,118px);z-index:6;pointer-events:none;background:url(img/zima_girlyanda.webp) top center/auto 100% repeat-x;filter:drop-shadow(0 6px 10px rgba(5,10,30,.45))}
+.zima .garland{display:block}
+/* северное сияние за заголовком, как в макете */
+.zima .bg::before,.zima .bg::after{content:"";position:absolute;top:6%;width:46vw;height:42vh;border-radius:50%;filter:blur(46px);opacity:.5;animation:aur 14s ease-in-out infinite alternate;pointer-events:none}
+.zima .bg::before{left:-12vw;background:radial-gradient(closest-side,rgba(80,230,170,.55),rgba(60,160,200,.18) 60%,transparent);transform:rotate(-18deg)}
+.zima .bg::after{right:-12vw;background:radial-gradient(closest-side,rgba(90,235,180,.5),rgba(80,140,220,.16) 60%,transparent);transform:rotate(18deg);animation-delay:-7s}
+@keyframes aur{from{opacity:.28}to{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.zima .bg::before,.zima .bg::after{animation:none}}
+.zima .top{padding-top:clamp(44px,6.4vw,86px)}
+.zima .card::before{content:"";position:absolute;left:8px;right:8px;top:-13px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M4 12C4 4 20 2 40 4C70 0 110 1 150 2C200 0 250 1 270 4C290 3 297 7 296 12C296 17 288 15 284 13C278 19 268 20 262 13C240 16 220 12 200 14C192 21 180 21 174 14C140 16 110 12 90 14C84 20 72 20 66 14C50 16 30 13 18 14C12 18 4 17 4 12Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(10,20,50,.35));z-index:2}
+.zima footer{position:relative;margin-top:clamp(96px,17vw,250px);border-top-color:transparent;background:linear-gradient(rgba(214,230,250,.16),rgba(20,33,61,.4) 70%)}
+.zima footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:clamp(92px,23vw,330px);background:url(img/zima_sugroby.webp) bottom center/max(100%,720px) auto no-repeat;pointer-events:none}
+.zima .after{position:relative;z-index:1}
+.zima .go{background:var(--mint);color:var(--ink)}
+#mcredit{display:none}.zima-m #mcredit{display:block}#mcredit a{color:inherit}
+@media(prefers-reduced-motion:reduce){.garland i{animation:none;opacity:.8}}
 @keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(.82);opacity:.35}50%{transform:translate(-50%,-50%) scale(1.08);opacity:.85}}
 .fade{opacity:0;transform:translateY(12px);animation:in .8s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes in{to{opacity:1;transform:none}}
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:min(1240px,calc(100% - 32px));margin:0 auto;padding:22px 0 0}
+.top{position:relative;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;width:min(1240px,calc(100% - 32px));margin:0 auto;padding:22px 0 0}
 .top .logo{grid-column:2;display:block}.top .logo img{height:46px;width:auto;display:block}
 .nav{grid-column:3;justify-self:end;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .nav button,.lang>button{font:600 14px/1 Manrope,system-ui,sans-serif;color:var(--air);background:none;border:1px solid transparent;border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;transition:background .25s,border-color .25s}
@@ -76,8 +97,8 @@ footer{margin-top:clamp(28px,5vh,56px);border-top:1px solid rgba(234,244,244,.16
 .foot{width:min(1240px,calc(100% - 32px));margin:0 auto;padding:20px 0 22px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;font-size:14px;color:rgba(234,244,244,.72)}
 .foot .l img{height:28px;display:block;margin-bottom:6px}.foot .l span{display:block}.foot .l small{display:block;opacity:.75;margin-top:2px;white-space:nowrap}.foot .l span{white-space:nowrap}.foot .l small span{display:inline}
 .foot .c{display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:center}
-.foot .c button{all:unset;cursor:pointer;color:inherit;border-bottom:1px solid transparent}
-.foot .c button:hover,.foot .c button:focus-visible{color:#fff;border-color:var(--mint)}
+.foot .c button,.foot .c a{all:unset;cursor:pointer;color:inherit;border-bottom:1px solid transparent}
+.foot .c button:hover,.foot .c button:focus-visible,.foot .c a:hover,.foot .c a:focus-visible{color:#fff;border-color:var(--mint)}
 .foot .r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .soc{display:flex;gap:8px}
 .soc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(234,244,244,.22);color:rgba(234,244,244,.78);transition:color .25s,border-color .25s,box-shadow .25s}
@@ -102,6 +123,8 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="halo"></div></div>
+<div class="garland" id="garland" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <header class="top fade">
   <a class="logo" href="#" aria-label="Buteyko Live"><img src="img/logo_oval_w.svg" alt="Buteyko Live"></a>
@@ -134,11 +157,12 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
 
 <footer>
   <div class="foot">
-    <div class="l"><img src="img/logo_oval_w.svg" alt="Buteyko Live"><span data-i="slogan"></span><small>© <span id="yr"></span> Buteyko Live</small></div>
+    <div class="l"><img src="img/logo_oval_w.svg" alt="Buteyko Live"><span data-i="slogan"></span><small>© <span id="yr"></span> Buteyko Live</small><small id="mcredit">♪ <a href="https://incompetech.com" target="_blank" rel="noopener">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></div>
     <div class="c">
       <button type="button" data-open="about" data-i="nav_about"></button>
-      <button type="button" data-open="privacy" data-i="f_priv"></button>
-      <button type="button" data-open="terms" data-i="f_terms"></button>
+      <a href="privacy/" data-doc="privacy" data-i="f_priv"></a>
+      <a href="terms/" data-doc="terms" data-i="f_terms"></a>
+      <a href="https://butejko.com/svyaz" data-doc="svyaz" data-i="f_write"></a>
     </div>
     <div class="r">
       <div class="soc">
@@ -147,7 +171,6 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
         <a href="https://x.com/buteykolive" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.5 8.6L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8-9.2L1 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z"/></svg></a>
         <a href="https://www.facebook.com/buteykolive" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6H14c-3.9 0-4.8 2.9-4.8 4.8v2.1H6.9v4h2.3v9.9H14v-9.9h3.3l.4-4H14z"/></svg></a>
       </div>
-      <a class="yt" href="https://www.youtube.com/@buteyko-live" target="_blank" rel="noopener">YouTube · @buteyko-live</a>
     </div>
   </div>
 </footer>
@@ -156,60 +179,67 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
 
 <script>
 const T={
-ru:{nav_about:'О проекте',nav_method:'О методе Бутейко',music:'Спокойная музыка',tag1:'Новая экосистема качества жизни',tag2:'Метод Бутейко · Искусственный интеллект · Человек',
+ru:{nav_about:'О проекте',nav_method:'О методе Бутейко',music:'Спокойная музыка',music_x:'Рождественская музыка',tag1:'Новая экосистема качества жизни',tag2:'Метод Бутейко · Искусственный интеллект · Человек',
 h1:'Выберите свой дизайн',sub:'Одно приложение Бутейко. Четыре разных мира.',lead:'Возможности и содержание одинаковы. Выберите оформление, которое вам ближе.',
 open:'Открыть',mine:'Ваш выбор',after:'Ваш выбор сохранится автоматически. Изменить оформление можно в любой момент с помощью кнопки <b>«Дизайн»</b>.',
-motto:'У каждого свой мир. У каждого свой ритм. У каждого своё дыхание.',slogan:'Дыши. Учись. Живи.',f_priv:'Политика конфиденциальности',f_terms:'Пользовательское соглашение',close:'Закрыть',
+motto:'У каждого свой мир. У каждого свой ритм. У каждого своё дыхание.',slogan:'Дыши. Учись. Живи.',f_priv:'Политика конфиденциальности',f_terms:'Пользовательское соглашение',f_write:'Написать нам',close:'Закрыть',
 d1:['Природа','Гармония и спокойствие','Живые пейзажи, естественные краски и плавное движение'],
 d2:['Дневник','Тепло и уют','Мир добрых иллюстраций, живых историй и маленьких открытий'],
 d3:['Космос','Глубина и бесконечность','Звёздное пространство, свет и технологии будущего'],
 d4:['Небо','Лёгкость и простор','Живое видео: полёт сквозь облака к солнцу, всё лёгкое и светлое'],about_t:'О проекте',about:['Buteyko Live собирает в одном приложении метод Бутейко и всё, что влияет на дыхание: питание, одежду, жильё, сон и образ жизни.','Методическая основа: приложение создано группой дипломированных методистов ВЛГД (К. П. Бутейко).','Модули вы выбираете сами, без одного большого курса. Новые появляются в приложении без переустановки.'],
 method_t:'О методе Бутейко',method:['Метод Бутейко учит дышать спокойно и легко, носом. Начать можно с замера контрольной паузы и упражнения 1А.','Приложение не ставит диагнозов и не назначает лечение. Материалы приложения не заменяют консультацию врача.'],
-priv_t:'Политика конфиденциальности',priv:['Эта стартовая страница не собирает персональные данные. Посещения считаются обезличенно через Cloudflare Web Analytics и нашим счётчиком (только сумма за день), без cookie. Выбранные язык и дизайн хранятся только в вашем браузере.','Политика самого приложения: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
-terms_t:'Пользовательское соглашение',terms:['Документ готовится. По вопросам пишите на noastma@gmail.com.']},
-en:{nav_about:'About',nav_method:'The Buteyko method',music:'Calm music',tag1:'A new ecosystem for quality of life',tag2:'Buteyko Method · Artificial Intelligence · People',
+priv_t:'Политика конфиденциальности',priv:['Эта стартовая страница не собирает персональные данные. Посещения считаются обезличенно через Cloudflare Web Analytics и нашим счётчиком (только сумма за день), без cookie. Выбранные язык и дизайн хранятся только в вашем браузере.'],
+terms_t:'Пользовательское соглашение',terms:[]},
+en:{nav_about:'About',nav_method:'The Buteyko method',music:'Calm music',music_x:'Christmas music',tag1:'A new ecosystem for quality of life',tag2:'Buteyko Method · Artificial Intelligence · People',
 h1:'Choose your design',sub:'One Buteyko app. Four different worlds.',lead:'Features and content are the same. Pick the look you like best.',
 open:'Open',mine:'Your choice',after:'Your choice is saved automatically. You can change the design at any time with the <b>“Design”</b> button.',
-motto:'Everyone has their own world. Their own rhythm. Their own breath.',slogan:'Breathe. Learn. Live.',f_priv:'Privacy policy',f_terms:'Terms of use',close:'Close',
+motto:'Everyone has their own world. Their own rhythm. Their own breath.',slogan:'Breathe. Learn. Live.',f_priv:'Privacy policy',f_terms:'Terms of use',f_write:'Write to us',close:'Close',
 d1:['Nature','Harmony and calm','Living landscapes, natural colours and gentle motion'],
 d2:['Diary','Warmth and comfort','A world of kind illustrations, living stories and small discoveries'],
 d3:['Cosmos','Depth and infinity','Starry space, light and the technology of the future'],
 d4:['Sky','Lightness and space','Live video: a flight through clouds towards the sun, everything light and bright'],about_t:'About the project',about:['Buteyko Live brings the Buteyko method and everything that affects breathing into one app: nutrition, clothing, home, sleep and lifestyle.','Methodological basis: the app was created by a group of certified VLGD methodists (K. P. Buteyko).','You choose the modules yourself, without one big course. New ones appear in the app without reinstalling.'],
 method_t:'The Buteyko method',method:['The Buteyko method teaches calm, easy breathing through the nose. You can start with a control pause measurement and exercise 1A.','The app does not diagnose or prescribe treatment. Its materials do not replace a doctor’s advice.'],
-priv_t:'Privacy policy',priv:['This start page collects no personal data. Visits are counted anonymously with Cloudflare Web Analytics and our own counter (daily totals only), without cookies. Your chosen language and design are stored only in your browser.','The app’s own policy: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
-terms_t:'Terms of use',terms:['This document is being prepared. Questions: noastma@gmail.com.']},
-de:{nav_about:'Über das Projekt',nav_method:'Die Buteyko-Methode',music:'Ruhige Musik',tag1:'Das neue Ökosystem für Lebensqualität',tag2:'Buteyko-Methode · Künstliche Intelligenz · Mensch',
+priv_t:'Privacy policy',priv:['This start page collects no personal data. Visits are counted anonymously with Cloudflare Web Analytics and our own counter (daily totals only), without cookies. Your chosen language and design are stored only in your browser.'],
+terms_t:'Terms of use',terms:[]},
+de:{nav_about:'Über das Projekt',nav_method:'Die Buteyko-Methode',music:'Ruhige Musik',music_x:'Weihnachtsmusik',tag1:'Das neue Ökosystem für Lebensqualität',tag2:'Buteyko-Methode · Künstliche Intelligenz · Mensch',
 h1:'Wählen Sie Ihr Design',sub:'Eine Buteyko-App. Vier verschiedene Welten.',lead:'Funktionen und Inhalte sind gleich. Wählen Sie die Gestaltung, die Ihnen besser gefällt.',
 open:'Öffnen',mine:'Ihre Wahl',after:'Ihre Wahl wird automatisch gespeichert. Das Design können Sie jederzeit mit der Schaltfläche <b>„Design“</b> ändern.',
-motto:'Jeder hat seine eigene Welt. Seinen eigenen Rhythmus. Seinen eigenen Atem.',slogan:'Atme. Lerne. Lebe.',f_priv:'Datenschutzerklärung',f_terms:'Nutzungsbedingungen',close:'Schließen',
+motto:'Jeder hat seine eigene Welt. Seinen eigenen Rhythmus. Seinen eigenen Atem.',slogan:'Atme. Lerne. Lebe.',f_priv:'Datenschutzerklärung',f_terms:'Nutzungsbedingungen',f_write:'Schreiben Sie uns',close:'Schließen',
 d1:['Natur','Harmonie und Ruhe','Lebendige Landschaften, natürliche Farben und sanfte Bewegung'],
 d2:['Tagebuch','Wärme und Geborgenheit','Eine Welt aus freundlichen Illustrationen, lebendigen Geschichten und kleinen Entdeckungen'],
 d3:['Kosmos','Tiefe und Unendlichkeit','Sternenraum, Licht und Technologie der Zukunft'],
 d4:['Himmel','Leichtigkeit und Weite','Lebendiges Video: ein Flug durch die Wolken zur Sonne, alles leicht und hell'],about_t:'Über das Projekt',about:['Buteyko Live vereint in einer App die Buteyko-Methode und alles, was die Atmung beeinflusst: Ernährung, Kleidung, Wohnen, Schlaf und Lebensstil.','Methodische Grundlage: Die App wurde von einer Gruppe diplomierter VLGD-Methodiker (K. P. Buteyko) entwickelt.','Die Module wählen Sie selbst, ohne einen großen Kurs. Neue erscheinen in der App ohne Neuinstallation.'],
 method_t:'Die Buteyko-Methode',method:['Die Buteyko-Methode lehrt ruhiges, leichtes Atmen durch die Nase. Beginnen können Sie mit der Messung der Kontrollpause und der Übung 1A.','Die App stellt keine Diagnosen und verordnet keine Behandlung. Ihre Inhalte ersetzen keinen ärztlichen Rat.'],
-priv_t:'Datenschutzerklärung',priv:['Diese Startseite erhebt keine personenbezogenen Daten. Besuche werden anonym mit Cloudflare Web Analytics und unserem eigenen Zähler (nur Tagessummen) gezählt, ohne Cookies. Gewählte Sprache und gewähltes Design werden nur in Ihrem Browser gespeichert.','Die Datenschutzerklärung der App: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
-terms_t:'Nutzungsbedingungen',terms:['Dieses Dokument wird vorbereitet. Fragen: noastma@gmail.com.']},
-uk:{nav_about:'Про проєкт',nav_method:'Про метод Бутейка',music:'Спокійна музика',tag1:'Нова екосистема якості життя',tag2:'Метод Бутейка · Штучний інтелект · Людина',
+priv_t:'Datenschutzerklärung',priv:['Diese Startseite erhebt keine personenbezogenen Daten. Besuche werden anonym mit Cloudflare Web Analytics und unserem eigenen Zähler (nur Tagessummen) gezählt, ohne Cookies. Gewählte Sprache und gewähltes Design werden nur in Ihrem Browser gespeichert.'],
+terms_t:'Nutzungsbedingungen',terms:[]},
+uk:{nav_about:'Про проєкт',nav_method:'Про метод Бутейка',music:'Спокійна музика',music_x:'Різдвяна музика',tag1:'Нова екосистема якості життя',tag2:'Метод Бутейка · Штучний інтелект · Людина',
 h1:'Оберіть свій дизайн',sub:'Один застосунок Бутейка. Чотири різні світи.',lead:'Можливості та зміст однакові. Оберіть оформлення, яке вам ближче.',
 open:'Відкрити',mine:'Ваш вибір',after:'Ваш вибір збережеться автоматично. Змінити оформлення можна будь-коли кнопкою <b>«Дизайн»</b>.',
-motto:'У кожного свій світ. У кожного свій ритм. У кожного своє дихання.',slogan:'Дихай. Навчайся. Живи.',f_priv:'Політика конфіденційності',f_terms:'Угода користувача',close:'Закрити',
+motto:'У кожного свій світ. У кожного свій ритм. У кожного своє дихання.',slogan:'Дихай. Навчайся. Живи.',f_priv:'Політика конфіденційності',f_terms:'Угода користувача',f_write:'Написати нам',close:'Закрити',
 d1:['Природа','Гармонія і спокій','Живі краєвиди, природні барви та плавний рух'],
 d2:['Щоденник','Тепло й затишок','Світ добрих ілюстрацій, живих історій і маленьких відкриттів'],
 d3:['Космос','Глибина і нескінченність','Зоряний простір, світло й технології майбутнього'],
 d4:['Небо','Легкість і простір','Живе відео: політ крізь хмари до сонця, усе легке й світле'],about_t:'Про проєкт',about:['Buteyko Live збирає в одному застосунку метод Бутейка та все, що впливає на дихання: харчування, одяг, житло, сон і спосіб життя.','Методична основа: застосунок створила група дипломованих методистів ВЛГД (К. П. Бутейко).','Модулі ви обираєте самі, без одного великого курсу. Нові з’являються в застосунку без перевстановлення.'],
 method_t:'Про метод Бутейка',method:['Метод Бутейка вчить дихати спокійно й легко, носом. Почати можна з виміру контрольної паузи та вправи 1А.','Застосунок не ставить діагнозів і не призначає лікування. Його матеріали не замінюють консультацію лікаря.'],
-priv_t:'Політика конфіденційності',priv:['Ця стартова сторінка не збирає персональних даних. Відвідування рахуються знеособлено через Cloudflare Web Analytics і нашим лічильником (лише сума за день), без cookie. Обрані мова й дизайн зберігаються лише у вашому браузері.','Політика самого застосунку: <a href="https://www.buteyko.com.ua/app/app-privacy" target="_blank" rel="noopener">buteyko.com.ua/app/app-privacy</a>.'],
-terms_t:'Угода користувача',terms:['Документ готується. Питання: noastma@gmail.com.']}};
+priv_t:'Політика конфіденційності',priv:['Ця стартова сторінка не збирає персональних даних. Відвідування рахуються знеособлено через Cloudflare Web Analytics і нашим лічильником (лише сума за день), без cookie. Обрані мова й дизайн зберігаються лише у вашому браузері.'],
+terms_t:'Угода користувача',terms:[]}};
 const CODE={ru:'RU',en:'EN',de:'DE',uk:'UA'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let lang=new URLSearchParams(location.search).get('lang')||get('buteyko-live-lang');
 if(!T[lang]){const n=(navigator.language||'ru').slice(0,2).toLowerCase();lang=T[n]?n:(n==='ua'?'uk':'ru')}
+/* Сезон: зима — декабрь, январь, февраль; рождественская музыка — с 1 декабря по 14 января.
+   Проверка в любое время года: ?zima=1 (включить) или ?zima=0 (выключить). */
+const _d=new Date(),_m=_d.getMonth(),_q=new URLSearchParams(location.search).get('zima');
+const ZIMA=_q==='1'||(_q!=='0'&&(_m===11||_m<=1));
+const XMAS=_q==='1'||(_q!=='0'&&(_m===11||(_m===0&&_d.getDate()<=14)));
+document.body.classList.toggle('zima',ZIMA);document.body.classList.toggle('zima-m',XMAS);
 function render(){
  const cur=get('buteyko-live-design');
  const t=T[lang];document.documentElement.lang=lang;
  $$('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
- $$('[data-i-label]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.iLabel]);e.title=t[e.dataset.iLabel]});
+ $$('[data-i-label]').forEach(e=>{const k=e.dataset.iLabel==='music'&&XMAS?'music_x':e.dataset.iLabel;e.setAttribute('aria-label',t[k]);e.title=t[k]});
+ $$('[data-doc]').forEach(e=>e.href=(e.dataset.doc==='svyaz'?'https://butejko.com/svyaz':e.dataset.doc+'/')+'?lang='+lang);
  $('#after').innerHTML=t.after;$('#langcur').textContent=CODE[lang];
  $$('#langl button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.l===lang)));
  $('#grid').innerHTML=['1','2','3','4'].map(v=>{const d=t['d'+v];return '<a class="card" data-v="'+v+'" href="v'+v+'/index.html?lang='+lang+'"'+(v===cur?' aria-current="true"':'')+'><div class="shot"><img src="img/prev'+v+'.webp?v=4" alt="'+d[0]+'" loading="eager"><span class="mine">'+t.mine+'</span></div><div class="txt"><h2>'+d[0]+'</h2><p class="acc">'+d[1]+'</p><p>'+d[2]+'</p><span class="go">'+t.open+'</span></div></a>'}).join('');
@@ -231,9 +261,13 @@ function openM(k){const t=T[lang];$('#dt').textContent=t[({about:'about_t',metho
 $$('[data-open]').forEach(b=>b.onclick=()=>openM(b.dataset.open));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 /* музыка: «Небо 1» (запись Елены), по просьбе Виталия 20.12 вместо генерируемого гула */
-const bgm=new Audio('music/nebo-1.mp3');bgm.loop=true;bgm.preload='none';let fadeT=null;
+/* Рождество: три дорожки Кевина Маклауда (incompetech.com, CC BY 4.0) по кругу; подпись стоит в подвале */
+const XT=['music/xmas-1.mp3','music/xmas-2.mp3','music/xmas-3.mp3'];let xi=0;
+const bgm=new Audio(XMAS?XT[0]:'music/nebo-1.mp3');bgm.loop=!XMAS;
+if(XMAS)bgm.addEventListener('ended',()=>{xi=(xi+1)%XT.length;bgm.src=XT[xi];bgm.play().catch(()=>{})});
+bgm.preload='none';let fadeT=null;
 function fade(to,ms,done){clearInterval(fadeT);const from=bgm.volume,st=Date.now();fadeT=setInterval(()=>{const k=Math.min(1,(Date.now()-st)/ms);bgm.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);done&&done()}},40)}
-function musicOn(){bgm.volume=0;bgm.play().then(()=>fade(.55,1500)).catch(()=>{})}
+function musicOn(){bgm.volume=0;bgm.play().then(()=>fade(XMAS?.8:.55,1500)).catch(()=>{})}
 function musicOff(){fade(0,500,()=>bgm.pause())}
 /* звоночек m3 (Елена, выбор Алика 17.12): один раз за визит подсказывает, что можно включить музыку.
    Браузер не даёт звук до первого действия посетителя: тогда звоночек звучит при первом касании или клике. */
@@ -244,6 +278,16 @@ function musicOff(){fade(0,500,()=>bgm.pause())}
  const onFirst=e=>{if(done||(e.target.closest&&e.target.closest('#mus,.card')))return;tryPlay().catch(()=>{});off()};
  const off=()=>['pointerdown','keydown'].forEach(t=>document.removeEventListener(t,onFirst,true));
  tryPlay().catch(()=>['pointerdown','keydown'].forEach(t=>document.addEventListener(t,onFirst,true)));
+})();
+/* снег и гирлянда */
+if(ZIMA)(function(){
+ const c=$('#snow'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,fl=[],raf=0,last=0;
+ const mk=top=>{const big=Math.random()<.16,r=big?3+Math.random()*2.6:.8+Math.random()*2.2;return{x:Math.random()*W,y:top?-10:Math.random()*H,r:r,v:16+r*11+Math.random()*14,a:big?.16+Math.random()*.16:.3+Math.random()*.55,p:Math.random()*6.3,s:.4+Math.random()*.9}};
+ function size(){const k=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);const want=Math.min(240,Math.round(W*H/6000));while(fl.length<want)fl.push(mk(false));fl.length=want;if(still)draw(0)}
+ function draw(dt){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const f of fl){f.y+=f.v*dt;f.p+=f.s*dt;f.x+=(Math.sin(f.p)*14+6)*dt;if(f.x>W+8)f.x=-8;if(f.y>H+10)Object.assign(f,mk(true));x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()}}
+ function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;draw(dt);raf=requestAnimationFrame(tick)}
+ size();addEventListener('resize',size);
+ if(!still){raf=requestAnimationFrame(tick);document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=0;raf=requestAnimationFrame(tick)}})}
 })();
 $('#mus').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);on?musicOn():musicOff()};
 </script>
