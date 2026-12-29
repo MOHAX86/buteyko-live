@@ -43,6 +43,8 @@ body.leaving{opacity:0}
 .zima .card::before{content:"";position:absolute;left:8px;right:8px;top:-13px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M4 12C4 4 20 2 40 4C70 0 110 1 150 2C200 0 250 1 270 4C290 3 297 7 296 12C296 17 288 15 284 13C278 19 268 20 262 13C240 16 220 12 200 14C192 21 180 21 174 14C140 16 110 12 90 14C84 20 72 20 66 14C50 16 30 13 18 14C12 18 4 17 4 12Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(10,20,50,.35));z-index:2}
 .zima footer{position:relative;margin-top:clamp(96px,17vw,250px);border-top-color:transparent;background:linear-gradient(rgba(214,230,250,.16),rgba(20,33,61,.4) 70%)}
 .zima footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:clamp(92px,23vw,330px);background:url(img/zima_sugroby.webp) bottom center/max(100%,720px) auto no-repeat;pointer-events:none}
+/* телефон: левый и правый край картинки рядом, чтобы были видны ёлки */
+@media(max-width:719px){.zima footer{margin-top:140px}.zima footer::before,.zima footer::after{content:"";position:absolute;bottom:calc(100% - 2px);height:143px;pointer-events:none;background:url(img/zima_sugroby.webp) left bottom/620px auto no-repeat}.zima footer::before{left:0;right:calc(50% - 40px)}.zima footer::after{left:calc(50% - 40px);right:0;background-position:right bottom;-webkit-mask-image:linear-gradient(90deg,transparent,#000 80px);mask-image:linear-gradient(90deg,transparent,#000 80px)}}
 .zima .after{position:relative;z-index:1}
 .zima .go{background:var(--mint);color:var(--ink)}
 #mcredit{display:none}.zima-m #mcredit{display:block}#mcredit a{color:inherit}
