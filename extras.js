@@ -125,6 +125,9 @@ function run(){
       m.addedNodes.forEach(function(n){if(!(n.nodeType===1&&n.closest&&n.closest('[data-blt]')))trNode(n)});
     })}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
   }
+  /* год в подвале меняется сам (31.12.2026) */
+  var y=new Date().getFullYear(),w=document.createTreeWalker(document.body,4),n;
+  while(y>2026&&(n=w.nextNode()))if(n.nodeValue.indexOf('© 2026')>=0)n.nodeValue=n.nodeValue.replace('© 2026','© '+y);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
