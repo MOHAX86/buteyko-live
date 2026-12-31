@@ -773,7 +773,7 @@ go.addEventListener('click',()=>{
 
 // exercises
 const ex=[['1A','В положении сидя'],['1B','Во время ходьбы'],['1C','Лёгкий бег'],['2A','Редуцированное дыхание сидя'],['2B','Пауза и редуцированное дыхание'],['2C','При ходьбе'],['3A','Осанка'],['3B','Осанка при ходьбе'],['3C','Постепенное расслабление']];
-$('#grid9').innerHTML=ex.map(e=>'<a class="xc rv" data-cursor="НАЧАТЬ УПРАЖНЕНИЕ · " href="https://butejko.com/?app=1&theme=nature"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></div></a>').join('');
+$('#grid9').innerHTML=ex.map(e=>'<a class="xc rv" data-cursor="НАЧАТЬ УПРАЖНЕНИЕ · " href="https://butejko.com/?app=1&theme=nature&ex='+e[0]+'"><div class="t"><span class="code">'+e[0]+'</span><h3>'+e[1]+'</h3><span class="go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span></div></a>').join('');
 document.querySelectorAll('#grid9 .rv').forEach(el=>{io.observe(el);bindCursor(el)});
 });
 </script>
