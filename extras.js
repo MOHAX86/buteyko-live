@@ -111,10 +111,10 @@ function team(){
   var host=document.querySelector('footer')||document.getElementById('o-proekte');if(!host)return;
   var d=document.createElement('p');d.className='blt-auth';d.setAttribute('data-blt','1');
   d.textContent=TX.auth+'.';
-  host.appendChild(d);
+    (host.querySelector('.wrap')||host).appendChild(d);
 }
 /* ссылки на страницы модулей: язык и дизайн этой страницы (дизайн берём из ссылки «На компьютере») */
-function modLinks(){var d=document.querySelector('a[href*="butejko.com/"][href*="theme="]'),th=d&&new URL(d.href).searchParams.get('theme');var sv=document.querySelectorAll('a[data-svyaz]');for(var j=0;j<sv.length;j++)sv[j].setAttribute('href','https://butejko.com/svyaz'+(L==='ru'?'':'?lang='+L));var as=document.querySelectorAll('a[href*="butejko.com/moduli/"]');for(var i=0;i<as.length;i++){try{var u=new URL(as[i].getAttribute('href'),location.href);u.searchParams.set('lang',L);if(th)u.searchParams.set('theme',th);as[i].setAttribute('href',u.toString())}catch(e){}}}
+function modLinks(){var d=document.querySelector('a[href*="butejko.com/"][href*="theme="]'),th=d&&new URL(d.href).searchParams.get('theme');var sv=document.querySelectorAll('a[data-svyaz]');for(var j=0;j<sv.length;j++)sv[j].setAttribute('href','https://butejko.com/svyaz'+(L==='ru'?'':'?lang='+L));var ml=document.querySelectorAll('a[data-mail]'),ma='info'+'@'+'buteyko.live';for(var k=0;k<ml.length;k++){ml[k].setAttribute('href','mailto:'+ma);ml[k].textContent=ma}var as=document.querySelectorAll('a[href*="butejko.com/moduli/"]');for(var i=0;i<as.length;i++){try{var u=new URL(as[i].getAttribute('href'),location.href);u.searchParams.set('lang',L);if(th)u.searchParams.set('theme',th);as[i].setAttribute('href',u.toString())}catch(e){}}}
 function run(){
   team();modLinks();
   if(L!=='ru'){

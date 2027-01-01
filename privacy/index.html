@@ -52,6 +52,7 @@ function render(){
  Object.keys(CODE).forEach(function(l){var b=el("button",CODE[l]);b.type="button";b.setAttribute("aria-pressed",l===lang);b.onclick=function(){lang=l;set("buteyko-live-lang",l);history.replaceState(null,"","?lang="+l);render()};L.appendChild(b)});
  var F=document.getElementById("links");F.textContent="";var q="?lang="+lang;
  [["back","../"+q],[DOC==="privacy"?"terms":"privacy","../"+(DOC==="privacy"?"terms":"privacy")+"/"+q],["write","https://butejko.com/svyaz"+q],["imp","https://butejko.com/impressum"+q]].forEach(function(x){var a=el("a",UI[x[0]][lang]);a.href=x[1];F.appendChild(a)});
+ var ma=el("a","info"+"@"+"buteyko.live");ma.href="mailto:"+ma.textContent;F.appendChild(ma);
  document.getElementById("home").href="../"+q;
 }
 render();

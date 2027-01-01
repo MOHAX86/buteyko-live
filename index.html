@@ -170,6 +170,7 @@ dialog form{margin:18px 0 0;text-align:right}dialog form button{font:700 15px Ma
       <a href="privacy/" data-doc="privacy" data-i="f_priv"></a>
       <a href="terms/" data-doc="terms" data-i="f_terms"></a>
       <a href="https://butejko.com/svyaz" data-doc="svyaz" data-i="f_write"></a>
+      <a data-mail></a>
     </div>
     <div class="r">
       <div class="soc">
@@ -256,6 +257,7 @@ function render(){
 /* «Назад»: браузер достаёт страницу из памяти погасшей (body.leaving), показываем её снова */
 window.addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.remove('leaving');render()}});
 $('#yr').textContent=new Date().getFullYear();
+$$('[data-mail]').forEach(e=>{const m='info'+'@'+'buteyko.live';e.href='mailto:'+m;e.textContent=m});
 render();
 /* язык */
 const L=$('#lang'),LB=$('#langb');
